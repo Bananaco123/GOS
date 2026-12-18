@@ -14,22 +14,15 @@ const rate = (value,base) => base ? `${(value/base*100).toFixed(1)}%` : '—'
 const money = value => `¥${fmt(Math.round(value || 0))}`
 const ids = rows => rows.map(row=>String(row.id))
 
-const toolbox=document.createElement('details')
-toolbox.className='demo-toolbox'
 const icon = content => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`
 const arrowIcon=icon('<path d="M5 12h14m-6-6 6 6-6 6"/>')
-const toolsIcon=icon('<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11-2v4h4v-4"/>')
-const calculatorIcon=icon('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/>')
-const audienceIcon=icon('<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/>')
-const metaIcon=icon('<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>')
-toolbox.innerHTML=`<summary aria-label="工具箱">${toolsIcon}<span>工具箱</span><i class="demo-toolbox-chevron" aria-hidden="true"></i></summary><div class="demo-toolbox-menu" role="group" aria-label="工具箱功能"><button type="button" data-demo-tool="commission"><span class="demo-tool-icon is-commission">${calculatorIcon}</span><span>提成试算</span></button><button type="button" data-demo-tool="audience"><span class="demo-tool-icon is-audience">${audienceIcon}</span><span>人群包提取</span></button><button type="button" data-demo-tool="meta"><span class="demo-tool-icon is-meta">${metaIcon}</span><span>Meta 事件回传</span></button></div>`
-$('.ops-global-department').append(toolbox)
 const ledgerButton=document.createElement('button')
 ledgerButton.type='button'
+ledgerButton.className='ops-ledger-entry'
 ledgerButton.dataset.demoTool='ledger'
-ledgerButton.innerHTML=`<span class="demo-tool-icon is-library">${icon('<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>')}</span><span>台账登记</span>`
-toolbox.querySelector('.demo-toolbox-menu').append(ledgerButton)
-toolbox.querySelectorAll('[data-demo-tool]').forEach(button=>button.setAttribute('aria-label',button.lastElementChild.textContent))
+ledgerButton.setAttribute('aria-label','台账登记')
+ledgerButton.innerHTML=`${icon('<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>')}<span>台账登记</span>`
+$('.ops-global-department').append(ledgerButton)
 function scopeFor({plans=legacy.rows(),pmName,pm=false,label='当前筛选',...extra}={}){
   const scope={planIds:ids(plans),start:state.start,end:state.end,label,department:[state.department,state.organizationTeam].filter(Boolean).join(' · ')||'全部部门',...extra}
   if(pm){Object.assign(scope,{pmName,region:state.pmCountry})
@@ -189,19 +182,7 @@ window.addEventListener('ops-demo-orders-render',addOrderLinks)
 function openScope(button){const scope=scopes.get(button.dataset.opsScope);if(scope&&!button.disabled)post({type:'open-progress',scope})}
 document.addEventListener('click',event=>{const button=event.target.closest('[data-ops-scope]');if(button){event.preventDefault();event.stopImmediatePropagation();openScope(button)}},true)
 document.addEventListener('keydown',event=>{const button=event.target.closest('[data-ops-scope]');if(button&&['Enter',' '].includes(event.key)){event.preventDefault();event.stopImmediatePropagation();openScope(button)}},true)
-toolbox.addEventListener('click',event=>{
-  const button=event.target.closest('[data-demo-tool]');if(!button)return
-  toolbox.open=false
-  if(button.dataset.demoTool==='ledger'){
-    post({type:'open-tool',tool:'ledger'})
-    return
-  }
-  const scopedPlans=button.dataset.demoTool==='commission'?legacy.rows():legacy.advertisingRows()
-  const plans=scopedPlans.map(plan=>({...plan,operator:legacy.plans.find(item=>item.id===plan.id)?.operator}))
-  post({type:'open-tool',tool:button.dataset.demoTool,scope:scopeFor({plans:scopedPlans}),plans,factor:legacy.rangeFactor(),amount:summaryFor(scopeFor({plans:scopedPlans})).amount})
-})
-document.addEventListener('pointerdown',event=>{if(!toolbox.contains(event.target))toolbox.open=false})
-document.addEventListener('keydown',event=>{if(event.key==='Escape')toolbox.open=false})
+ledgerButton.addEventListener('click',()=>post({type:'open-tool',tool:'ledger'}))
 window.addEventListener('message',event=>{
   if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.channel!==DEMO_CHANNEL)return
   if(event.data.type==='project-index'&&Array.isArray(event.data.index)){linkedIndex=event.data.index;scopes.clear();legacy.render()}

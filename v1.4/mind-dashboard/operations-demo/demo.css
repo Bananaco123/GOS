@@ -14,7 +14,10 @@
 .toolbar .date-input:focus { box-shadow: none; }
 .ops-global-department #opsDepartment { width: 170px; }
 .ops-global-department #opsGroup { width: 205px; }
-.demo-toolbox summary { position: relative; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 29px 0 11px; border: 1px solid #d6e2f0; border-radius: 8px; background: #fff; color: #26374d; font-size: 12px; cursor: pointer; }
+.ops-ledger-entry { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid #d6e2f0; border-radius: 8px; background: #fff; color: #26374d; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.ops-ledger-entry svg { width: 15px; height: 15px; color: #3278cc; }
+.ops-ledger-entry:hover { background: #f0f6ff; border-color: #91b9e8; color: #1769bd; }
+.ops-ledger-entry:focus-visible { outline: 2px solid #2e7bd6; outline-offset: 2px; }
 .demo-toolbox-chevron { position: absolute; top: 11px; right: 11px; width: 7px; height: 7px; border-right: 1.5px solid #526f8e; border-bottom: 1.5px solid #526f8e; transform: rotate(45deg); }
 .demo-toolbox[open] .demo-toolbox-chevron { top: 14px; transform: rotate(225deg); }
 .demo-toolbox {position:relative;flex:none;z-index:60}
