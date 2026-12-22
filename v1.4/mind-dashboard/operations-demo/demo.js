@@ -20,8 +20,7 @@ const ledgerButton=document.createElement('button')
 ledgerButton.type='button'
 ledgerButton.className='ops-ledger-entry'
 ledgerButton.dataset.demoTool='ledger'
-ledgerButton.setAttribute('aria-label','台账登记')
-ledgerButton.innerHTML=`${icon('<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>')}<span>台账登记</span>`
+ledgerButton.innerHTML=`${icon('<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>')}<span>运营资产登记</span>`
 $('.ops-global-department').append(ledgerButton)
 function scopeFor({plans=legacy.rows(),pmName,pm=false,label='当前筛选',...extra}={}){
   const scope={planIds:ids(plans),start:state.start,end:state.end,label,department:[state.department,state.organizationTeam].filter(Boolean).join(' · ')||'全部部门',...extra}
