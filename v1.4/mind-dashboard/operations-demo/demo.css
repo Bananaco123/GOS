@@ -14,10 +14,8 @@
 .toolbar .date-input:focus { box-shadow: none; }
 .ops-global-department #opsDepartment { width: 170px; }
 .ops-global-department #opsGroup { width: 205px; }
-.ops-ledger-entry { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid #d6e2f0; border-radius: 8px; background: #fff; color: #26374d; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
-.ops-ledger-entry svg { width: 15px; height: 15px; color: #3278cc; }
-.ops-ledger-entry:hover { background: #f0f6ff; border-color: #91b9e8; color: #1769bd; }
-.ops-ledger-entry:focus-visible { outline: 2px solid #2e7bd6; outline-offset: 2px; }
+.toolbar .demo-toolbox summary { display:flex; align-items:center; gap:7px; padding:0 28px 0 12px; height:34px; color:#26374d; border:1px solid #d6e2f0; border-radius:8px; background:#fff; cursor:pointer; font-size:12px; }
+.toolbar .demo-toolbox[open] summary, .toolbar .demo-toolbox summary:hover { border-color:#91b9e8; background:#f0f6ff; color:#1769bd; }
 .demo-toolbox-chevron { position: absolute; top: 11px; right: 11px; width: 7px; height: 7px; border-right: 1.5px solid #526f8e; border-bottom: 1.5px solid #526f8e; transform: rotate(45deg); }
 .demo-toolbox[open] .demo-toolbox-chevron { top: 14px; transform: rotate(225deg); }
 .demo-toolbox {position:relative;flex:none;z-index:60}
@@ -31,7 +29,8 @@
 .demo-tool-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;width:31px;height:31px;border:1px solid #e1ebf8;border-radius:8px;background:#edf5ff;color:#2d78c9;font-size:11px;font-weight:750}
 .demo-tool-icon svg {width:19px;height:19px}
 .demo-tool-icon.is-commission {color:#159a86;background:#edf9f6;border-color:#d9eee8}
-.demo-tool-icon.is-library {color:#7853c5;background:#f5f0fc;border-color:#eae1f6}
+.demo-tool-icon.is-expense {color:#965818;background:#fff7eb;border-color:#f9e8cb}
+.demo-tool-icon.is-ledger {color:#7853c5;background:#f5f0fc;border-color:#eae1f6}
 .demo-tool-icon.is-meta {color:#1877f2;background:#eaf2ff;border-color:#d5e4fb}
 .demo-value-line {position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:20px;white-space:nowrap}
 .demo-metric-number {padding:0;border:0;border-radius:2px;background:transparent;color:#1677ff;font:inherit;line-height:inherit;cursor:pointer}

@@ -16,12 +16,18 @@ const ids = rows => rows.map(row=>String(row.id))
 
 const icon = content => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`
 const arrowIcon=icon('<path d="M5 12h14m-6-6 6 6-6 6"/>')
-const ledgerButton=document.createElement('button')
-ledgerButton.type='button'
-ledgerButton.className='ops-ledger-entry'
-ledgerButton.dataset.demoTool='ledger'
-ledgerButton.innerHTML=`${icon('<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>')}<span>运营资产登记</span>`
-$('.ops-global-department').append(ledgerButton)
+const toolbox=document.createElement('details')
+toolbox.className='demo-toolbox'
+const tools=[
+  ['ledger','资产登记','<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h4"/>'],
+  ['expense','费用修正','<path d="M19 10V3H5v18h6M8 7h8M8 11h4m2 7 6-6 2 2-6 6-3 1z"/>'],
+  ['commission','提成试算','<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/>'],
+  ['meta','事件回传','<path d="M4 8a9 9 0 0 1 16 1M4 3v5h5M20 16a9 9 0 0 1-16-1m16 6v-5h-5"/>'],
+]
+toolbox.innerHTML=`<summary aria-label="工具箱">${icon('<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11-2v4h4v-4"/>')}工具箱<i class="demo-toolbox-chevron" aria-hidden="true"></i></summary>
+  <div class="demo-toolbox-menu" role="group" aria-label="工具箱功能">${tools.map(([key,name,path])=>
+    `<button type="button" data-demo-tool="${key}"><span class="demo-tool-icon is-${key}">${icon(path)}</span>${name}</button>`).join('')}</div>`
+$('.ops-global-department').append(toolbox)
 function scopeFor({plans=legacy.rows(),pmName,pm=false,label='当前筛选',...extra}={}){
   const scope={planIds:ids(plans),start:state.start,end:state.end,label,department:[state.department,state.organizationTeam].filter(Boolean).join(' · ')||'全部部门',...extra}
   if(pm){Object.assign(scope,{pmName,region:state.pmCountry})
@@ -181,7 +187,19 @@ window.addEventListener('ops-demo-orders-render',addOrderLinks)
 function openScope(button){const scope=scopes.get(button.dataset.opsScope);if(scope&&!button.disabled)post({type:'open-progress',scope})}
 document.addEventListener('click',event=>{const button=event.target.closest('[data-ops-scope]');if(button){event.preventDefault();event.stopImmediatePropagation();openScope(button)}},true)
 document.addEventListener('keydown',event=>{const button=event.target.closest('[data-ops-scope]');if(button&&['Enter',' '].includes(event.key)){event.preventDefault();event.stopImmediatePropagation();openScope(button)}},true)
-ledgerButton.addEventListener('click',()=>post({type:'open-tool',tool:'ledger'}))
+toolbox.addEventListener('click',event=>{
+  const button=event.target.closest('[data-demo-tool]')
+  if(!button)return
+  toolbox.open=false
+  toolbox.querySelector('summary').focus()
+  const plans=legacy.globalRows()
+  post({type:'open-tool', tool:button.dataset.demoTool, scope:scopeFor({plans, operators:state.organizationOperators}), plans:plans.map(p=>({...p,operator:legacy.ownerOf(p)}))})
+})
+document.addEventListener('pointerdown',event=>{if(!toolbox.contains(event.target))toolbox.open=false})
+toolbox.addEventListener('focusout',event=>{if(event.relatedTarget&&!toolbox.contains(event.relatedTarget))toolbox.open=false})
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&toolbox.open){toolbox.open=false;toolbox.querySelector('summary').focus()}
+})
 window.addEventListener('message',event=>{
   if(event.origin!==window.location.origin||event.source!==window.parent||event.data?.channel!==DEMO_CHANNEL)return
   if(event.data.type==='project-index'&&Array.isArray(event.data.index)){linkedIndex=event.data.index;scopes.clear();legacy.render()}
