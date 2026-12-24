@@ -1,0 +1,61 @@
+/* The embedded dashboard uses the width remaining after the app sidebar. */
+#adsBoard .funnel-table { width:100%; min-width:960px; table-layout:fixed; }
+#adsBoard .metric-group-row th:first-child,
+#adsBoard .funnel-table .dimension-th { width:auto !important; }
+#adsBoard .rank-col { width:4%; }
+#adsBoard .dimension-col { width:13%; }
+#adsBoard .exposure-col { width:8%; }
+#adsBoard .grade-col { width:9%; }
+#adsBoard .visit-col { width:7.5%; }
+#adsBoard .amount-col { width:8%; }
+#adsBoard .dimension-head .gos-dashboard-select,
+#adsBoard .dimension-select { width:100% !important; max-width:170px; min-width:0; }
+#adsBoard .demo-value-line { gap:3px; }
+#adsBoard .demo-opportunity-link { position:static; transform:none; }
+
+@media (max-width: 1500px) {
+  #adsBoard .funnel-summary-row td,
+  #adsBoard .funnel-summary-row td:first-child,
+  #adsBoard .metric-column-row th { padding-inline:2px; }
+  #adsBoard .metric-column-row th,
+  #adsBoard .metric-column-row .table-sort { font-size:10px; gap:2px; }
+  #adsBoard .table-number,
+  #adsBoard .cell-stack strong { font-size:clamp(10px, .9vw, 12px); }
+  #adsBoard .cell-stack small,
+  #adsBoard .grade-counts { font-size:9px; }
+  #adsBoard .dimension-cell { padding-inline:6px !important; }
+  #adsBoard .dimension-head .gos-dashboard-select__trigger { padding-inline:8px; gap:4px; }
+  .ops-section { padding-inline:14px; }
+}
+@media (min-width: 1020px) and (max-width: 1300px) {
+  .ops-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .ops-member-card { padding-inline:11px; }
+  .ops-member-metrics { gap:4px; padding-right:28px; }
+  .ops-core-metric strong { font-size:clamp(16px,1.6vw,20px); }
+  .ops-change { font-size:clamp(9px,.85vw,10px); }
+}
+@media (max-height: 800px) {
+  .ops-section { padding-block:14px; margin-bottom:14px; }
+  .ops-member-card { padding-block:12px 10px; }
+  .ops-member-metrics { margin-top:12px; }
+  .ops-member-footer { margin-top:10px; padding-top:8px; }
+  #adsBoard .funnel-summary-row td { height:62px; padding-block:8px; }
+}
+
+/* Reserve space for short segments such as 20% without truncating labels. */
+#adsBoard .grade-counts span { min-width:2.7em; flex-shrink:1; }
+@media (max-width: 1180px) {
+  #adsBoard .grade-counts { font-size:8px; }
+  #adsBoard .metric-column-row .table-sort { gap:1px; font-size:9px; }
+  .toolbar .ops-global-department .gos-dashboard-select { max-width:136px; }
+}
+
+@media (min-width: 1501px) {
+  .ops-member-card { padding-block:16px 11px; }
+  .ops-member-footer { margin-top:14px; }
+  .ops-analysis-header { margin-bottom:14px; }
+  #adsBoard .dimension-col { width:13.3%; }
+  #adsBoard :is(.exposure-col,.grade-col,.visit-col,.amount-col) { width:auto; }
+  #adsBoard .funnel-summary-row td { padding-inline:5px; }
+  #adsBoard .demo-opportunity-link { position:absolute; transform:translateY(-50%); }
+}
