@@ -24,7 +24,7 @@ const tools=[
   ['commission','提成试算','<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/>'],
   ['meta','事件回传','<path d="M4 8a9 9 0 0 1 16 1M4 3v5h5M20 16a9 9 0 0 1-16-1m16 6v-5h-5"/>'],
 ]
-toolbox.innerHTML=`<summary aria-label="工具箱">${icon('<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11-2v4h4v-4"/>')}工具箱<i class="demo-toolbox-chevron" aria-hidden="true"></i></summary>
+toolbox.innerHTML=`<summary class="gos-trigger" aria-label="工具箱">${icon('<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11-2v4h4v-4"/>')}工具箱<i class="gos-chevron" aria-hidden="true"></i></summary>
   <div class="demo-toolbox-menu" role="group" aria-label="工具箱功能">${tools.map(([key,name,path])=>
     `<button type="button" data-demo-tool="${key}"><span class="demo-tool-icon is-${key}">${icon(path)}</span>${name}</button>`).join('')}</div>`
 $('.ops-global-department').append(toolbox)

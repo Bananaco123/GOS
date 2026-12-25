@@ -1,0 +1,203 @@
+/* One stylesheet for the React shell and the standalone dashboard documents. */
+:root {
+  --gos-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
+  --gos-gutter: 24px;
+  --gos-header-height: 64px;
+  --gos-section-gap: 12px;
+  --gos-control-gap: 10px;
+  --gos-control-height: 36px;
+  --gos-control-font: 400 12px/18px var(--gos-font);
+  --gos-control-text: #26374d;
+  --gos-muted: #637895;
+  --gos-arrow: #526f8e;
+  --gos-line: #d6e2f0;
+  --gos-hover: #8bb7ea;
+  --gos-focus: #1677ff;
+  --gos-ring: 0 0 0 3px rgb(22 119 255 / 12%);
+  --gos-radius: 8px;
+  --gos-page-size: 28px;
+  --gos-page-select-width: 98px;
+  --gos-page-gap: 6px;
+  --gos-page-padding: 12px 16px;
+}
+
+.gos-page-header,
+.gos-page-title,
+.gos-page-actions,
+.gos-page-update {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gos-page-header {
+  box-sizing: border-box;
+  min-height: var(--gos-header-height);
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 0;
+  margin: 0;
+}
+.gos-page-header h1 {
+  margin: 0;
+  font: 600 22px/32px var(--gos-font);
+  color: #172b4d;
+  letter-spacing: normal;
+}
+.gos-page-actions { margin-inline-start: auto; justify-content: flex-end; }
+.gos-page-update {
+  margin-inline-start: auto;
+  flex-wrap: nowrap;
+  gap: 8px;
+  color: var(--gos-muted);
+  font: var(--gos-control-font);
+}
+.gos-page-update::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10a86a;
+  box-shadow: 0 0 0 3px rgb(16 168 106 / 12%);
+}
+
+/* Wrapping is at control boundaries. Multi-row forms can supply their own grid. */
+.gos-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gos-control-gap) 16px;
+  min-width: 0;
+  padding: 10px 16px;
+  margin: 0 0 var(--gos-section-gap);
+  background: #fff;
+  border: 1px solid #e3eaf2;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgb(31 65 105 / 4%);
+}
+.gos-filter-bar.is-sticky { position: sticky; top: 0; z-index: 30; }
+.gos-filter-bar.is-inline { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.gos-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gos-control-gap);
+  min-width: 0;
+}
+.gos-filter-end { margin-inline-start: auto; }
+
+/* Thin, continuous 10px chevron, centred in a stable 14px slot. */
+.gos-chevron {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--gos-arrow);
+  pointer-events: none;
+  vertical-align: middle;
+}
+.gos-chevron::before {
+  content: "";
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+:is([aria-expanded="true"], .is-open) > .gos-chevron,
+details[open] > summary > .gos-chevron,
+.ant-select-open > .ant-select-suffix > .gos-chevron {
+  color: var(--gos-focus);
+  transform: rotate(180deg);
+}
+.gos-trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gos-control-gap);
+  height: var(--gos-control-height);
+  padding: 0 11px 0 12px;
+  color: var(--gos-control-text);
+  background: #fff;
+  border: 1px solid var(--gos-line);
+  border-radius: var(--gos-radius);
+  font: var(--gos-control-font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s, box-shadow .16s;
+}
+.gos-trigger:not(:disabled):hover { border-color: var(--gos-hover); }
+.gos-trigger:focus-visible, .gos-trigger[aria-expanded="true"], details[open] > .gos-trigger {
+  outline: none;
+  border-color: var(--gos-focus);
+  box-shadow: var(--gos-ring);
+}
+.gos-trigger:disabled {
+  color: var(--gos-muted);
+  background: #f7f9fc;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.gos-trigger:disabled .gos-chevron { color: #879bb3; }
+.ant-dropdown-open > .gos-chevron { color: var(--gos-focus); transform: rotate(180deg); }
+
+/* Both adapters use total → previous / numbers / next → page size → jump. */
+.gos-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gos-page-gap);
+  font: var(--gos-control-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--gos-muted);
+}
+.gos-pagination[hidden] { display: none; }
+.gos-pagination .gos-page-total { margin-inline-end: var(--gos-page-gap); white-space: nowrap; }
+.gos-pagination .gos-page-button, .gos-pagination .gos-page-jump :is(input,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--gos-page-size);
+  height: var(--gos-page-size);
+  padding: 0 6px;
+  border: 1px solid var(--gos-line);
+  border-radius: 6px;
+  color: var(--gos-control-text);
+  background: #fff;
+  font: var(--gos-control-font);
+}
+.gos-pagination .gos-page-button:not(:disabled):hover,
+.gos-pagination .gos-page-jump :is(input,button):hover {
+  color: var(--gos-focus);
+  border-color: var(--gos-hover);
+}
+.gos-pagination .gos-page-button[aria-current="page"],
+.gos-pagination .gos-page-button[aria-current="page"]:hover {
+  color: #fff;
+  background: var(--gos-focus);
+  border-color: var(--gos-focus);
+  font-weight: 600;
+}
+.gos-pagination .gos-page-button:disabled { background: #f7f9fc; color: #9cacc0; border-color: #e5ebf2; cursor: not-allowed; }
+.gos-pagination button > .gos-chevron { color: inherit; }
+.gos-pagination .gos-page-prev { transform: rotate(90deg); }
+.gos-pagination .gos-page-next { transform: rotate(-90deg); }
+.gos-pagination .gos-page-jump {
+  display: inline-flex;
+  gap: var(--gos-page-gap);
+  align-items: center;
+  white-space: nowrap;
+  margin: 0 0 0 var(--gos-page-gap);
+}
+.gos-pagination .gos-page-jump input { width: 44px; text-align: center; appearance: textfield; }
+.gos-pagination .gos-page-jump input::-webkit-inner-spin-button { appearance: none; }
+.gos-pagination :is(button,input):focus-visible { outline: 2px solid var(--gos-hover); outline-offset: 1px; }
+
+@media (max-width: 1100px) {
+  :root { --gos-gutter: 16px; }
+  .gos-filter-bar:not(.is-inline) { padding-inline: 12px; }
+}

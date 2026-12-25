@@ -1,11 +1,4 @@
 /* 1106 独立工作区：全局概览、团队和局部运营分析。 */
-body.embedded:not(.ops-phase-two) main { padding: 24px 22px 32px; }
-body:not(.ops-phase-two) main > .toolbar.panel {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  min-height: 64px; padding: 14px 16px; margin-bottom: 20px;
-  border-radius: 14px; box-shadow: 0 4px 16px rgba(31,65,105,.035);
-}
-body:not(.ops-phase-two) main > .toolbar.panel::after { bottom: -21px; height: 21px; }
 body:not(.ops-phase-two) .toolbar .toolbar-date-range { flex-wrap: wrap; gap: 10px; }
 body:not(.ops-phase-two) .toolbar .filter-spacer { display: block; flex: 1 1 auto; }
 .ops-global-department { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -99,8 +92,6 @@ body:not(.ops-phase-two) .toolbar .filter-spacer { display: block; flex: 1 1 aut
 .ops-global-filters #opsGroup { width:248px; height:36px; }
 .ops-global-filters .gos-dashboard-select:first-child { --gos-select-width:216px!important; }
 .ops-global-filters .gos-dashboard-select:last-child { --gos-select-width:248px!important; }
-.ops-global-filters .gos-dashboard-select__trigger { border-radius:8px; font-weight:400; font-size:13px; }
-.ops-global-filters .gos-dashboard-select__trigger:disabled { color:#acb4bf; background:#fff; opacity:1; cursor:not-allowed; }
 .ops-global-filters .ops-organization-filter.is-compact { flex:0 1 190px; width:190px; min-width:150px; }
 .ops-global-filters #accountMultiFilter { flex:0 1 210px; width:210px; min-width:160px; }
 .ops-global-filters .multi-filter-control { border-radius:9px; }
@@ -113,9 +104,8 @@ body:not(.ops-phase-two) .toolbar .filter-spacer { display: block; flex: 1 1 aut
 #opsAnalysisSection > .board-view[hidden] { display:none; }
 #opsAdFilterSlot { margin-left:auto; width:220px; }
 .ops-ad-control { position:relative; }
-.ops-ad-trigger { display:flex; align-items:center; width:100%; height:36px; padding:0 30px 0 12px; border:1px solid #d6e2f0; border-radius:9px; background:white; color:#172b4d; font:inherit; font-size:12px; cursor:pointer; text-align:left; }
+.ops-ad-trigger { width: 100%; }
 .ops-ad-trigger span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.ops-ad-trigger i { position:absolute; top:12px; right:12px; width:7px; height:7px; border:solid #64809e; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
 .ops-ad-trigger[aria-expanded=true] { border-color:#1677ff; box-shadow:0 0 0 3px #1677ff12; }
 .ops-ad-clear { position:absolute; right:6px; top:7px; width:22px; height:22px; border:0; border-radius:50%; background:white; color:#8292a7; cursor:pointer; }
 .ops-ad-clear[hidden],.ops-ad-menu[hidden] { display:none; }

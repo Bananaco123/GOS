@@ -4,7 +4,7 @@ export function mountOperationsOrganization({ anchor, names, state, render, comp
   const tree=buildOperationsOrganization(names)
   const root=document.createElement('div')
   root.className=`ops-organization-filter${compact?' is-compact':''}`
-  root.innerHTML='<button type="button" class="ops-organization-trigger" aria-label="选择部门、小组、人员" aria-haspopup="dialog" aria-expanded="false"><span>选择部门 / 小组 / 人员</span><i aria-hidden="true"></i></button><button type="button" class="ops-organization-clear" aria-label="清除部门、小组和人员选择" hidden>×</button><div class="ops-organization-menu" role="dialog" aria-label="部门、小组、人员三级联选" hidden></div>'
+  root.innerHTML='<button type="button" class="ops-organization-trigger gos-trigger" aria-label="选择部门、小组、人员" aria-haspopup="dialog" aria-expanded="false"><span>选择部门 / 小组 / 人员</span><i class="gos-chevron" aria-hidden="true"></i></button><button type="button" class="ops-organization-clear" aria-label="清除部门、小组和人员选择" hidden>×</button><div class="ops-organization-menu" role="dialog" aria-label="部门、小组、人员三级联选" hidden></div>'
   anchor.before(root)
   anchor.hidden=true
   const trigger=root.querySelector('.ops-organization-trigger'),clear=root.querySelector('.ops-organization-clear'),menu=root.querySelector('.ops-organization-menu')

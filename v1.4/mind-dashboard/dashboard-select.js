@@ -6,7 +6,6 @@
     if (select.classList.contains('select-control')) return 156;
     if (select.classList.contains('dimension-select')) return 142;
     if (select.classList.contains('select')) return 118;
-    if (select.matches('[data-page-size]')) return 72;
     return 120;
   };
 
@@ -179,18 +178,21 @@
   };
 
   const enhance = (select) => {
-    if (!(select instanceof HTMLSelectElement) || select.dataset.gosSelectReady === 'true' || select.dataset.nativeSelect === 'true') return;
-    const size = measure(select);
+    // A board can replace a select twice in the same observer batch.
+    if (!select.isConnected || !(select instanceof HTMLSelectElement) || select.dataset.gosSelectReady === 'true' || select.dataset.nativeSelect === 'true') return;
+    const size = select.matches('[data-page-size]') ? null : measure(select);
     const wrapper = document.createElement('span');
     wrapper.className = 'gos-dashboard-select';
     const compact = select.classList.contains('dimension-select') || select.matches('[data-page-size]');
     if (compact) wrapper.classList.add('gos-dashboard-select--compact');
-    wrapper.style.setProperty('--gos-select-width', `${size.width}px`);
-    wrapper.style.setProperty('--gos-select-height', `${size.height}px`);
+    if (size) {
+      wrapper.style.setProperty('--gos-select-width', `${size.width}px`);
+      wrapper.style.setProperty('--gos-select-height', `${size.height}px`);
+    }
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.className = 'gos-dashboard-select__trigger';
+    trigger.className = 'gos-dashboard-select__trigger gos-trigger';
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-expanded', 'false');
 
@@ -204,7 +206,7 @@
     clear.textContent = '×';
     clear.hidden = true;
     const chevron = document.createElement('span');
-    chevron.className = 'gos-dashboard-select__chevron';
+    chevron.className = 'gos-chevron';
     chevron.setAttribute('aria-hidden', 'true');
     trigger.append(value, clear, chevron);
 
@@ -244,6 +246,7 @@
   };
 
   const observer = new MutationObserver((mutations) => {
+    if (active && !active.select.isConnected) close();
     mutations.forEach((mutation) => {
       if (mutation.type === 'childList') {
         mutation.addedNodes.forEach((node) => {
@@ -262,6 +265,7 @@
     close();
   }, true);
   document.addEventListener('focusin', (event) => {
+    if (active && !active.menu.contains(event.target) && !active.state.trigger.contains(event.target)) close();
     if (event.target instanceof HTMLSelectElement) sync(event.target);
   });
   window.addEventListener('resize', positionMenu);

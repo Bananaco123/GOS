@@ -4,7 +4,7 @@ export function mountAdPicker(slot, api) {
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]))
   const root = document.createElement('div')
   root.className = 'ops-ad-picker'
-  root.innerHTML = '<div class="ops-ad-control"><button type="button" class="ops-ad-trigger" aria-label="选择广告" aria-haspopup="dialog" aria-expanded="false"><span>选择广告</span><i></i></button><button type="button" class="ops-ad-clear" aria-label="清除广告选择" hidden>×</button></div><div class="ops-ad-menu" role="dialog" aria-label="广告计划、广告组、广告三级选择" hidden></div>'
+  root.innerHTML = '<div class="ops-ad-control"><button type="button" class="ops-ad-trigger gos-trigger" aria-label="选择广告" aria-haspopup="dialog" aria-expanded="false"><span>选择广告</span><i class="gos-chevron" aria-hidden="true"></i></button><button type="button" class="ops-ad-clear" aria-label="清除广告选择" hidden>×</button></div><div class="ops-ad-menu" role="dialog" aria-label="广告计划、广告组、广告三级选择" hidden></div>'
   slot.append(root)
   const trigger = root.querySelector('.ops-ad-trigger'), menu = root.querySelector('.ops-ad-menu'), clear = root.querySelector('.ops-ad-clear')
   let hierarchy = [], path = { campaign: null, group: null, ad: null }

@@ -1,0 +1,42 @@
+.toolbar .toolbar-date-range { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gos-control-gap); margin: 0; }
+.ops-period-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; color: #526780; }
+.ops-period-label svg { color: #1677ff; }
+.toolbar .range-preset button { min-width: 46px; height: 30px; padding: 0 10px; }
+.toolbar .range-preset button.active { color: #fff; background: #1677ff; box-shadow: 0 2px 6px #1677ff30; }
+.toolbar .exact-range { display: flex; align-items: center; gap: 5px; padding: 0 8px; background: white; border: 1px solid #d7e3ef; border-radius: 8px; color: #8393a7; }
+.toolbar .exact-range:focus-within { border-color: #1677ff; }
+.toolbar .date-input { width: 136px; height: calc(var(--gos-control-height) - 2px); padding: 0 4px; border: 0; background: transparent; color: var(--gos-control-text); font: var(--gos-control-font); }
+.toolbar .date-input:focus { box-shadow: none; }
+.ops-global-department #opsDepartment { width: 178px; }
+.ops-global-department #opsGroup { width: 205px; }
+.toolbar .demo-toolbox[open] summary, .toolbar .demo-toolbox summary:hover { border-color:#91b9e8; background:#f0f6ff; color:#1769bd; }
+.demo-toolbox {position:relative;flex:none;z-index:60}
+.demo-toolbox summary {list-style:none;width:max-content;min-width:106px;gap:7px}
+.demo-toolbox summary::-webkit-details-marker {display:none}
+.demo-toolbox summary>svg {width:15px;height:15px;flex:none;color:#3278cc}
+.demo-toolbox-menu {position:absolute;right:0;top:42px;width:200px;padding:7px;background:white;border:1px solid #dce6f2;border-radius:10px;box-shadow:0 10px 28px #12355920}
+.demo-toolbox-menu button {display:flex;align-items:center;gap:11px;width:100%;min-height:49px;padding:8px 10px;border:0;border-radius:7px;text-align:left;background:transparent;color:#284867;cursor:pointer;font:var(--gos-control-font)}
+.demo-toolbox-menu button+button {margin-top:3px}
+.demo-toolbox-menu button:hover,.demo-toolbox-menu button:focus-visible {background:#f0f6ff;color:#1769bd}
+.demo-tool-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;width:31px;height:31px;border:1px solid #e1ebf8;border-radius:8px;background:#edf5ff;color:#2d78c9;font-size:11px;font-weight:750}
+.demo-tool-icon svg {width:19px;height:19px}
+.demo-tool-icon.is-commission {color:#159a86;background:#edf9f6;border-color:#d9eee8}
+.demo-tool-icon.is-expense {color:#965818;background:#fff7eb;border-color:#f9e8cb}
+.demo-tool-icon.is-library, .demo-tool-icon.is-ledger {color:#7853c5;background:#f5f0fc;border-color:#eae1f6}
+.demo-tool-icon.is-meta {color:#1877f2;background:#eaf2ff;border-color:#d5e4fb}
+
+.toolbar .demo-toolbox summary .gos-chevron { margin-left: auto; }
+.toolbar .ops-global-department { max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 1000px) {
+  .toolbar.panel { gap: 8px; }
+  .ops-global-department { gap: 6px; }
+  .ops-global-department .gos-dashboard-select { max-width: 118px; }
+  .toolbar .demo-toolbox summary { min-width: 76px; padding-inline: 8px; }
+  .toolbar .toolbar-date-range { gap: 6px; }
+  .toolbar .range-preset button { min-width: 40px; padding-inline: 6px; }
+  .toolbar .date-input { width: 106px; }
+}
+@media (max-width: 700px) {
+  .toolbar .toolbar-date-range { flex: 1 1 100%; }
+  .toolbar .ops-global-department { flex: 1 1 auto; margin: 0; justify-content: flex-end; }
+}
