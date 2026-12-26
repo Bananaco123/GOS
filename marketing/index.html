@@ -67,22 +67,22 @@ svg{display:block;flex-shrink:0}
 #top{position:sticky;z-index:20;top:0;background:#fffffff0;backdrop-filter:blur(20px) saturate(1.3);border-bottom:1px solid #1118280e}
 #top.elevated{box-shadow:0 4px 14px #25397104;border-bottom-color:#11182812}
 .headrow,.logo,.app-nav,#top-menu,.button,.hero-actions,.jump-wrap,.jump a,.eyebrow,.stage-tools,.view-top,.view-bottom,.view-options{display:flex;align-items:center}
-.headrow{height:calc(var(--nav) - 1px);gap:clamp(24px,3.2vw,54px)}
+.headrow{height:calc(var(--nav) - 1px);gap:clamp(24px,2.6vw,42px)}
 .logo{font-size:22px;font-weight:700;letter-spacing:-.9px;white-space:nowrap;gap:9px}
-.app-nav,#top-menu{gap:clamp(27px,3.1vw,48px);height:100%;font-size:15px;font-weight:500;white-space:nowrap;color:#494d55}
-.app-nav{margin-left:clamp(14px,4vw,80px);font-size:16px;color:#383d48;font-weight:590;gap:33px}
+.app-nav,#top-menu{gap:clamp(23px,2.4vw,36px);height:100%;font-size:15px;font-weight:500;white-space:nowrap;color:#494d55}
+.app-nav{margin-left:clamp(14px,4vw,80px);font-size:16px;color:#383d48;font-weight:590;gap:clamp(40px,3.9vw,58px)}
 .switch-app{height:100%;position:relative;padding:0 4px}
 .switch-app:after{content:"";position:absolute;bottom:-1px;left:8%;right:8%;height:3px;border-radius:3px;background:var(--blue);transform:scaleX(0);transition:transform .24s}
 .switch-app[aria-pressed=true]:after{transform:scaleX(1)}
 .switch-app[aria-pressed=true],.switch-app:hover,#top-menu a:hover,#top-menu .current{color:var(--blue)}
-#top-menu:before{content:"";height:16px;border-left:1px solid #dedfe3}
+#top-menu{margin-left:auto}
 .button{font-size:16px;line-height:1.25;font-weight:540;justify-content:center;gap:9px;border-radius:12px;min-height:50px;padding:0 24px;white-space:nowrap;width:fit-content}
 .black{background:#141518;color:white;box-shadow:0 2px 4px #11141c0a,inset 0 0 0 1px #090b12}
 .black:hover{background:#30323a;transform:translateY(-2px);box-shadow:0 6px 13px #0c10251c}
 .light{background:#fff;border:1px solid #d8dbe2;color:#262937}
 .light:hover{border-color:#adb6ca;transform:translateY(-2px);box-shadow:0 4px 9px #091c480e}
 .button:active{transform:scale(.975)}
-.nav-down{margin-left:auto;font-size:14px;padding:0 19px;min-height:40px;border-radius:10px;gap:8px}
+.nav-down{flex:none;font-size:14px;padding:0 19px;min-height:40px;border-radius:10px;gap:8px}
 #hamburger{display:none}
 .intro,.chapter{position:relative;isolation:isolate;overflow:clip}
 .halo{pointer-events:none;position:absolute;right:-4%;top:0;bottom:0;width:72%;z-index:-1}
@@ -149,7 +149,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .view-bottom .view-play:hover{background:var(--blue)}
 @media(max-width:1100px){
 :root{--gutter:4vw;--nav:67px;--bar:68px}
-.headrow{gap:2.5vw}.app-nav{margin-left:2vw;gap:25px}#top-menu{gap:2.55vw}
+.headrow{gap:2vw}.app-nav{margin-left:1.5vw;gap:3.6vw}#top-menu{gap:2vw;font-size:14px}.nav-down{padding-inline:14px}
 .hero-actions .button{font-size:15px;padding-inline:18px;min-height:46px}
 .grid-section{min-height:500px}
 .chapter .grid-section{gap:4%;grid-template-columns:39% 57%;padding-block:70px}
@@ -158,10 +158,10 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 @media(max-width:880px){
 :root{--gutter:5vw;--nav:63px}
-#top-menu{display:none}.app-nav{margin-left:3vw;gap:18px}.app-nav button{font-size:15px}
+#top-menu{display:none}.nav-down{margin-left:auto}.app-nav{margin-left:3vw;gap:4vw}.app-nav button{font-size:15px}
 #hamburger{display:grid;place-items:center;width:30px;height:40px}
 #top.open-menu #top-menu{display:grid;position:absolute;left:0;right:0;top:100%;height:auto;gap:0;box-shadow:0 15px 22px #0c294011;border-bottom:1px solid var(--divider);background:white;padding:12px var(--gutter)}
-#top-menu a{padding:13px 0}#top-menu:before{display:none}
+#top-menu a{padding:13px 0}
 .hero-body,.chapter .grid-section{display:flex;flex-direction:column;gap:40px;padding:50px 0;align-items:center;text-align:center}
 .left-ui .copy{order:0}
 .copy p{font-size:16px;max-width:28em;text-wrap:balance}
@@ -178,10 +178,12 @@ dialog[open]{animation:enter-pop .25s ease}
 @media(max-width:600px){
 :root{--nav:60px;--bar:63px;--gutter:5.2vw}
 .logo{font-size:18px;gap:6px;letter-spacing:-.6px}.logo svg{width:28px;height:28px}
-.app-nav{gap:13px;margin-left:3vw}
+.headrow{gap:1.6vw}
+.app-nav{margin-left:1.4vw;gap:clamp(12px,3.7vw,21px)}
 .app-nav button{padding:0 1px;font-size:14px}
-.nav-down{padding:0;min-height:34px;width:34px;border-radius:9px}
-.nav-down span{display:none}
+.nav-down{font-size:12px;padding-inline:10px;min-height:34px;border-radius:9px}
+.nav-down svg{display:none}
+#hamburger{width:26px}
 .hero-body{padding:42px 0 50px;gap:34px}
 .copy p{font-size:15px;line-height:1.75}
 .hero-actions{gap:10px}.hero-actions .button{font-size:14px;min-height:44px;padding-inline:16px;gap:7px;border-radius:10px}
@@ -255,7 +257,6 @@ dialog[open]{animation:enter-pop .25s ease}
 @media(max-width:880px){
 .intro .copy p{margin-inline:auto}
 .intro .copy h1{font-size:min(11.65vw,58px);margin:0 0 16px}
-#top-menu+#hamburger{margin-left:auto}
 .jump-wrap{width:97%}
 .jump a{flex-direction:column;gap:4px;font-size:13px}
 .jump a+a:before{display:none}
@@ -306,12 +307,15 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-data h2{font-size:clamp(29px,8.1vw,37px)}
 .intro .copy p{font-size:clamp(14px,3.62vw,16px)}
 }
-@media(min-width:375px) and (max-width:600px){
-.headrow{gap:1.6vw}
-.app-nav{margin-left:1vw;gap:clamp(9px,2.6vw,15px)}
-.nav-down{font-size:12px;width:auto;padding-inline:9px}
-.nav-down span{display:inline}
-.nav-down svg{display:none}
+@media(max-width:435px){
+.headrow{width:94%}
+.logo span{display:none}
+.app-nav{margin-left:3.2vw;gap:4.7vw}
+}
+@media(max-width:360px){
+.app-nav{margin-left:1vw;gap:3vw}
+.app-nav button{font-size:13px}
+.nav-down{font-size:11px;padding-inline:7px}
 }
 
 /* A single highlight travels with the PM clip. All four rows share a height. */
@@ -1602,10 +1606,7 @@ dialog[open]{animation:enter-pop .25s ease}
 @keyframes po-pulse{25%,65%{box-shadow:0 0 0 4px #296bff29,0 0 0 1px #336bfe9c}}
 @keyframes po-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .intro:has(.po-host) .stage-tools{bottom:-19px}
-@media (max-width:1000px) and (min-width:881px){.headrow{gap:2vw}.app-nav{gap:17px;margin-left:0}#top-menu{gap:2vw}}
-@media (max-width:600px){.app-nav{gap:clamp(8px,2.6vw,13px);margin-left:0}.headrow{gap:2vw}.nav-down{flex:none}.intro:has(.po-host) .stage-tools{bottom:-26px}.hero-actions:has([data-id=POMS]) .button{padding-inline:13px}}
-@media (max-width:390px){#top .logo{font-size:16px;gap:4px}#top .logo svg{width:24px}.app-nav button{font-size:13px}#hamburger{width:25px}}
-@media (max-width:349px){#top .logo{font-size:0;gap:0}#top .app-nav{margin-left:auto}}
+@media (max-width:600px){.intro:has(.po-host) .stage-tools{bottom:-26px}.hero-actions:has([data-id=POMS]) .button{padding-inline:13px}}
 
 .dr-editor{display:grid;grid-template-columns:424px 1fr;flex:1;min-height:0}
 .dr-left{background:#f6f9fe}
@@ -1720,7 +1721,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .platform-download:disabled{cursor:default;opacity:1;min-height:52px;-webkit-text-fill-color:currentColor}
 .platform-download[data-platform=windows]{color:#1a293e;background:#ffffffef;border-color:#d4dfef}
 .platform-download[data-platform=windows] svg{color:#2871d9}
-.version-head,.maker-detail a,.byline,.foothome,.legal,.foothome nav{display:flex;align-items:center}
+.version-head,.maker-detail a,.byline,.legal{display:flex;align-items:center}
 .version-head{gap:8px 15px;flex-wrap:wrap;margin-bottom:12px}
 .version-head>span{font-size:12px;color:#68738a;background:#eceff5;border-radius:16px;padding:4px 9px}
 #updates{min-width:0}
@@ -1736,8 +1737,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .log-date{font-size:13px;color:#70798d;white-space:nowrap}
 .log p{grid-column:2/-1;color:var(--steel);font-size:14px;line-height:1.65;text-wrap:pretty}
 /* One community section for all products. */
-.community{padding-bottom:24px}
-.co-build{text-align:center;padding:clamp(44px,4.2vw,72px) 0 clamp(26px,2.8vw,42px)}
+.co-build{text-align:center;padding:clamp(44px,4.2vw,72px) 0}
 .co-build h2,.reviews h2{font-size:clamp(32px,3vw,44px);font-weight:620;letter-spacing:-.04em;line-height:1.26}
 .people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(584px,100%);margin:32px 0 25px}
 .people button{color:#596378;gap:13px;font-size:15px;font-weight:510;white-space:nowrap;border-radius:14px}
@@ -1752,53 +1752,113 @@ dialog[open]{animation:enter-pop .25s ease}
 .maker-detail a:hover{color:#122e8c}
 .maker-detail>*,.reviews figure{animation:community-enter .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes community-enter{from{opacity:0;transform:translateY(8px)}}
+/* Keep each testimonial and its speaker together in the right column. */
 .reviews{
-  display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;gap:6%;
-  padding:clamp(26px,2.6vw,42px) clamp(32px,5.7vw,96px);
-  background:radial-gradient(ellipse 60% 110% at 0 100%,#dce9ff,transparent),linear-gradient(118deg,#f3f7ff,#f6f6ff);
-  border:1px solid #e6ecfc;border-radius:26px;color:#192744
+  padding:clamp(64px,6.6vw,96px) 0;color:white;
+  background:radial-gradient(ellipse 48% 118% at -3% 100%,#354c93,transparent),linear-gradient(135deg,#141f3f,#101426)
 }
-.reviews h2{font-size:clamp(24px,2.25vw,33px)}
-#review-num{display:flex;gap:5px;margin-top:16px;width:124px}
-#review-num i{height:4px;border-radius:6px;background:#baccee99;flex:1;overflow:hidden}
-#review-num .read{background:#7ea3f7}
-#review-num .reading:after{content:'';display:block;height:100%;background:var(--blue);border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
+.review-grid{display:grid;grid-template-columns:40% 52%;gap:8%;align-items:center;text-align:left}
+#review-num{display:flex;gap:6px;margin-top:23px;width:152px}
+#review-num i{height:4px;border-radius:6px;background:#ffffff30;flex:1;overflow:hidden}
+#review-num .read{background:#a5c2ff}
+#review-num .reading:after{content:'';display:block;height:100%;background:#a5c2ff;border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
 @keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.reviews blockquote{font-size:clamp(17px,1.45vw,22px);line-height:1.72;min-height:3.44em;font-weight:490;letter-spacing:.005em;text-wrap:balance}
-.byline{margin-top:15px;gap:10px;color:#3a4d70;font-size:14px;font-weight:520}
-.byline span{border-left:1px solid #c2cfe8;padding-left:10px;font-size:13px;color:#60749b;letter-spacing:.025em}
-.community-note{display:block;text-align:center;font-size:12px;color:#737e92;margin-top:14px}
-@media(max-width:880px){
-  .reviews{grid-template-columns:1fr;gap:16px;border-radius:20px;padding:26px 30px}
-  .review-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
-  #review-num{width:min(108px,38%);margin-top:0}
+.reviews blockquote{font-size:clamp(20px,1.7vw,27px);line-height:1.75;font-weight:475;letter-spacing:.1px;text-wrap:pretty;text-indent:-.5em}
+#review-text{min-height:calc(5.25em + 62px);display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
+.byline{margin-top:20px;gap:12px;color:#f2f6ff;font-size:15px;font-weight:520}
+.byline .person{width:42px;height:42px}
+.byline span{border-left:1px solid #ffffff35;padding-left:12px;font-size:13px;color:#bcccf1;letter-spacing:.025em}
+.community-note{display:block;font-size:12px;color:#b5c4e2;margin-top:17px}
+@media(max-width:1000px){
+  .review-grid{grid-template-columns:34% 60%;gap:6%}
+  .reviews blockquote,#review-text{font-size:18px}
+}
+@media(max-width:700px){
+  .reviews{padding:42px 0}
+  .review-grid{grid-template-columns:1fr;gap:24px}
+  .review-heading{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .reviews h2{font-size:26px}
+  #review-num{width:min(108px,30vw);margin-top:0}
+  .community-note{grid-column:1/-1;font-size:11px;margin-top:9px}
+  .reviews blockquote{font-size:17px;text-indent:0}
+  #review-text{font-size:17px;min-height:calc(5.25em + 48px)}
+  .byline{margin-top:14px;font-size:13px}
+  .byline .person{width:34px;height:34px}
 }
 @media(max-width:600px){
-  .people{margin:26px 0 22px}
+  .people{grid-template-columns:1fr 1fr 1.2fr 1fr;margin:26px 0 22px}
   .people button{font-size:clamp(11px,3.15vw,14px);gap:11px}
   .people button svg{width:clamp(40px,12vw,54px);height:auto}
   .maker-detail h3{font-size:20px}
   .maker-detail p{font-size:14px;line-height:1.75}
-  .reviews{padding:23px 20px;gap:13px}
-  .reviews h2{font-size:21px}
-  .reviews blockquote{font-size:16px;min-height:5.16em;text-wrap:pretty}
-  .byline{margin-top:12px;font-size:13px}
-  .community-note{font-size:11px}
+}
+@media(max-width:360px){
+  #review-text{min-height:calc(7em + 48px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .reviews{align-items:start}
-  .reviews figure+figure{margin-top:18px;padding-top:18px;border-top:1px solid #d8e2f5}
-  .reviews blockquote{min-height:0}
+  .review-grid{align-items:start}
+  .reviews figure+figure{margin-top:24px;padding-top:24px;border-top:1px solid #ffffff2b}
+  #review-text{min-height:0}
 }
-.foothome,.legal{justify-content:space-between;gap:20px}
-.foothome{padding:42px 0 30px}.foothome .logo{font-size:18px}
-.foothome nav{color:#555e71;font-size:14px;gap:30px;flex-wrap:wrap}
-.foothome button:hover{color:var(--blue)}
-.legal{flex-wrap:wrap;gap:8px 18px;padding:22px 0 34px;font-size:12px;color:#788193;border-top:1px solid var(--divider)}
+/* A task-based help directory shared by all products. */
+.support{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(44px,min(6vw,50svh - 297px),94px)}
+.support-intro{padding-top:16px}
+.support-intro h2{font-size:clamp(32px,3vw,44px);line-height:1.26;letter-spacing:-.04em;font-weight:620}
+.support-intro p,.support-topic,.support-names,.support-names button{display:flex;align-items:center}
+.support-intro p{gap:9px;color:var(--steel);font-size:clamp(14px,1.16vw,17px);line-height:1.6;margin-top:18px}
+.support-list{padding:0;margin:0;list-style:none}
+.support-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 0}
+.support-list li+li{border-top:1px solid var(--divider)}
+.support-topic{gap:17px}
+.support-topic>.glyph{color:var(--blue)}
+.support-topic h3{font-size:17px;line-height:1.5;font-weight:580;letter-spacing:-.015em}
+.support-topic p{margin-top:3px;font-size:13px;line-height:1.45;color:#697385}
+.support-names{gap:clamp(3px,.7vw,12px);flex-wrap:wrap;justify-content:flex-end}
+.support-names button{gap:7px;min-height:38px;padding:0 10px;color:#255fd6;background:#f3f7ff;border-radius:9px;font-size:15px;font-weight:520;white-space:nowrap}
+.support-names button span{user-select:text;-webkit-user-select:text}
+.support-names button:hover{background:#e4edff;color:#1342b8}
+.support-names button:active{transform:scale(.97)}
+.support-names button .glyph{opacity:.72}
+.support-names button .glyph:last-child,.support-names button.copied .glyph:first-of-type{display:none}
+.support-names button.copied{background:#e9f8f3;color:#087348}
+.support-names button.copied .glyph:last-child{display:block;opacity:1}
+#copy-feedback:not(:empty){position:fixed;z-index:35;bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;max-width:92vw;width:max-content;background:#151c2e;color:white;padding:13px 20px;border-radius:13px;box-shadow:0 8px 30px #1323401a;font-size:14px;pointer-events:none;animation:community-enter .22s ease-out}
+.legal{justify-content:space-between;gap:10px;padding:22px 0 30px;font-size:13px;color:#687185;border-top:1px solid var(--divider)}
+.legal span span{margin-left:12px}
+.legal .arrowbtn{width:40px;height:40px}
+.legal .arrowbtn:hover{transform:translateY(-3px);color:var(--blue)}
+@media(max-width:1000px){
+  .support{gap:3%}
+  .support-topic{gap:12px}
+  .support-topic h3{font-size:16px}
+  .support-names button{font-size:14px;padding:0 8px;gap:5px}
+}
+@media(max-width:880px){
+  .support{grid-template-columns:1fr;gap:20px;padding-block:54px}
+  .support-intro{padding:0}
+  .support-intro p{margin-top:12px}
+}
+@media(max-width:600px){
+  .support{padding-block:42px 32px;gap:14px}
+  .support-list li{padding:15px 0}
+  .support-topic{gap:10px}
+  .support-topic h3{font-size:15px}
+  .support-topic p{font-size:12px}
+  .support-topic>.glyph{width:18px}
+  .support-names{gap:6px}
+  .support-names button{font-size:13px;padding-inline:8px;min-height:36px}
+  .support-names .glyph{width:12px}
+  .support-list li:first-child{flex-direction:column;align-items:flex-start}
+  .support-list li:first-child .support-names{margin-left:28px}
+  #copy-feedback:not(:empty){font-size:13px;padding:12px 15px}
+}
+@media(max-width:380px){
+  .support-list li{flex-direction:column;align-items:flex-start}
+  .support-names{margin-left:28px;justify-content:flex-start}
+}
 @media(max-width:880px){
 .drop-grid{display:flex;flex-direction:column;gap:48px;align-items:stretch}
 .release-zone{padding:60px 0}
-.foothome{flex-wrap:wrap}.foothome nav{order:3;width:100%;gap:17px 24px}
 }
 @media(max-width:600px){
 .platforms{gap:8px;width:min(310px,100%)}
@@ -1807,7 +1867,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .log{grid-template-columns:42px minmax(0,1fr) auto;gap:7px 10px;padding:14px 0}
 .log h3{font-size:15px}.log .vtag{font-size:12px}
 .log-date{font-size:11px}.log p{grid-column:1/-1}
-.legal{font-size:11px}.foothome nav{font-size:13px;gap:17px}
+.legal{font-size:12px;padding-block:18px 24px}
 }
 @media(max-width:360px){
 .platform-download{gap:6px;font-size:13px}.platform-download svg{width:18px;height:18px}
@@ -4798,9 +4858,9 @@ const releases={
 // The same people, reviews and current selections stay in place across products.
 const sharedChoice={creator:0,review:0}
 const creators=[
-  ['销售','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
-  ['运营','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
-  ['研发','Vincent 创客','AI 机器人','Vincent 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
+  ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
+  ['销售','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
+  ['研发','Winston 创客','AI 机器人','Winston 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
   ['设计','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
 ]
 const reviews=[
@@ -4844,8 +4904,8 @@ function releaseSection(){
   </section>`
 }
 function extraSections(){
-  return `<div class="community wrap">
-    <section class="co-build" id="team" data-chapter="team" aria-labelledby="team-heading">
+  return `<div class="community">
+    <section class="co-build wrap" id="team" data-chapter="team" aria-labelledby="team-heading">
       <h2 id="team-heading">共创团队</h2>
       <div class="people" role="group" aria-label="选择共创团队">
         ${creators.map(([portrait,name],i)=>`<button type="button" aria-pressed="${i===sharedChoice.creator}" aria-controls="maker-story" data-role="${i}">${avatar(portrait,56)}<span>${name}</span></button>`).join('')}
@@ -4853,22 +4913,88 @@ function extraSections(){
       <div id="maker-story" class="maker-detail" aria-live="polite" aria-atomic="true"></div>
     </section>
     <section id="reviews" class="reviews" data-chapter="reviews" aria-labelledby="reviews-heading">
-      <div class="review-heading">
-        <h2 id="reviews-heading">用户评价</h2>
-        <div id="review-num" aria-hidden="true"></div>
+      <div class="wrap review-grid">
+        <div class="review-heading">
+          <h2 id="reviews-heading">用户评价</h2>
+          <div id="review-num" aria-hidden="true"></div>
+          <small class="community-note">共创故事和用户评价为示例</small>
+        </div>
+        <div id="review-text" aria-live="off"></div>
       </div>
-      <div id="review-text" aria-live="off"></div>
     </section>
-    <small class="community-note">共创故事和用户评价为示例</small>
   </div>`
 }
+// Group the directory by the task someone needs help with.
+const supportTopics=[
+  ['headset','使用疑问','实施顾问',['覃家宝','邓智仁','林家杰']],
+  ['messages-square','会话与 AI 接待','SCRM 产品经理',['张奥']],
+  ['workflow','业务流程与功能反馈','SCM 产品经理',['覃文康']],
+  ['file-spreadsheet','识图、报价与下单','POMS 产品经理',['陈志良','李顺鹏']],
+  ['users-round','项目协调与需求对接','产品项目负责人',['范高奎']]
+]
+function contactSection(){
+  return `<section id="contact" data-chapter="contact" aria-labelledby="contact-title">
+    <div class="wrap support">
+      <div class="support-intro">
+        <h2 id="contact-title">联系我们</h2>
+        <p><svg width="24" height="22" viewBox="0 0 30 26" aria-hidden="true">
+          <path fill="#2778F5" d="M12.1 1C5.4 1 .6 5.2.6 10.4c0 3.1 1.8 5.8 4.9 7.7L4.6 22l4.9-2.6c6.4 1.4 14.1-2.6 14.1-9S18.7 1 12.1 1Z"/>
+          <path fill="#18C48A" stroke="white" stroke-width="1.5" d="M19.8 7.6c5.5 0 9.6 3.5 9.6 8 0 2.5-1.5 4.8-3.9 6.2l.7 3.4-4.1-2.1c-6 1.1-12-2.3-12-7.5 0-4.5 4.3-8 9.7-8Z"/>
+          <g fill="white"><circle cx="16.6" cy="14.7" r="1.15"/><circle cx="22.8" cy="14.7" r="1.15"/></g></svg>
+          点击姓名复制，在企业微信中搜索</p>
+      </div>
+      <ul class="support-list">${supportTopics.map(([glyph,topic,role,names])=>`
+        <li>
+          <div class="support-topic">${icon(glyph,21)}<div><h3>${topic}</h3><p>${role}</p></div></div>
+          <div class="support-names">${names.map(name=>`<button type="button" data-copy-name="${name}" aria-label="复制姓名 ${name}" title="复制姓名"><span>${name}</span>${icon('files',14)}${icon('check',14)}</button>`).join('')}</div>
+        </li>`).join('')}
+      </ul>
+    </div>
+    <div id="copy-feedback" role="status" aria-live="polite"></div>
+  </section>`
+}
 function footerHtml(){
-  return `<div class="wrap"><div class="foothome"><a class="logo" href="#" data-go="home">${brand(28)}营销 OS</a>
-  <nav aria-label="底部导航"><button data-app="SCRM">SCRM</button><button data-app="CRM">CRM</button><button data-app="POMS">POMS</button>${product==='SCRM'?'<button data-go="download">下载应用</button>':''}<button data-go="updates">迭代历史</button><button data-go="team">共创团队</button><button data-go="reviews">用户评价</button></nav>
-  <button class="arrowbtn" aria-label="回到顶部" data-go="home">${icon('arrow-up',18)}</button></div>
-  <div class="legal"><span>© 2026 营销 OS</span><span>designed by 出海找我团队</span></div></div>`
+  return `<div class="wrap legal">
+    <span>© 2026 <span>Design by 出海找我团队</span></span>
+    <button class="arrowbtn" aria-label="回到顶部" data-go="home">${icon('arrow-up',18)}</button>
+  </div>`
+}
+function wireContacts(){
+  const message=$('#copy-feedback')
+  let active,timeout
+  function clear(){
+    clearTimeout(timeout)
+    active?.classList.remove('copied')
+    active=null
+    message.textContent=''
+  }
+  for(const button of $$('[data-copy-name]')){
+    button.onclick=async()=>{
+      clear()
+      active=button
+      const name=button.dataset.copyName
+      try{
+        await navigator.clipboard.writeText(name)
+        if(active!==button)return
+        button.classList.add('copied')
+        message.textContent=`已复制「${name}」，可在企业微信中搜索`
+      }catch{
+        if(active!==button)return
+        // Keep the name selectable if clipboard permissions are unavailable.
+        const selection=window.getSelection()
+        const range=document.createRange()
+        range.selectNodeContents($('span',button))
+        selection.removeAllRanges()
+        selection.addRange(range)
+        message.textContent=`请手动复制「${name}」，在企业微信中搜索`
+      }
+      timeout=setTimeout(clear,2600)
+    }
+  }
+  cleanups.push(clear)
 }
 function wireSections(){
+  wireContacts()
   const makers=$$('.people button')
   const detail=$('.maker-detail')
   function featureLink(container,prod,scene,point){
@@ -4943,10 +5069,10 @@ const products={
      hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端查看，仅占用 WhatsApp 官方一个登录席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
-    {id:'pm',label:'PM 工具箱',navLabel:'PM 工具',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',loop:true,
+    {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',loop:true,
      points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方选一条译文，再点发送。也可以切换语言、选发资料或查看公海预警。'},
-    {id:'rep',label:'AI 员工',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',loop:true,
+    {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',loop:true,
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
      hint:'设置客户未回复时的激活计划，查看线索分配、接收和后续沟通。'},
     {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'读懂会话，',line:'看清项目价值。',tone:'#764ae7',loop:true,
@@ -5013,13 +5139,14 @@ pop.addEventListener('click',e=>{
 })
 function topbar(){
   $('#top').innerHTML=`<div class="wrap headrow">
-  <a class="logo" href="#${product.toLowerCase()}" data-go="home">${brand()}营销 OS</a>
+  <a class="logo" href="#${product.toLowerCase()}" data-go="home" aria-label="营销 OS">${brand()}<span>营销 OS</span></a>
   <nav class="app-nav" aria-label="切换产品">${apps.map(p=>`<button class="switch-app" data-app="${p}" aria-pressed="${product===p}">${p}</button>`).join('')}</nav>
   <nav id="top-menu" aria-label="官网栏目">
     <a href="#${product.toLowerCase()}/updates" data-go="updates">迭代历史</a>
     <a href="#${product.toLowerCase()}/team" data-go="team">共创团队</a>
+    <a href="#${product.toLowerCase()}/contact" data-go="contact">联系我们</a>
   </nav>
-  ${product==='SCRM'?`<button class="button black nav-down" data-go="download" aria-label="下载应用">${icon('download',16)}<span>下载应用</span></button>`:''}
+  <a class="button black nav-down" href="#scrm/download" data-go="download">${icon('download',16)}<span>下载 SCRM</span></a>
   <button id="hamburger" aria-label="展开导航" aria-controls="top-menu" aria-expanded="false" data-action="menu">${icon('menu',22)}</button>
   </div>`
 }
@@ -5065,7 +5192,7 @@ function chapter(f,i){
 }
 function chapters(){
   const items=current().slice(1)
-  const links=items.map(f=>`<a href="#${product.toLowerCase()}/${f.id}" data-go="${f.id}" data-jump="${f.id}">${icon(f.glyph,20)}<span>${f.navLabel||f.label}</span></a>`).join('')
+  const links=items.map(f=>`<a href="#${product.toLowerCase()}/${f.id}" data-go="${f.id}" data-jump="${f.id}">${icon(f.glyph,20)}<span>${f.label}</span></a>`).join('')
   return `<nav class="jump" aria-label="${product} 功能导航"><div class="wrap jump-wrap">${links}</div></nav>`
 }
 function productTour(){
@@ -5257,13 +5384,18 @@ function scrollSpy(){
   const trigger=Math.max(innerHeight*.43,$('#top').offsetHeight+$('.jump').offsetHeight+12)
   let name=current()[0].id
   for(const el of $$('[data-chapter]'))if(!el.hidden&&el.getBoundingClientRect().top<trigger)name=el.dataset.chapter
-  if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2)name='reviews'
+  if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2)name='contact'
   setAnchor(name)
   $('#top').classList.toggle('elevated',scrollY>12)
 }
 function navigate(id,instant=false,write=true){
   closeMenu()
-  const name=id==='home'?current()[0].id:id==='download'&&product!=='SCRM'?'updates':id
+  if(id==='download'&&product!=='SCRM'){
+    product='SCRM'
+    render()
+    instant=true
+  }
+  const name=id==='home'?current()[0].id:id
   // Existing bookmarks still resolve to the corresponding image in the one board.
   const target=document.getElementById(isData(name)?'data':name)
   const el=name==='updates'&&innerWidth>880?target?.closest('.release-zone'):target
@@ -5287,7 +5419,7 @@ function render(){
   instances.forEach(c=>c.destroy());cleanups.forEach(fn=>fn());cleanups=[]
   active=''
   topbar()
-  $('#site').innerHTML=hero(current()[0])+productTour()+extraSections()
+  $('#site').innerHTML=hero(current()[0])+productTour()+extraSections()+contactSection()
   $('#foot').innerHTML=footerHtml()
   instances=$$('.demo-stage',$('#site')).map(el=>mountStage(el))
   wireSections()
@@ -5299,7 +5431,7 @@ function route(){
   if(target!==product){product=target;render()}
   const legacy={chat:'cloud',materials:'pm',sales:'dashboard'}
   const dest=target==='POMS'&&['pi','order'].includes(id)?'documents':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
-  navigate(dest||(['updates','team','reviews','download'].includes(prod)?prod:'home'),true,false)
+  navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
   if(target==='POMS'&&id==='order')instances.find(c=>c.name==='documents')?.jump('detail')
   scrollSpy()
 }
