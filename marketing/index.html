@@ -289,7 +289,9 @@ dialog[open]{animation:enter-pop .25s ease}
 @media(max-width:600px){
 #overview .demo-fit{aspect-ratio:512/506}
 #overview .demo-screen{width:512px}
-#overview .sc-accounts{width:62px;padding-inline:4px}
+#overview .sc-brief-list{width:56px;padding:10px 5px;gap:8px}
+#overview .sc-brief-list :is(.sc-list-title,button>span:not(.sc-initial)){display:none}
+#overview .sc-brief-list>button{min-height:45px;justify-content:center}
 .intro .hero-body{padding-top:33px;gap:26px}
 }
 
@@ -362,6 +364,60 @@ dialog[open]{animation:enter-pop .25s ease}
   .clip-highlight{left:-9px;right:-6px}
 }
 
+/* Sales communication report, inside the 1.4 client frame. */
+.sa-report{height:calc(100% - 40px);position:relative;padding:17px;background:#f5f8fd;display:flex;flex-direction:column;overflow:hidden}
+.sa-report strong,.sa-stats strong{font-variant-numeric:tabular-nums;font-weight:620;color:#213350}
+.sa-metrics,.sa-members,.sa-stats,.sa-phases,.sa-assignee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.sa-metrics>div,.sc-host .sa-member{border:1px solid #e0e6f0;border-radius:11px;background:white;box-shadow:0 3px 7px #34466404}
+.sa-metrics>div{font-size:11px;color:#708199;padding:10px 12px 8px}
+.sa-metrics>div:first-child,.sa-report mark,.sa-event.risk{background:#fff8e9;color:#97590f;border-color:#fae7bd}
+.sa-metrics>div:first-child :is(strong,small){color:inherit}
+.sa-metrics strong{font-size:21px;line-height:1.2;display:inline-block;margin:5px 3px 0 0}
+.sa-title,.sa-person,.sa-card-foot,.sa-card-foot>span,.sa-detail-head,.sa-project,.sa-event,.sa-saved{display:flex;align-items:center;gap:8px}
+.sa-title{margin:16px 1px 10px;font-size:14px;justify-content:space-between}
+.sa-members{flex:1;grid-template-columns:1fr 1fr;gap:12px}
+.sc-host .sa-member{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;padding:14px 15px;color:#394e6b}
+.sc-host .sa-member:hover{border-color:#97b7f3;box-shadow:0 4px 10px #315ba411}
+.sa-person b{font-size:14px;color:#213350}
+.sa-report em,.sa-report mark{display:inline-flex;align-items:center;border-radius:5px;font-size:11px;font-style:normal;padding:3px 7px}
+.sa-report em,.sa-saved{color:#0e7a5a;background:#e8f8f2}
+.sa-person em,.sa-detail-head small,.sa-detail-head button:last-child,.sa-project em:first-of-type,.sa-saved span{margin-left:auto}
+.sa-stats{grid-template-columns:1.34fr 1fr 1fr;border-bottom:1px solid var(--br);padding:3px 0 10px}
+.sa-stats strong{display:block;font-size:16px;margin-top:3px}
+.sa-progress{min-height:61px;line-height:1.58;font-size:12px}
+.sa-progress small{color:#3467c0;margin-bottom:4px}
+.sa-card-foot{justify-content:space-between;color:#2459bd;font-size:12px}
+.sa-card-foot>span{gap:4px}
+.sa-veil,.sa-modal{position:absolute;inset:0;background:#172f531f}
+.sa-detail{position:absolute;right:0;inset-block:0;width:350px;background:#fff;box-shadow:-9px 0 27px #22395c1a;padding:12px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.sa-detail.enter{animation:sa-in calc(.43s / var(--demo-speed,1)) cubic-bezier(.2,.8,.2,1) both}
+@keyframes sa-in{from{transform:translateX(100%)}}
+.sa-detail-head{font-size:14px;padding-bottom:9px;border-bottom:1px solid var(--br);gap:6px}
+.sa-project{padding-top:3px;gap:6px}
+.sa-project strong{font-size:15px}
+.sa-project em:last-child{color:#3566bf;background:#e9f2ff}
+.sa-phases{isolation:isolate;gap:0;position:relative;margin:3px 0}
+.sa-phases span{position:relative;display:grid;justify-items:center;gap:5px;font-size:11px;color:#8895ab}
+.sa-phases i{height:9px;width:9px;border-radius:50%;background:#dee6f1;z-index:1}
+.sa-phases span+span:before{content:'';position:absolute;width:100%;height:2px;right:50%;top:3.5px;background:#dee6f1}
+.sa-phases :is(.current,.past) i,.sa-phases span:is(.past,.current):before{background:#87a9ef}
+.sa-phases .current i{background:#2864f5;box-shadow:0 0 0 4px #e3edff}
+.sa-phases .current{color:#2459bd;font-weight:600}
+.sa-event,.sa-detail p,.sa-form p{font-size:12px;line-height:1.55;color:#485971}
+.sa-event{gap:7px;background:#f4f6fa;padding:8px 10px;align-items:flex-start;border-radius:8px}
+.sa-event svg{margin-top:2px}
+.sa-event b{display:block;font-size:11.5px;margin-bottom:1px}
+.sa-event.action{background:#eef5ff;color:#284f99}
+.sa-detail .sc-solid,.sa-form .sc-solid,.sa-saved{min-height:34px;width:100%}
+.sa-saved{border-radius:7px;padding:7px 10px;font-size:12px;font-weight:600}
+.sa-saved span{font-weight:400}
+.sa-modal{z-index:2;background:#16264344;display:grid;place-items:center}
+.sa-form{width:332px;padding:16px 20px 18px;background:#fff;border-radius:14px;box-shadow:0 10px 36px #15284b33}
+.sa-form strong{display:block;margin:16px 0 3px;font-size:16px}
+.sa-assignee{grid-template-columns:1fr 1fr;margin:12px 0;padding:10px 12px;background:#f4f7fc;border-radius:7px;font-size:11.5px;color:var(--muted)}
+.sa-assignee b{display:block;color:#293e61;margin-top:2px;font-size:13px}
+.sa-form p{margin:4px 0 16px}
+
 /* Shared shell for the simplified SCRM client, always drawn at 680 × 460. */
 .sc-host{position:relative;width:100%;height:100%;--br:#e3e9f1;--muted:#748198;--sc:#2864f5;color:#1a2a42;letter-spacing:0;text-align:left;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
 .sc-host b{font-weight:600}
@@ -385,15 +441,26 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-x:hover{background:#eaf0fc}
 .sc-x svg{width:14px;height:14px}
 .sc-workspace{display:flex;height:calc(100% - 40px);position:relative}
-.sc-accounts,.sc-tools{display:flex;flex-direction:column;align-items:center;flex:none}
-.sc-accounts{width:78px;padding:15px 7px;gap:8px;background:#f8fafe;border-right:1px solid #e3e9f1;color:#586981}
-.sc-signin{font-size:12px;line-height:18px;font-weight:550;margin-bottom:3px}
-.sc-accounts .sc-account{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;padding:9px 0 7px;border-radius:11px;font-size:11.5px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sc-accounts button.sc-account:hover{background:#f0f4fb}
-.sc-accounts .sc-account.selected{background:#e8f0ff;box-shadow:inset 0 0 0 1px #d4e3fd;color:#2456b2;font-weight:550}
-.sc-account i,.sc-initial{display:grid;place-items:center;border-radius:50%;font-size:11px;font-style:normal;font-weight:550;color:white;flex:none}
-.sc-account i{position:relative;width:31px;height:31px;font-size:12px}
-.sc-account i:after{content:'';width:8px;height:8px;border:1.5px solid white;background:#13ba86;border-radius:50%;position:absolute;bottom:-1px;right:-1px}
+.sc-list,.sc-tools{display:flex;flex-direction:column;align-items:center;flex:none}
+.sc-initial{display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:550;color:white;flex:none}
+.sc-list{width:158px;border-right:1px solid #e3e9f1;padding:10px 7px;gap:5px;background:#fff}
+.sc-list-title{display:flex;align-items:center;gap:6px;width:100%;font-size:12px;font-weight:550;padding:6px 7px;color:#60718a;margin-bottom:4px}
+.sc-list>button{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:100%;padding:10px 7px;text-align:left;border:1px solid transparent;border-radius:9px;min-height:56px}
+.sc-list>button:hover{background:#f4f7fc}
+.sc-list .selected{background:#eaf2ff;border-color:#d8e6fe}
+.sc-list span:not(.sc-initial){min-width:0;flex:1}
+.sc-list b,.sc-list small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-list small{font-size:11px;margin-top:3px}
+.sc-list .selected small{color:#3368cf}
+.sc-brief-list{width:125px;padding-inline:5px}
+.sc-brief-list>button{gap:6px;padding:8px 5px}
+.sc-brief-list>button b{font-size:12px}
+.sc-mini{width:52px;padding:10px 5px;gap:9px}
+.sc-mini>button{justify-content:center;min-height:41px;padding:4px}
+.sc-still .sc-list{width:193px;gap:4px;padding:10px 9px}
+.sc-contact{width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:1px 7px;padding:7px;border:1px solid transparent;border-radius:9px}
+.sc-contact time{font-size:10px;color:#7b8ba0;align-self:start;padding-top:2px}
+.sc-contact>small{grid-column:1/-1}
 .sc-tools{width:39px;border-left:1px solid var(--br);padding:12px 0;gap:9px;background:white}
 .sc-tools button{border-radius:8px;width:29px;height:29px;color:#5f6e86}
 .sc-tools button:is(.selected,:hover){background:#e9f1ff;color:var(--sc)}
@@ -492,7 +559,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-still{pointer-events:none;user-select:none}
 .sc-still *{animation:none!important;transition:none!important}
 .sc-still .sc-online,.sc-devices,.sc-device-note{display:flex;align-items:center;gap:8px}
-.sc-still .sc-online{margin-right:6px;color:#367365}
+.sc-still .sc-online{color:#367365}
+.sc-still .sc-appbar .sc-devices{padding-left:12px;margin:0 4px;border-left:1px solid var(--br);gap:6px}
 .sc-still .sc-thread-tabs{font-size:11.5px;color:#586980}
 .sc-still .sc-thread-tabs span{padding:4px 9px;border-radius:6px;color:#285cd7;background:#e7f0ff}
 .sc-devices{color:#3567b5;font-size:12px}
@@ -598,6 +666,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .tx-chat:has(.sc-fresh) .tx-msg{flex:none}
 .tx-chat:has(.sc-fresh) .tx-paper img{height:48px}
 .tx-write,.tx-glass{position:absolute;bottom:11px;left:10px;right:10px;padding:6px 8px;border-radius:14px;background:white;display:flex;align-items:center;gap:11px;box-shadow:0 4px 18px #3438400c}
+.tx-write{min-height:44px}
 .tx-write .tx-send{color:#fff;width:32px;height:32px;border-radius:50%;background:#0daa70}
 .tx-write .tx-send:hover{background:#078c61;color:white}
 .tx-write .tx-draft{flex:1;justify-content:flex-start;font-size:13px}
@@ -680,7 +749,7 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 .rp-window b{font-weight:600}
 .rp-window small{font-size:13px;color:var(--rp-mute)}
-.rp-window button:focus-visible,.rp-window select:focus-visible{outline:2px solid #7ca5ff;outline-offset:2px}
+.rp-window button:focus-visible{outline:2px solid #7ca5ff;outline-offset:2px}
 .rp-window button:active{transform:scale(.97)}
 .rp-fill{flex:1}
 .rp-bar,.rp-row,.rp-btn,.rp-tool,.rp-toggle,.rp-score,.rp-collect,.rp-summary,.rp-facts>div,
@@ -704,6 +773,9 @@ dialog[open]{animation:enter-pop .25s ease}
 
 /* SCRM account rail and conversation. */
 .rp-inbox{display:flex;height:100%}
+.rp-inbox .sc-mini{width:58px;padding:10px 6px;gap:12px}
+.rp-inbox .sc-mini>button{min-height:45px}
+.rp-inbox .sc-initial{font-size:12px}
 .rp-out i,.rp-rule-tabs i{display:grid;place-items:center;font-style:normal;width:31px;height:31px;color:#fff;border-radius:50%;background:#285792;font-weight:500}
 .rp-room{flex:1;min-width:0;background:#f2f6fc}
 .rp-room .rp-bar{padding:0 14px;gap:10px}
@@ -746,10 +818,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-rule-tabs [aria-pressed=true] i{color:#fff;background:var(--rp-blue)}
 .rp-rule{padding:15px 17px;border:1px solid var(--rp-edge);border-radius:11px;display:grid;gap:10px;box-shadow:0 2px 7px #243a6306}
 .rp-conditions{padding:10px 12px;background:#f2f6fc;border-left:3px solid #427de9;border-radius:6px;display:grid;gap:7px;font-size:13px}
-.rp-conditions span,.rp-conditions select{min-width:116px;padding:0 9px;height:29px;line-height:27px;color:#35455b;background:#fff;border:1px solid #dde5ef;border-radius:5px}
-.rp-hours{position:relative;display:block;width:116px;height:29px}
-.rp-hours select{display:block;width:100%;padding-right:30px;cursor:pointer;font:inherit;appearance:none;-webkit-appearance:none}
-.rp-hours .glyph{position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:#60718c}
+.rp-conditions span{min-width:116px;padding:0 9px;height:29px;line-height:27px;color:#35455b;background:#fff;border:1px solid #dde5ef;border-radius:5px}
+.rp-conditions .rp-hours{font-weight:600;color:#2557bd}
 .rp-conditions small{width:20px;text-align:center}
 .rp-segment{display:flex;gap:2px;padding:2px;background:#eff3f9;border-radius:7px;font-size:13px}
 .rp-segment button{height:25px;padding:0 12px;color:var(--rp-mute);border-radius:5px}
@@ -1902,28 +1972,120 @@ const playGlyph=`<svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 
 const pointer=`<svg width="26" height="31" viewBox="0 0 28 33" fill="#1c2332" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 2 25 17l-10 1.6L10 29Z"/></svg>`
 function safeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 
+// A self-contained illustration of the 1.4 report, project drawer and confirmed task.
+// All names, figures and decisions belong to this playback only.
+function createSalesAnalysis(button,glyph,inPop){
+  const members=[
+    {name:'陈悦',team:'中东项目组',avatar:'女',messages:126,clients:18,days:22,project:'迪拜酒店',customer:'Alex M•••',
+      stage:2,summary:'客户已收到报价，要求拆分运费和安装费。',risk:'总价尚未确认',promise:'明天给客户发送分项报价。',
+      task:'发送分项报价',action:'单列运费和安装费，确认客户能否接受总价。'},
+    {name:'梁泽',team:'欧洲项目组',avatar:'男',messages:82,clients:12,days:16,project:'伦敦酒店大堂',customer:'Ella K•••',
+      stage:1,summary:'客户倾向暖色系沙发，正在比较面料。',risk:'面料色号未定',promise:'明天提供两款暖色面料样板。',
+      task:'确认面料色号',action:'将两款面料样板发给设计师，确认色号。'}
+  ]
+  const stages=['需求确认','方案沟通','方案报价','下定回款']
+  const metrics=[['项目需关注','2','件'],['使用 WhatsApp','2','人'],['WhatsApp 无记录','0','人'],['WhatsApp 低频','0','人']]
+  let active=-1,confirming=false
+  const added=new Set()
+  function act(key){
+    if(key==='team'){active=-1;confirming=false}
+    else if(key.startsWith('inspect-')&&!confirming){
+      const index=Number(key.slice(8))
+      if(members[index])active=index
+    }else if(key==='prepare'&&active>=0&&!added.has(active))confirming=true
+    else if(key==='editBack')confirming=false
+    else if(key==='confirmTask'&&confirming){added.add(active);confirming=false}
+  }
+  function card(m,i){
+    const stats=[['WhatsApp 消息',m.messages],['触达客户',m.clients+' 位'],['活跃天数',m.days+' 天']]
+    return button('inspect-'+i,`
+      <span class="sa-person">${avatar(m.avatar,32)}<span><b>${m.name}</b><small>${m.team}</small></span>
+        <em>正常使用</em></span>
+      <span class="sa-stats">${stats.map(([label,value])=>`<span><small>${label}</small><strong>${value}</strong></span>`).join('')}</span>
+      <span class="sa-progress"><small>最近项目进展</small><b>${m.project}</b> · ${m.summary}</span>
+      <span class="sa-card-foot">${added.has(i)?`<em>已添加到待办</em>`:`<mark>${m.risk}</mark>`}
+        <span>查看详情 ${icon('arrow-right',13)}</span></span>`,
+      '查看'+m.name+'的销售会话详情','sa-member')
+  }
+  function details(m){
+    const done=added.has(active)
+    return `<div class="sa-veil"></div><aside class="sa-detail" aria-label="项目阶段分析" ${confirming?'inert':''}>
+       <div class="sa-detail-head">${glyph('team','返回销售沟通总览','arrow-left','sc-x')}<b>项目阶段分析</b><small>${m.name} · ${m.team}</small></div>
+       <div class="sa-project"><strong>${m.project}</strong><small>${m.customer}</small><em>WhatsApp</em><em>企微</em></div>
+       <div class="sa-phases">${stages.map((s,i)=>`<span class="${i===m.stage?'current':i<m.stage?'past':''}" ${i===m.stage?'aria-current="step"':''}><i></i>${s}</span>`).join('')}</div>
+       <p>${m.summary}</p>
+       <div class="sa-event">${icon('clock',15)}<span><b>会话中的约定</b>${m.promise}</span></div>
+       <div class="sa-event risk">${icon('eye',15)}<span><b>需关注</b>${m.risk}</span></div>
+       <div class="sa-event action">${icon('check-circle',15)}<span><b>下一步行动建议</b>${m.action}</span></div>
+       ${done?`<div class="sa-saved sc-fresh" role="status">${icon('check-circle',17)} 已添加到待办<span>${m.name} · 明天 18:00</span></div>`:
+          button('prepare',icon('plus',15)+' 添加到待办','','sc-solid')}
+     </aside>`
+  }
+  function confirm(m){
+    return `<div class="sa-modal"><div class="sa-form sc-fresh" role="group" aria-label="确认待办">
+      <div class="sa-detail-head">${icon('calendar-days',17)}<b>添加到待办</b>${glyph('editBack','返回项目阶段分析','x','sc-x')}</div>
+      <strong>${m.task}</strong><small>${m.customer} · ${m.project}</small>
+      <div class="sa-assignee"><span>负责人<b>${m.name}</b></span><span>截止时间<b>明天 18:00</b></span></div>
+      <small>行动内容</small><p>${m.action}</p>
+      ${button('confirmTask','确认添加','','sc-solid')}
+    </div></div>`
+  }
+  function render(){
+    return `<div class="sc-appbar">${glyph('returnSummary','返回会话总结','arrow-left','sc-x')}<i class="sc-chip">${star(15)}</i> AI 销冠 <span>/</span><b>销售分析引擎</b><span>/</span>全局总览
+       <span class="sc-push"></span>${icon('calendar-days',14)} 近 30 天
+       ${glyph('expand',inPop?'收起演示':'放大演示',inPop?'minimize-2':'maximize-2','sc-x')}</div>
+       <div class="sa-report">
+         <div class="sa-metrics">${metrics.map(([label,value,unit])=>`<div><small>${label}</small><strong>${value}</strong> ${unit}</div>`).join('')}</div>
+         <div class="sa-title"><b>销售沟通总览</b><small>WhatsApp · 企微</small></div>
+         <div class="sa-members" ${active>=0?'inert':''}>${members.map(card).join('')}</div>
+         ${active>=0?details(members[active]):''}
+         ${confirming?confirm(members[active]):''}
+       </div>`
+  }
+  return {render,act}
+}
+
 // Redrawn from the local 1.4 views. Only the fictional conversation below ships.
 const brochures=[
   {name:'酒店客房家具图册',label:'Hotel rooms',size:'8.6 MB',img:'bed'},
   {name:'大堂选型手册',label:'Hotel lobby',size:'6.2 MB',img:'lounge'},
   {name:'餐厅配置清单',label:'Dining room',size:'4.5 MB',img:'dining'}
 ]
-// One rail for signed-in WhatsApp accounts. The active customer lives in the chat header.
-const chatAccounts=[
-  {id:'GT',color:'#3269d8',contact:0},
-  {id:'NA',color:'#0b927f',contact:2},
-  {id:'EU',color:'#7b71c1',contact:1}
+// Each conversation has its own messages, linked project and six intake fields.
+const chatContacts=[
+  ['Alex M•••','迪拜','酒店采购','We need furniture for 120 hotel rooms in Dubai. Could you send a catalog?', '迪拜的酒店有 120 间客房需要家具，可以发份图册吗？','Sure, I’ll send our hotel collection.','The floor plans are ready.','AM','#3874d7',
+    {product:'定制家具',type:'酒店 · 120 间',role:'业主方采购',stage:'方案确认',plan:'酒店',team:'中东项目组',
+     intro:'I need custom furniture in Dubai. I have the plans.',kind:'A hotel with 120 rooms.',kindCN:'一家有 120 间客房的酒店。',
+     roleEN:'I handle purchasing for the owner.',roleCN:'我负责业主方的采购。',stageEN:'We’re finalizing the design.',stageCN:'我们正在确认设计方案。'}],
+  ['Ella K•••','伦敦','设计师','Could you share some options for a hotel lobby?','能分享几款酒店大堂的家具吗？','Of course. I’ll send our lounge collection.','We prefer warm, natural colors.','EK','#05947e',
+    {product:'休闲沙发',type:'酒店大堂',role:'室内设计师',stage:'选材中',plan:'大堂',team:'欧洲项目组',
+     intro:'We need sofas in London. I have a floor plan.',kind:'It’s a hotel lobby.',kindCN:'是一个酒店大堂。',
+     roleEN:'I’m the interior designer.',roleCN:'我是室内设计师。',stageEN:'We’re selecting fabrics.',stageCN:'我们正在挑选面料。'}],
+  ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb',
+    {product:'餐桌椅',type:'餐厅 · 80 座',role:'餐厅业主',stage:'装修中',plan:'餐厅',team:'北美项目组',
+     intro:'I need dining sets in Toronto. The plans are ready.',kind:'It’s an 80-seat restaurant.',kindCN:'是一家有 80 个座位的餐厅。',
+     roleEN:'Yes, I own the restaurant.',roleCN:'是的，我是这家餐厅的业主。',stageEN:'Renovation is underway.',stageCN:'餐厅正在装修。'}],
+  ['Mia G•••','米兰','采购经理','Can we customize the headboards for our apartments?','公寓的床头板可以定制吗？','Yes. Please send the dimensions.','I will send you a drawing.','MG','#ce8654',
+    {product:'定制床头板',type:'公寓 · 60 套',role:'采购经理',stage:'样板间确认',plan:'公寓',team:'欧洲项目组',
+     intro:'I have drawings for custom headboards in Milan.',kind:'It’s a block of 60 apartments.',kindCN:'是一栋有 60 套房的公寓。',
+     roleEN:'I’m the purchasing manager.',roleCN:'我是项目的采购经理。',stageEN:'We’re reviewing the model unit.',stageCN:'我们正在确认样板间。'}]
 ]
-function accountRail(active=0,action){
-  const items=chatAccounts.map(({id,color},i)=>{
-    const name='账号 '+String(i+1).padStart(2,'0')
-    const content=`<i style="background:${color}" aria-hidden="true">${id}</i><span>${name}</span>`
-    const style='sc-account'+(active===i?' selected':'')
-    if(action)return action(i,content,name,style,active===i)
-    return `<div class="${style}"${active===i?' aria-current="true"':''}>${content}</div>`
+const chatPortrait=(c,size=27)=>`<span aria-hidden="true" class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
+function conversationRail(active,mode,assigned=false){
+  const mini=mode==='mini'||mode==='rep',still=mode==='still'
+  const rows=chatContacts.map((c,i)=>{
+    const selected=i===active
+    const portrait=chatPortrait(c,mode==='brief'?26:mode==='rep'?34:30)
+    const status=selected&&mode==='brief'?(assigned?'已分配':'AI 接待中'):c[9].type
+    if(still)return `<div class="sc-contact${selected?' selected':''}">${portrait}<span><b>${c[0]}</b><small>${c[1]} · ${c[2]}</small></span>
+      <time>${['09:42','09:31','09:20','08:58'][i]}</time><small>${c[6]}</small></div>`
+    const label=c[0]+' 的会话'
+    return `<button type="button" data-${mode==='rep'?'rp':'cmd'}="person-${i}" class="${selected?'selected':''}" aria-pressed="${selected}" aria-label="${label}" title="${label}">
+      ${portrait}${mini?'':`<span><b>${c[0]}</b><small>${status}</small></span>`}
+    </button>`
   })
-  return `<aside class="sc-accounts" aria-label="已登录的 WhatsApp 账号">
-    <span class="sc-signin">已登录</span>${items.join('')}
+  return `<aside class="sc-list ${mini?'sc-mini':mode==='brief'?'sc-brief-list':'sc-full-list'}" aria-label="客户会话">
+    ${mini?'':`<div class="sc-list-title">${icon('messages-square',14)} 客户会话</div>`}${rows.join('')}
   </aside>`
 }
 function mountChat(host,scene,options={}){
@@ -1932,18 +2094,13 @@ function mountChat(host,scene,options={}){
   root.className='sc-host'
   host.replaceChildren(root)
   const initial={overview:'overview',pm:'translate',copilot:'summary'}[scene]
-  const contacts=[
-    ['Alex M•••','迪拜','酒店采购','We need furniture for 120 hotel rooms in Dubai. Could you send a catalog?', '迪拜的酒店有 120 间客房需要家具，可以发份图册吗？','Sure, I’ll send our hotel collection.','The floor plans are ready.','AM','#3874d7'],
-    ['Ella K•••','伦敦','设计师','Could you share some options for a hotel lobby?','能分享几款酒店大堂的家具吗？','Of course. I’ll send our lounge collection.','We prefer warm, natural colors.','EK','#05947e'],
-    ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb']
-  ]
+  const contacts=chatContacts,person=chatPortrait
   const q=s=>root.querySelector(s)
   const button=(key,content,label='',cl='',pressed)=>`<button type="button" data-cmd="${key}" class="${cl}" ${pressed===undefined?'':`aria-pressed="${pressed}" `}${label?`aria-label="${label}" title="${label}"`:''}>${content}</button>`
   const glyph=(key,name,ic,cl='')=>button(key,icon(ic,17),name,cl)
-  const person=(c,size=27)=>`<span class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
   const cover=(item)=>`<img src="${photos[item.img]}" alt="${item.name}">`
   const close=(key='back')=>glyph(key,'返回会话','x','sc-x')
-  let view,who,acct,hasNew,showCn,sent,feedback,group,draft,customer,project,reply,provider,phase
+  let view,who,hasNew,showCn,sent,feedback,group,draft,customer,project,reply,provider,phase
   let overviewStep,lang,receiveOn,translateOn,confirming,trayClosed,followed,translated,aiState,typed,answers,drawer,linked,finished,backup
   let timer,playing=false,cursor,remaining,until,again=false
   if(scene==='cloud')return cloudImages()
@@ -1953,14 +2110,13 @@ function mountChat(host,scene,options={}){
     who=0
     const c=contacts[0]
     const labels={
-      sync:'销售工作台，3 个 WhatsApp 账号已登录，Alex 的酒店家具询盘和图册已同步至多端。',
-      login:'WhatsApp 云端登录示意，仅占用一个官方登录席位，展示码不可扫码。',
+      sync:'销售工作台，WhatsApp 云端在线，Alex 的酒店家具询盘和图册已同步至多端。',
+      login:'WhatsApp 云端登录示意，多端同步查看，仅占用 WhatsApp 一个官方席位，展示码不可扫码。',
       review:'PM 会话及 AI 总结，客户为迪拜酒店采购 120 间客房家具，已收到图册，待确认房型和交付时间。'
     }
-    const desk=`${accountRail()}
+    const desk=`${conversationRail(0,'still')}
       <div class="sc-room">
         <div class="sc-room-title">${person(c,30)}<div><b>${c[0]}</b><small>迪拜 · 酒店采购</small></div>
-          <span class="sc-push"></span><div class="sc-devices">${icon('monitor',15)}${icon('smartphone',15)}${icon('globe',15)} 多端同步</div>
         </div>
         <div class="sc-threads">
           ${message(c[3],false,'今天 09:12')}
@@ -2002,7 +2158,7 @@ function mountChat(host,scene,options={}){
     const login=`<div class="sc-cloud-mask"><div class="sc-cloud-card">
       <div><div class="sc-devices">${icon('cloud-check',22)} WhatsApp</div><strong>云端登录</strong>
         <p>通过手机上的「已关联设备」<br>连接销售工作台。</p>
-        <span>${icon('check-circle',15)} 多端查看，仅占用一个官方登录席位</span>
+        <span>${icon('check-circle',15)} 多端同步查看，仅占用 WhatsApp 一个官方席位</span>
         <span>${icon('check-circle',15)} 云端持续接收消息</span>
       </div>
       <div class="sc-code">${codeArt()}<small>示意二维码 · 不可扫码</small></div>
@@ -2012,7 +2168,8 @@ function mountChat(host,scene,options={}){
       if(destroyed||!Object.hasOwn(labels,key))return
       root.innerHTML=`<div class="sc-window sc-still" role="img" aria-label="${labels[key]}">
         <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>
-          <div class="sc-online"><i></i> WhatsApp 云端在线</div>
+          <div class="sc-online"><i></i> WhatsApp 账号云端在线</div>
+          <div class="sc-devices">${icon('monitor',15)}${icon('smartphone',15)}${icon('globe',15)} 多端同步</div>
         </div>
         <div class="sc-workspace">${key==='review'?review:desk}</div>
         ${key==='login'?login:''}
@@ -2025,18 +2182,18 @@ function mountChat(host,scene,options={}){
 
   function tools(){
     if(scene==='pm'||['translate','materials','follow','customer','project','archive'].includes(view))return ''
-    return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['review','会话管理','messages-square'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','value','advice'].includes(view)))?'selected':'')).join('')}</div>`
+    return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['review','会话管理','messages-square'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','advice'].includes(view)))?'selected':'')).join('')}</div>`
   }
   function message(copy,out=false,stamp='',cls=''){
     return `<div class="sc-message ${out?'mine':''} ${cls}">${out?'':person(contacts[who],23)}<div>${stamp?`<small>${stamp}</small>`:''}<div class="sc-bubble">${copy}</div></div>${out?avatar('女',23):''}</div>`
   }
   function conversation(compact=false){
-    const c=contacts[who],king=['summary','advice','research','value'].includes(view)
+    const c=contacts[who],king=['summary','advice','research'].includes(view)
     const file=view==='materials'&&sent>=0&&brochures[sent]
     const follow=view==='follow'
-    const text=follow?'We have the final floor plan ready.':group?'Please share the floor plan in this group.':c[3]
+    const text=follow?(who?c[6]:'We have the final floor plan ready.'):group?'Please share the floor plan in this group.':c[3]
     return `<div class="sc-room ${compact?'sc-tight':''}">
-     <div class="sc-room-title">${person(c,30)}<div><b>${group?'酒店项目群':c[0]}</b><small>${c[1]} · ${c[2]}</small></div><span class="sc-push"></span>
+     <div class="sc-room-title">${person(c,30)}<div><b>${group?c[9].plan+'项目群':c[0]}</b><small>${c[1]} · ${c[2]}</small></div><span class="sc-push"></span>
      ${scene==='pm'?'':button('agent','AI 托管 <i></i>','查看 AI 员工','sc-toggle')}${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
      <div class="sc-threads">
        ${message(text+(showCn&&!group?`<div class="sc-translation">${c[4]}</div>`:''),false,compact?'':'今天 09:12')}
@@ -2071,7 +2228,7 @@ function mountChat(host,scene,options={}){
     }
     return `<aside class="sc-intake"><div class="sc-side-head">${icon(pr?'folder-plus':'user-plus',16)} ${pr?'新建项目':'新建客户'}<span class="sc-push"></span>${close('archive')}</div>
      <div class="sc-intake-form"><b>基础信息</b>
-     ${pr?field('客户',customer||c[0])+field('项目名称',project||c[1]+' · 酒店家具',true):field('客户名称',customer||c[0],true)+field('负责人','陈••')}
+     ${pr?field('客户',customer||c[0])+field('项目名称',project||c[1]+' · '+(who?c[9].product:'酒店家具'),true):field('客户名称',customer||c[0],true)+field('负责人','陈••')}
      ${field('国家 / 地区',c[1])}${pr?field('项目经理（PM）','陈••'):field('线索渠道','WhatsApp')}
      ${pr?'<b>项目信息</b>'+field('项目类型','商业空间')+field('交付周期','3 至 6 个月'):field('客户属性',c[2])+field('电话','+••• •• ••38')}
      </div><div class="sc-submit">${button(pr?'create':'next',pr?'创建项目':'下一步','','sc-solid')}</div></aside>`
@@ -2079,30 +2236,33 @@ function mountChat(host,scene,options={}){
 
   // The opening message already establishes product, region and drawing availability.
   // Receiving the file later confirms the same field, never a seventh attribute.
-  const leadFields=[
-    ['需求产品','定制家具'], ['项目地区','迪拜'], ['图纸清单','已有图纸'],
-    ['项目类型','酒店 · 120 间'], ['客户身份','业主方采购'], ['项目阶段','方案确认']
-  ]
-  const intakeFlow=[
-    {delay:0,note:'客户需要定制家具，项目在迪拜，已有平面图',count:3,
-      from:'customer',text:'I need custom furniture in Dubai. I have the plans.',cn:'迪拜的项目需要定制家具，已有图纸。'},
-    {delay:320,note:'AI 员工询问项目类型',from:'ai',text:'What kind of project is it?',cn:'请问是什么项目？'},
-    {delay:1150,from:'typing'},
-    {delay:760,note:'项目类型已确认，酒店共 120 间客房',count:4,
-      from:'customer',text:'A hotel with 120 rooms.',cn:'一家有 120 间客房的酒店。'},
-    {delay:1550,note:'确认客户在项目中的角色',from:'ai',text:'Are you the owner?',cn:'您是酒店业主吗？'},
-    {delay:1100,from:'typing'},
-    {delay:760,note:'客户负责业主方采购',count:5,from:'customer',text:'I handle purchasing for the owner.',cn:'我负责业主方的采购。'},
-    {delay:1550,note:'询问当前项目进度',from:'ai',text:'How far along is the project?',cn:'项目目前进展到哪一步了？'},
-    {delay:1100,from:'typing'},
-    {delay:760,note:'项目处于方案确认阶段，六要素已收齐',count:6,
-      from:'customer',text:'We’re finalizing the design.',cn:'我们正在确认设计方案。'},
-    {delay:1550,note:'AI 员工向客户索取平面图',from:'ai',text:'Could you send the floor plan?',cn:'方便发一下平面图吗？'},
-    {delay:1350,note:'已收到酒店平面图 PDF，附在线索中',from:'pdf',phase:'file'},
-    {delay:1150,note:'综合客户意向与项目资料，示例评级为 A 级',phase:'rating'},
-    {delay:1250,note:'A 级线索已推送至分配池',phase:'push'},
-    {delay:1350,note:'已完成分配，PM 陈悦收到线索通知',phase:'assigned'}
-  ]
+  let leadFields,intakeFlow
+  function selectLead(){
+    overviewStep=0
+    const c=contacts[who],details=c[9]
+    const introCN=who?`${c[1]}的项目需要${details.product}，已有图纸。`:'迪拜的项目需要定制家具，已有图纸。'
+    leadFields=[
+      ['需求产品',details.product],['项目地区',c[1]],['图纸清单','已有图纸'],
+      ['项目类型',details.type],['客户身份',details.role],['项目阶段',details.stage]
+    ]
+    intakeFlow=[
+      {delay:0,note:introCN,count:3,from:'customer',text:details.intro,cn:introCN},
+      {delay:320,note:'AI 员工询问项目类型',from:'ai',text:'What kind of project is it?',cn:'请问是什么项目？'},
+      {delay:1150,from:'typing'},
+      {delay:760,note:'项目类型已确认，'+details.type,count:4,from:'customer',text:details.kind,cn:details.kindCN},
+      {delay:1550,note:'确认客户在项目中的角色',from:'ai',text:'Are you the owner?',cn:who?'您是项目业主吗？':'您是酒店业主吗？'},
+      {delay:1100,from:'typing'},
+      {delay:760,note:'确认客户身份为'+details.role,count:5,from:'customer',text:details.roleEN,cn:details.roleCN},
+      {delay:1550,note:'询问当前项目进度',from:'ai',text:'How far along is the project?',cn:'项目目前进展到哪一步了？'},
+      {delay:1100,from:'typing'},
+      {delay:760,note:details.stageCN+'六要素已收齐',count:6,from:'customer',text:details.stageEN,cn:details.stageCN},
+      {delay:1550,note:'AI 员工向客户索取平面图',from:'ai',text:'Could you send the floor plan?',cn:'方便发一下平面图吗？'},
+      {delay:1350,note:'已收到'+details.plan+'平面图 PDF，附在线索中',from:'pdf',phase:'file'},
+      {delay:1150,note:'综合客户意向与项目资料，示例评级为 A 级',phase:'rating'},
+      {delay:1250,note:'A 级线索已推送至分配池',phase:'push'},
+      {delay:1350,note:'已完成分配，PM 陈悦收到线索通知',phase:'assigned'}
+    ]
+  }
   function leadState(){
     const step=intakeFlow[overviewStep]
     const count=intakeFlow.slice(0,overviewStep+1).reduce((n,item)=>item.count||n,0)
@@ -2113,9 +2273,9 @@ function mountChat(host,scene,options={}){
   }
   function inquiryMessage(frame){
     const ai=frame.from==='ai'
-    const avatarTag=ai?`<i class="sc-chip">${star(15)}</i>`:person(contacts[0],23)
+    const avatarTag=ai?`<i class="sc-chip">${star(15)}</i>`:person(contacts[who],23)
     const copy=frame.from==='pdf'
-      ?`<div class="ov-pdf"><i>${icon('file-text',21)}</i><b>Floor plan.pdf<small>酒店平面图 · 2.3 MB</small></b></div>`
+      ?`<div class="ov-pdf"><i>${icon('file-text',21)}</i><b>Floor plan.pdf<small>${contacts[who][9].plan}平面图 · 2.3 MB</small></b></div>`
       :frame.from==='typing'?'<span class="ov-typing" aria-label="客户正在输入"><i></i><i></i><i></i></span>'
       :`${frame.text}<div class="sc-translation">${frame.cn}</div>`
     return `<div class="ov-row ${frame.from}" aria-label="${ai?'AI 员工':'客户'}"><div>
@@ -2142,18 +2302,18 @@ function mountChat(host,scene,options={}){
       file:['file-check-2','已收到项目图纸','平面图已附在线索中'],
       rating:['badge-check','意向评级 · A 级','六要素与图纸已齐备'],
       push:['bell','A 级线索已推送','已进入分配池，等待分配'],
-      assigned:['user-check','已分配给 PM 陈悦','中东项目组 · 等待 PM 接收']
+      assigned:['user-check','已分配给 PM 陈悦',contacts[who][9].team+' · 等待 PM 接收']
     }[phase]
     return `<i>${icon(ic,22)}</i><span><b>${label}</b><small>${sub}</small></span>${icon('arrow-up-right',17)}`
   }
   function overview(){
-    const c=contacts[0],state=leadState()
+    const c=contacts[who],state=leadState()
     const thread=intakeFlow.slice(0,overviewStep+1).filter((item,i)=>item.from&&(item.from!=='typing'||i===overviewStep))
     return `<div class="sc-tour">
-      <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>${button('go-cloud',`<i></i> ${chatAccounts.length} 个账号在线`,'查看云端托管','sc-online')} ${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>
+      <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>${button('go-cloud','<i></i> 云端在线','查看云端托管','sc-online')} ${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>
       <div class="sc-workspace">
-        ${accountRail(0,(i,content,name,style)=>button('go-cloud',content,name+' · 查看云端托管',style))}
-        <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b><small>迪拜 · WhatsApp</small></div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
+        ${conversationRail(who,'brief',state.assigned)}
+        <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b><small>${c[1]} · WhatsApp</small></div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
         <div class="ov-feed"><div class="ov-stream">${thread.map(inquiryMessage).join('')}</div></div>
         <div class="sc-input">${glyph('go-materials','打开营销资料','plus')}${button('go-copilot',star(15),'AI 销冠','sc-magic')}<small>输入消息</small><span class="sc-push"></span>${glyph('go-translate','打开翻译确认','languages')}</div></div>
         <aside class="sc-summarybar"><div class="sc-side-head"><i class="sc-chip">${star(14)}</i>AI 员工<span class="sc-push"></span><small>六要素</small></div>
@@ -2176,7 +2336,10 @@ function mountChat(host,scene,options={}){
       const note=q('.sc-briefnote')
       note.innerHTML=leadNotice(state)
       note.classList.toggle('assigned',state.assigned)
-      if(state.assigned)q('.sc-tour .sc-room-title button').textContent='已分配'
+      if(state.assigned){
+        q('.sc-brief-list .selected small').textContent='已分配'
+        q('.sc-tour .sc-room-title button').textContent='已分配'
+      }
     }
   }
   const translations=[
@@ -2186,13 +2349,14 @@ function mountChat(host,scene,options={}){
   ]
   function translator(){
     const c=contacts[who],row=translations[lang]
+    const file=brochures[[0,1,2,0][who]]
     const on=(key,title,enabled)=>button(key,title+'<i></i>',title,'tx-toggle '+(enabled?'is-on':''),enabled)
     const panel=confirming&&translateOn&&!translated&&!trayClosed
     return `<div class="tx-room sc-room">
       <div class="sc-room-title">${person(c,30)}<b>${c[0]}</b><span class="sc-push"></span>${icon('phone',15)}</div>
       <div class="tx-chat">
-        <div class="tx-msg">Could you send me a room catalog?${receiveOn?'<small>能发一份客房图册吗？</small>':''}</div>
-        <div class="tx-msg tx-out tx-paper">${cover(brochures[0])}<span>${icon('file-text',19)} Hotel rooms.pdf <small>8.6 MB</small></span></div>
+        <div class="tx-msg">${who?c[3]:'Could you send me a room catalog?'}${receiveOn?`<small>${who?c[4]:'能发一份客房图册吗？'}</small>`:''}</div>
+        <div class="tx-msg tx-out tx-paper">${cover(file)}<span>${icon('file-text',19)} ${file.label}.pdf <small>${file.size}</small></span></div>
         <div class="tx-msg">We have the floor plans ready.${receiveOn?'<small>我们已经准备好平面图了。</small>':''}</div>
         ${translated?`<div class="tx-msg tx-out sc-fresh">${translated}<small>你是项目负责人吗？ ${icon('check-check',13)}</small></div>`:''}
       </div>
@@ -2200,8 +2364,9 @@ function mountChat(host,scene,options={}){
         <div class="tx-label">${icon('languages',16)} 翻译确认<span class="sc-push"></span>${glyph('dismiss','关闭翻译确认','x')}</div>
         <div class="tx-choices">${['DeepSeek','GPT'].map((x,n)=>button('provider-'+n,`<b>${x}${n===provider?icon('check-circle',14):''}</b><span><i aria-hidden="true">译</i>${row[n+1]}</span><small>回译　${n?'这个项目由您负责吗？':'您是项目负责人吗？'}</small>`,x+' 译文',provider===n?'selected':'',provider===n)).join('')}</div>
       </div>`:''}
-      <div class="tx-write">${icon('smile',16)}${button('retranslate',`<span>${translated?'再试一次翻译':'你是项目负责人吗？'}</span>`,'查看翻译确认','tx-draft')}
-      ${glyph('sendtext',panel?'发送选中译文':translated?'重新翻译':'发送消息','send-horizontal','tx-send')}</div>
+      <div class="tx-write">${icon('smile',16)}${translated?'<small>输入消息</small>':
+        button('translate','<span>你是项目负责人吗？</span>','查看翻译确认','tx-draft')+
+        glyph('sendtext',panel?'发送选中译文':'发送消息','send-horizontal','tx-send')}</div>
     </div><aside class="tx-settings"><div class="sc-side-head">${icon('languages',16)} 翻译<span class="sc-push"></span>${close()}</div>
       <div>${on('receive','接收翻译',receiveOn)}<small>自动检测　→　中文</small></div>
       <div>${on('outgoing','发送翻译',translateOn)}<small>翻译线路</small><div class="tx-chips"><span>DeepSeek</span><span>GPT</span></div>
@@ -2210,12 +2375,13 @@ function mountChat(host,scene,options={}){
     </aside>`
   }
   function followup(){
+    const topic=['样板房方案','沙发面料','餐桌饰面','床头板尺寸'][who]
     return `<aside class="sc-side sc-follow"><div class="sc-side-head">${icon('bell',16)} 客户跟进<span class="sc-push"></span>${close()}</div>
       <div class="sc-client">${person(contacts[who],32)} <b>${contacts[who][0]}</b><small>PM 陈••</small></div>
       <section class="${followed?'is-done':''}">${icon(followed?'check-circle':'clock',16)}<b>${followed?'已记录跟进':'公海预警'}</b>
-       <p>${followed?'已更新跟进记录，下一步确认样板房方案。':'客户即将转入公海，请及时联系并记录进展。'}</p></section>
+       <p>${followed?`已更新跟进记录，下一步确认${topic}。`:'客户即将转入公海，请及时联系并记录进展。'}</p></section>
       <div class="sc-track"><b>跟进记录</b>
-      ${followed?'<p>今天　跟进样板房方案</p>':''}
+      ${followed?`<p>今天　跟进${topic}</p>`:''}
       <p>上次　收到项目平面图</p></div>${followed?'':button('contact','跟进','','sc-solid')}
     </aside>`
   }
@@ -2229,13 +2395,23 @@ function mountChat(host,scene,options={}){
      </div></div>`
   }
 
-  const related=[
-    ['Alex M•••','单聊','酒店采购 · 120 间客房'],
-    ['酒店项目设计群','群聊','已发楼层图和总平面图'],
-    ['Nora L•••','单聊','设计师 · 先看样板间'],
-    ['采购与交付群','群聊','确认交付周期']
+  const requirements=[
+    ['迪拜酒店需要 120 间客房的定制家具。','先确认样板间的材质与配色。'],
+    ['伦敦酒店大堂需要休闲沙发。','面料偏好自然暖色，需对比两款色样。'],
+    ['多伦多餐厅需要 80 个座位的餐桌椅。','桌面偏好橡木，需耐磨易清洁。'],
+    ['米兰公寓需要 60 套定制床头板。','按样板间尺寸定制，预留插座位置。']
   ]
+  function relatedThreads(){
+    const c=contacts[who]
+    return [
+      [c[0],'单聊',c[9].type+' · '+c[9].product],
+      [c[9].plan+'项目设计群','群聊','已发项目平面图'],
+      ['Nora L•••','单聊',requirements[who][1]],
+      ['采购与交付群','群聊','交付周期要求']
+    ]
+  }
   function association(){
+    const related=relatedThreads()
     const row=i=>button('link-'+i,`<i>${linked[i]?icon('check',13):''}</i>${icon(i%2?'users':'message-circle',15)}<span><b>${i?related[i][0]:contacts[who][0]}</b><small>${related[i][2]}</small></span><em>${i?related[i][1]:'当前单聊'}</em>`,'',`ak-row ${linked[i]?'picked':''}`)
     return `<div class="sc-dim"></div><aside class="ak-link">
       <div class="sc-side-head">${glyph('cancelLink','关闭关联','x')}关联到当前分析</div>
@@ -2248,31 +2424,38 @@ function mountChat(host,scene,options={}){
     </aside>`
   }
   function planThumbnail(){
-    return `<div class="ak-plan"><svg width="105" height="62" viewBox="0 0 105 62" fill="none" aria-label="酒店平面图示意"><rect width="105" height="62" rx="3" fill="#eef5ff"/>
+    return `<div class="ak-plan"><svg width="105" height="62" viewBox="0 0 105 62" fill="none" aria-label="${contacts[who][9].plan}平面图示意"><rect width="105" height="62" rx="3" fill="#eef5ff"/>
       <path stroke="#718fb6" stroke-width="1.4" d="M8 6H97V56H8ZM8 25H97M8 37H97M31 6V25M54 6V25M73 6V25M31 37V56M54 37V56M73 37V56M8 18H18V25M73 17H83V25M8 43H19V37M64 37V45H73"/>
       <path stroke="#9eb5cd" stroke-width=".6" d="M5 3H100V59H5ZM11 8H20V15H11ZM33 8H43V15H33ZM56 8H66V15H56ZM85 8H95V15H85ZM86 46H95V54H86ZM56 46H66V54H56ZM33 46H43V54H33ZM11 46H20V54H11Z"/>
-      <path stroke="#397dd8" stroke-dasharray="3 2" d="M11 31H95"/></svg><small>酒店平面图.pdf</small></div>`
+      <path stroke="#397dd8" stroke-dasharray="3 2" d="M11 31H95"/></svg><small>${contacts[who][9].plan}平面图.pdf</small></div>`
   }
   const promptCopy='项目背调，分析图纸和周边成交单价。'
-  const responseRows=[
-    ['图纸分析','共 12 层，建筑面积约 9,600 ㎡，规划 120 间客房。'],
-    ['项目位置','图纸标注为迪拜滨海区，邻近滨水商业街。'],
-    ['周边成交单价','同类物业近 3 笔成交均价约 18,600 AED/㎡。建议先跟进样板间。']
+  const siteInfo=[
+    ['共 12 层，建筑面积约 9,600 ㎡，规划 120 间客房。','迪拜滨海区，邻近滨水商业街。','18,600 AED'],
+    ['酒店首层，大堂面积约 360 ㎡，分为接待区和休息区。','伦敦南岸，邻近轨道交通站。','11,200 GBP'],
+    ['共 2 层，营业面积约 420 ㎡，规划 80 个餐位。','多伦多市中心，周边以商业街区为主。','9,500 CAD'],
+    ['共 6 层，建筑面积约 4,800 ㎡，规划 60 套公寓。','米兰北部，邻近商业区。','6,800 EUR']
   ]
+  function researchRows(){
+    const [area,place,price]=siteInfo[who]
+    return [['图纸分析',area],['项目位置',place],['周边成交单价',`同类物业近 3 笔成交均价约 ${price}/㎡。`]]
+  }
   function kingPanel(){
-    const research=view==='research'||view==='value'
+    const research=view==='research'
+    const related=relatedThreads(),responseRows=researchRows()
     const count=linked.filter(Boolean).length
-    const info=linked[1]?'设计群已发平面图。':'待确认图纸进度。'
+    const info=linked[1]?'设计群已提供平面图。':''
     const list=related.flatMap((item,i)=>linked[i]?[i?item[0]:contacts[who][0]]:[])
     const main=research?`<div class="ak-analysis">
       ${aiState!=='input'?`<div class="ak-question">${promptCopy}</div>`:''}
       ${aiState==='thinking'?`<div class="ak-thinking">${star(14)} 正在分析图纸与位置 <i></i><i></i><i></i></div>`:''}
       ${aiState==='input'?`<div class="ak-ready">${planThumbnail()}<b>已关联客户图纸</b><small>从图纸、项目位置和周边成交开始分析</small></div>`:''}
       ${aiState==='answer'?`<section class="ak-answer">${responseRows.map(([title],i)=>`<div data-part="${i}" ${answers[i]?'':'hidden'}><b>${title}</b><p>${answers[i]}</p></div>`).join('')}<small ${!finished?'hidden':''}>图纸与成交数据均为模拟</small></section>`:''}
-    </div>`:`<div class="ak-analysis"><div class="ak-question">汇总关联会话里的需求和待办</div>
+    </div>`:`<div class="ak-analysis"><div class="ak-question">汇总关联会话中的客户需求</div>
        ${aiState==='thinking'?`<div class="ak-thinking">${star(14)} 整理 ${count} 个会话 <i></i><i></i><i></i></div>`:`<section class="ak-answer sc-fresh">
-       <b>客户需求</b><p>${who?contacts[who][4]:'迪拜酒店采购 120 间客房家具。'}${info}</p>
-       <b>跟进待办</b><p>${linked[2]?'按设计师要求，先出样板间方案。':'确认房型与选材。'}${linked[3]?'和采购群核对交付周期。':''}</p>
+       <b>客户需求</b><p>${requirements[who][0]}${info}</p>
+       ${linked[2]?`<b>设计要求</b><p>${requirements[who][1]}</p>`:''}
+       ${linked[3]?'<b>交付要求</b><p>分批交付，首批需在三个月内到货。</p>':''}
        <small>引用 ${count} 个会话 · ${list.join('、')}</small></section>`}
        ${button('associate',icon('messages-square',14)+' 关联会话 · '+count+' 个'+icon('plus',14),'','ak-add')}</div>`
     return `<aside class="sc-side ak-side">
@@ -2285,13 +2468,19 @@ function mountChat(host,scene,options={}){
     return `<aside class="sc-side sc-king"><div class="sc-side-head"><i class="sc-chip">${star(14)}</i> AI 销冠<span class="sc-push"></span>${close()}</div>
       <div class="sc-tabs">${button('review',icon('message-circle',14)+' 会话总结')}${button('summary',icon('plus',14)+' 关联会话')}</div>
       <div class="sc-ask">总结客户的跟进进展</div>
-      <div class="sc-report"><b>客户需求</b><p>客户计划为 120 间客房采购家具。</p><b>PM 跟进</b><p>已发产品图册，群里收到平面图。下一步确认房型与交付时间。</p><small>引用 2 个会话 · 单聊与项目群</small></div>
+      <div class="sc-report"><b>客户需求</b><p>${requirements[who][0]}</p><b>PM 跟进</b><p>已发产品图册，群里收到平面图。下一步确认选材与交付时间。</p><small>引用 2 个会话 · 单聊与项目群</small></div>
       ${button('research','查看项目背调'+icon('arrow-right',14),'','sc-prompt')}</aside>`
   }
   function synced(){
     return `<div class="sc-synced sc-device-note"><i>${icon('cloud-check',24)}</i><span><b>${hasNew?'新消息已同步':'WhatsApp 云端在线'}</b><small>${hasNew?'工作台、手机和网页同步接收':'1 个登录席位 · 多端同步'}</small></span>${icon('monitor',19)}${icon('smartphone',17)}${icon('globe',17)}</div>`
   }
+  let engine
   function render(){
+    if(view==='engine'){
+      root.innerHTML=`<div class="sc-window">${engine.render()}</div><div class="sc-hand">${pointer}</div>`
+      options.onView?.('engine')
+      return
+    }
     const openOverlay=q(".tx-glass, .ak-link")
     const active=view
     const compact=!['sync','review'].includes(active)
@@ -2305,7 +2494,7 @@ function mountChat(host,scene,options={}){
     else if(active==='review')main=reviewChat()+assistant()
     else{
       const side=['archive','customer','project'].includes(active)?archive():active==='materials'?library():active==='follow'?followup():compact?kingPanel():''
-      const rail=accountRail(acct,(i,content,name,style,selected)=>button('account-'+i,content,'切换至'+name,style,selected))
+      const rail=conversationRail(who,compact?'mini':'full')
       main=rail+conversation(compact)+side+tools()
     }
     if(view==='customer'||view==='project')main+=`<div class="sc-dim"></div>${intake()}`
@@ -2321,10 +2510,11 @@ function mountChat(host,scene,options={}){
     options.onView?.(['archive','project'].includes(view)?'customer':view)
   }
   function reset(draw=true){
-    pause();clearTimeout(phase);again=false;view=initial;who=acct=provider=0;sent=-1
+    pause();clearTimeout(phase);again=false;view=initial;who=provider=0;sent=-1
     hasNew=showCn=group=false;feedback=customer=project=reply=draft=''
     overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=!!options.startDraft;followed=drawer=finished=false
     translated=typed='';aiState='summary';answers=['','',''];linked=[true,true,true,false]
+    if(scene==='overview')selectLead()
     cursor=0;remaining=0;if(draw)render()
   }
   function handle(key){
@@ -2332,16 +2522,35 @@ function mountChat(host,scene,options={}){
     const [command,number]=key.split('-')
     const n=Number(number)
     if(command==='expand'){options.onExpand?.();return}
-    if(command==='go'){
-      if(number==='materials'||number==='translate'){options.onNav?.('pm',number);return}
-      const lead=number==='rep'&&scene==='overview'?leadState():null
-      options.onNav?.(number,lead?.assigned?'receive':lead?.graded?'assign':undefined)
+    if(view==='engine'){
+      if(command==='returnSummary'){view='summary';aiState='summary'}
+      else engine.act(key)
+      render()
+      if(command==='inspect')q('.sa-detail')?.classList.add('enter')
       return
     }
-    if(command==='agent'||command==='transfer'){options.onNav?.('rep',command==='transfer'?'assign':'intake');return}
-    if(command==='account'){
-      if(!chatAccounts[n]||acct===n)return
-      acct=n;who=chatAccounts[acct].contact
+    if(command==='go'){
+      if(number==='materials'||number==='translate'){options.onNav?.('pm',{thread:who,view:number});return}
+      if(number==='copilot'){options.onNav?.('copilot',{thread:who,view:'summary'});return}
+      const lead=number==='rep'&&scene==='overview'?leadState():null
+      const next=lead?.assigned?'receive':lead?.graded?'assign':undefined
+      options.onNav?.(number,number==='rep'?{thread:who,view:next||'intake'}:next)
+      return
+    }
+    if(command==='agent'||command==='transfer'){options.onNav?.('rep',{thread:who,view:command==='transfer'?'assign':'intake'});return}
+    if(command==='person'){
+      if(!contacts[n])return
+      who=n
+      if(view==='overview'){
+        selectLead()
+        render()
+        if(options.onRun)options.onRun('overview')
+        else play('overview')
+        return
+      }
+      if(view==='summary'||view==='research'){
+        view='summary';aiState='summary'
+      }
       sent=-1;draft=reply=customer=project='';group=false;hasNew=true;showCn=followed=false
     }else if(command==='reply'){
       if(!draft.trim()){q('.sc-input input')?.focus({preventScroll:true});return}
@@ -2350,17 +2559,16 @@ function mountChat(host,scene,options={}){
     else if(command==='cn')showCn=!showCn
     else if(command==='single'||command==='group')group=command==='group'
     else if(command==='provider')provider=n
-    else if(command==='translate'||command==='retranslate'){
+    else if(command==='translate'){
       translated='';trayClosed=false;confirming=translateOn=true;view='translate'
     }else if(command==='dismiss')trayClosed=true
     else if(command==='confirm'){
       confirming=!confirming;trayClosed=false
-      if(confirming){translated='';translateOn=true}
+      if(confirming)translateOn=true
     }else if(command==='receive')receiveOn=!receiveOn
-    else if(command==='outgoing'){translateOn=!translateOn;translated=''}
+    else if(command==='outgoing')translateOn=!translateOn
     else if(command==='sendtext'){
       if(trayClosed&&translateOn&&confirming)trayClosed=false
-      else if(translated){translated='';trayClosed=false;translateOn=confirming=true}
       else translated=translateOn?translations[lang][provider+1]:'你是项目负责人吗？'
     }else if(command==='contact'&&view==='follow'){followed=true;hasNew=false}
     else if(command==='associate'){backup=linked.slice();drawer=true;view='summary';aiState='summary'}
@@ -2398,13 +2606,14 @@ function mountChat(host,scene,options={}){
       [0,'在 AI 销冠里添加关联会话',()=>{view='summary';aiState='summary';drawer=false;linked=[true,false,false,false];render();highlight('.ak-add')}],
       [1300,'保留当前单聊，添加项目群和设计师单聊',()=>handle('associate')],
       [1250,'勾选项目群，带入客户发来的图纸',()=>{handle('link-1');highlight('[data-cmd="link-1"]')}],
-      [1200,'补充设计师单聊中的样板间要求',()=>{handle('link-2');highlight('[data-cmd="link-2"]')}],
+      [1200,'补充设计师单聊中的选材要求',()=>{handle('link-2');highlight('[data-cmd="link-2"]')}],
       [1100,'已选中 3 个会话，开始总结',()=>highlight('[data-cmd="summarize"]')],
       [700,'AI 正在汇总单聊和群聊',()=>{drawer=false;aiState='thinking';render()}],
-      [1000,'把不同会话的需求、图纸和下一步合并在一起',()=>{aiState='summary';render()}]
+      [1000,'汇总客户的采购需求、图纸和设计要求',()=>{aiState='summary';render()}]
     ]
   }
-  function investigation(valueOnly=false){
+  function investigation(){
+    const responseRows=researchRows()
     const sequence=[
       [0,'在 AI 销冠输入项目背调问题',()=>{view='research';typed='';answers=['','',''];drawer=finished=false;aiState='input';render()}]
     ]
@@ -2415,27 +2624,31 @@ function mountChat(host,scene,options={}){
     }])
     sequence.push([500,'发起项目背调，结合已关联的图纸',()=>{aiState='thinking';render()}])
     sequence.push([1150,'逐项读出楼层、面积和地理位置',()=>{aiState='answer';render()}])
-    if(valueOnly){
-      sequence.length=0
-      sequence.push([0,'根据图纸位置查看周边成交单价',()=>{
-        view='value';aiState='answer';drawer=finished=false
-        answers=responseRows.map(([,text],idx)=>idx<2?text:'')
-        render()
-      }])
-    }
     responseRows.forEach(([,text],idx)=>{
-      if(valueOnly&&idx<2)return
       for(let i=0;i<text.length;i+=2){
         sequence.push([i?80:idx?550:120,i?'':responseRows[idx][0],()=>{
-          if(!i&&idx===2&&!valueOnly){view='value';options.onView?.(view)}
           answers[idx]=text.slice(0,i+2)
           const line=q('[data-part="'+idx+'"]')
           if(line){line.hidden=false;line.querySelector('p').textContent=answers[idx]}
-        },!i&&idx===2&&!valueOnly])
+        }])
       }
     })
-    sequence.push([350,'对照周边成交示例，安排样板间方案',()=>{finished=true;const tail=q('.ak-answer small');if(tail)tail.hidden=false}])
+    sequence.push([350,'结合图纸与周边成交示例，了解项目价值',()=>{finished=true;const tail=q('.ak-answer small');if(tail)tail.hidden=false}])
     return sequence
+  }
+  function engineSteps(){
+    return [
+      [0,'查看近 30 天的销售沟通总览',()=>{
+        engine=createSalesAnalysis(button,glyph,options.inPop)
+        view='engine';drawer=false;render()
+      }],
+      [2100,'查看陈悦跟进的迪拜酒店项目',()=>highlight('[data-cmd="inspect-0"]')],
+      [800,'项目已进入方案报价阶段，客户要求拆分费用',()=>handle('inspect-0')],
+      [3200,'将分项报价的跟进建议加入待办',()=>highlight('[data-cmd="prepare"]')],
+      [800,'核对待办内容、负责人和截止时间',()=>handle('prepare')],
+      [1900,'确认添加给陈悦的待办',()=>highlight('[data-cmd="confirmTask"]')],
+      [800,'分项报价已加入待办，明天 18:00 前跟进',()=>handle('confirmTask')]
+    ]
   }
   // The active row, its progress line and the demo share the same clip boundaries.
   function toolboxSteps(from){
@@ -2446,7 +2659,8 @@ function mountChat(host,scene,options={}){
         }],
         [1100,'发送前对照多路译文和回译',()=>handle('sendtext')],
         [3600,'按语气和回译选择译文',()=>{handle('provider-1');highlight('[data-cmd="provider-1"]')}],
-        [5250,'确认后发送给客户',()=>{handle('sendtext');highlight('.tx-send')}]
+        [4650,'选中 GPT 译文',()=>highlight('.tx-send')],
+        [5250,'GPT 译文已发送',()=>handle('sendtext')]
       ]],
       ['materials',5000,[
         [0,'从营销资料中选择图册',()=>handle('materials')],
@@ -2481,25 +2695,25 @@ function mountChat(host,scene,options={}){
   // the next boundary using the same delays as the frame scheduler.
   function makeSteps(from){
     let rows
-    if(scene==='pm'&&!['summary','research','value','selected'].includes(from)){
+    if(scene==='pm'&&!['summary','research','engine','selected'].includes(from)){
       rows=toolboxSteps(from)
     }else{
       if(scene==='overview')rows=intakeFlow.map(({delay,note},i)=>[delay,note,()=>{if(i)advanceLead(i)}])
       else if(from==='selected')rows=[
         [0,'汇总所选会话',()=>{drawer=false;view='summary';aiState='thinking';render()}],
-        [850,'合并客户需求和下一步安排',()=>{aiState='summary';render()}]
+        [850,'汇总客户需求与设计要求',()=>{aiState='summary';render()}]
       ]
-      else if(from==='research'||from==='value')rows=investigation(from==='value')
       else{
-        rows=linkSteps()
-        if(scene==='copilot'){
-          const inquiry=investigation()
-          inquiry[0][0]=2300
-          inquiry[0][3]=true
-          rows.push(...inquiry)
-        }
+        const clips=[['summary',linkSteps],['research',investigation],['engine',engineSteps]]
+        const index=Math.max(0,clips.findIndex(([key])=>key===from))
+        const selected=scene==='copilot'?clips.slice(index):[clips[index]]
+        rows=selected.flatMap(([,make],i)=>{
+          const frames=make()
+          frames[0][0]=i?2300:0
+          frames[0][3]=true
+          return frames
+        })
       }
-      if(scene==='copilot')rows[0][3]=true
       rows.push([scene==='overview'?1850:2600,'',null])
     }
     let duration=0
@@ -2538,7 +2752,7 @@ function mountChat(host,scene,options={}){
   }
   function play(from){
     if(playing&&!from)return
-    if(scene==='pm'&&(again||from)&&!['summary','research','value','selected'].includes(from)){
+    if(scene==='pm'&&(again||from)&&!['summary','research','engine','selected'].includes(from)){
       // Avoid flashing the translation overlay when restarting at a later clip.
       reset(false)
     }else if(from){
@@ -2549,16 +2763,21 @@ function mountChat(host,scene,options={}){
     playing=true;schedule()
   }
   function jump(key){
+    if(typeof key==='object'&&contacts[key?.thread]){
+      reset(false)
+      who=key.thread
+      key=key.view
+    }
     if(key.startsWith('go-')||key==='expand'){handle(key);return}
     manual()
-    if(['summary','research','value','summarize'].includes(key)){
+    if(['summary','research','engine','summarize'].includes(key)){
       const action=key==='summarize'?'selected':key
       if(options.onRun)options.onRun(action)
       else play(action)
     }else handle(key)
   }
   root.addEventListener('click',e=>{const el=e.target.closest('button[data-cmd]');if(el&&root.contains(el))jump(el.dataset.cmd)})
-  root.addEventListener('change',e=>{if(e.target.matches('.tx-settings select')){manual();lang=Number(e.target.value);translated='';render()}})
+  root.addEventListener('change',e=>{if(e.target.matches('.tx-settings select')){manual();lang=Number(e.target.value);render()}})
   root.addEventListener('input',e=>{if(e.target.matches('.sc-input input'))draft=e.target.value})
   root.addEventListener('focusin',e=>{if(e.target.matches('input,select'))manual()})
   root.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.sc-input input')){e.preventDefault();jump('reply')}})
@@ -2572,7 +2791,7 @@ function mountRep(host, scene, options = {}) {
   root.className = 'rp-window'
   host.replaceChildren(root)
 
-  const fields = [
+  const hotelFields = [
     ['需求产品', '客房家具', 'We need furniture for 120 rooms.', 'What stage is the project at?'],
     ['项目阶段', '方案确认', 'We’re confirming the design now.', 'Where is the project located?'],
     ['项目所在地区', '阿联酋 · 迪拜', 'The project is in Dubai.', 'Is this for a hotel or an apartment building?'],
@@ -2589,11 +2808,27 @@ function mountRep(host, scene, options = {}) {
   ]
   const titles = {
     intake: '查看 AI 员工收集的六项需求',
-    wake: '设置未回复时长和激活话术',
+    wake: '查看自动激活条件和话术',
     assign: '将 A 级线索分配给项目负责人',
     track: '运营回看 PM 联系客户后的跟进进展'
   }
-  const customer = 'Alex M•••'
+  let current, customer, thread, project, fields
+  function selectThread(index) {
+    current = index
+    thread = chatContacts[current]
+    customer = thread[0]
+    project = thread[9]
+    team[0][1] = project.team
+    fields = !index ? hotelFields : [
+      ['需求产品', project.product, thread[3], 'What stage is the project at?'],
+      ['项目阶段', project.stage, project.stageEN, 'Where is the project located?'],
+      ['项目所在地区', thread[1], ['','London.','Toronto.','Milan.'][index], 'What kind of project is it?'],
+      ['项目类型', project.type, project.kind, 'Could you share the floor plan?'],
+      ['图纸清单', '有平面图', 'Yes, I’ve attached the floor plan.', 'Thanks! Are you the owner?'],
+      ['客户身份', project.role, project.roleEN, 'Thanks! We’ll prepare your quote.']
+    ]
+  }
+  selectThread(0)
   const action = (key, label, style = '') => `<button type="button" class="rp-btn ${style}" data-rp="${key}">${label}</button>`
   const tool = (key, label, glyph) => `<button type="button" class="rp-tool" data-rp="${key}" title="${label}" aria-label="${label}">${icon(glyph, 17)}</button>`
   const toggle = (key, label, checked) => `<button type="button" data-rp="${key}" role="switch" aria-checked="${checked}" class="rp-toggle">${label}<i></i></button>`
@@ -2606,15 +2841,15 @@ function mountRep(host, scene, options = {}) {
   function intake(fresh) {
     const ready = count === fields.length
     const [, , incoming, reply] = fields[count - 1]
-    return `<div class="rp-inbox">${accountRail()}
+    return `<div class="rp-inbox">${conversationRail(current,'rep')}
       <div class="rp-room">
-        <div class="rp-bar">${avatar('男', 30)}<b>${customer}</b>${tag('迪拜', 'rp-mint')}${fill}
+        <div class="rp-bar">${chatPortrait(thread,30)}<b>${customer}</b>${tag(thread[1], 'rp-mint')}${fill}
           ${tool('wake', '自动化任务', 'clock')}${toggle('manage', 'AI 托管', managed)}
           ${action('assign', icon('user-check', 15) + '分配', 'rp-light')}${tool('track', '跟进时间线', 'history')}
         </div>
         <div class="rp-chat">
           <div class="rp-bubbles ${fresh ? 'rp-arrive' : ''}">
-            <div>${avatar('男', 26)}<span>${ready && !fresh ? 'We need furniture for 120 hotel rooms in Dubai.' : incoming}</span></div>
+            <div>${chatPortrait(thread,26)}<span>${ready && !fresh ? (current ? project.intro : 'We need furniture for 120 hotel rooms in Dubai.') : incoming}</span></div>
             <div class="rp-out"><span>${ownText ? safeText(ownText) : reply}</span>
               ${ownText ? avatar('女', 26) : `<i aria-label="AI 员工">${icon('sparkles', 15)}</i>`}</div>
           </div>
@@ -2627,7 +2862,7 @@ function mountRep(host, scene, options = {}) {
             <div class="rp-facts">${fields.map(([key, value], i) => `<div class="${i >= count ? 'rp-empty' : fresh && i === count - 1 ? 'rp-found' : ''}">
               ${icon(i < count ? 'circle-check' : 'clock', 14)}<span>${key}</span><b>${i < count ? value : '待确认'}</b>
             </div>`).join('')}</div>
-            <div class="rp-summary"><b>${ready ? 'AI 总结' : '继续确认'}</b><span>${ready ? '迪拜酒店采购 120 间客房家具，建议确认预算与交期。' : fields.slice(count).map(f => f[0]).join('、')}</span></div>
+            <div class="rp-summary"><b>${ready ? 'AI 总结' : '继续确认'}</b><span>${ready ? (current ? thread[1]+project.plan+'需要'+project.product+'，已收到平面图，建议确认预算与交期。' : '迪拜酒店采购 120 间客房家具，建议确认预算与交期。') : fields.slice(count).map(f => f[0]).join('、')}</span></div>
           </div>
           <div class="rp-compose">
             ${managed ? `<span>${icon('sparkles', 16)}AI 接待中</span>${action('manage', '介入会话')}${tool('wake', '设置激活规则', 'timer')}` :
@@ -2639,21 +2874,20 @@ function mountRep(host, scene, options = {}) {
 
   function wake() {
     const rule = rules[ruleIndex]
+    const text = rule.text.replace('Alex', customer.split(' ')[0]).replace('hotel floor plan','floor plan')
     return `${bar('接待策略 / 自动化任务', toggle('quiet', '按客户所在时区发送', quiet))}
       <div class="rp-body">
         <div class="rp-rule-tabs">${rules.map((item, i) => `<button type="button" data-rp="rule-${i}" aria-pressed="${i === ruleIndex}"><i>${i + 1}</i>${item.title}</button>`).join('')}</div>
         <div class="rp-rule${playing ? ' rp-waking' : ''}">
           <div class="rp-row"><b>满足以下所有条件</b>${fill}${toggle('enable', rule.active ? '任务已开启' : '任务已暂停', rule.active)}</div>
           <div class="rp-conditions">
-            <div><span>客户未回复时长</span><small>≥</small><label class="rp-hours"><select aria-label="客户未回复时长">
-              ${[3, 4, 12, 24, 48, 72, 168].map(h => `<option value="${h}" ${h === rule.hours ? 'selected' : ''}>${h === 168 ? '7 天' : h + ' 小时'}</option>`).join('')}
-            </select>${icon('chevron-down', 15)}</label></div>
-            <div><span>${rule.condition}</span><small>为</small><span>${rule.value}</span></div>
+            <div><span>客户未回复时长</span><small>≥</small><span class="rp-hours">${rule.hours} 小时</span></div>
+            <div><span>${rule.condition}</span><small>为</small><span>${current && !ruleIndex ? thread[1] : rule.value}</span></div>
           </div>
           <div class="rp-row"><b>执行动作</b>
             <div class="rp-segment"><button type="button" data-rp="goal" aria-pressed="${rule.goal}">AI 目标</button><button type="button" data-rp="script" aria-pressed="${!rule.goal}">固定话术</button></div>
           </div>
-          <p class="rp-preview">${rule.goal ? rule.prompt : rule.text}</p>
+          <p class="rp-preview">${rule.goal ? rule.prompt.replace('客房家具', fields[0][1]) : text}</p>
         </div>
         <div class="rp-schedule">${icon('clock', 15)}${quiet ? '客户当地时间 21:00 至次日 09:00 禁止发送' : '已关闭客户当地时间免打扰'}${fill}${action('intake', '返回会话', 'rp-light')}</div>
       </div>`
@@ -2677,15 +2911,15 @@ function mountRep(host, scene, options = {}) {
     return `${bar((progress ? 'PM · 分配给我的线索' : '运营 · 线索分配') + ' · ' + customer, status)}
       <div class="rp-body rp-assignment">
         <div class="rp-assess">
-          <div class="rp-row"><b>线索评级</b><small>AI 员工 · 中东组</small></div>
+          <div class="rp-row"><b>线索评级</b><small>AI 员工 · ${project.team.replace('项目','')}</small></div>
           <div class="rp-stamp"><strong>A 级</strong>92 分</div>
           <div class="rp-assess-data">
-            <div><small>项目所在地区</small><b>阿联酋 · 迪拜</b></div>
-            <div><small>需求产品</small><b>客房家具</b></div>
-            <div><small>客户身份</small><b>酒店采购</b></div>
+            <div><small>项目所在地区</small><b>${fields[2][1]}</b></div>
+            <div><small>需求产品</small><b>${fields[0][1]}</b></div>
+            <div><small>客户身份</small><b>${fields[5][1]}</b></div>
           </div>
         </div>
-        <div class="rp-ai-note">${icon('sparkles', 17)}<b>AI 总结</b>已收到平面图，需为 120 间客房报价，建议尽快确认预算和交付时间。</div>
+        <div class="rp-ai-note">${icon('sparkles', 17)}<b>AI 总结</b>已收到平面图，需为${current ? project.product : ' 120 间客房'}报价，建议尽快确认预算和交付时间。</div>
         ${progress === 0 ? `<b>选择项目负责人（PM）</b>
           <div class="rp-team">${team.map(([person, group, who], i) => `<button type="button" data-rp="pm-${i}" aria-pressed="${owner === i}">
             ${avatar(who, 32)}<b>${person}</b><small>${group}</small>${fill}${icon(owner === i ? 'circle-check' : 'circle', 17)}</button>`).join('')}</div>
@@ -2708,7 +2942,7 @@ function mountRep(host, scene, options = {}) {
     const portrait = team[owner][2]
     return `<div class="rp-log ${animate ? 'rp-conversation' : ''}">
       <div><span>${messages[0]}</span>${avatar(portrait, 25)}</div>
-      <div>${avatar('男', 25)}<span>${messages[1]}</span></div>
+      <div>${chatPortrait(thread,25)}<span>${messages[1]}</span></div>
       <div><span>${messages[2]}</span>${avatar(portrait, 25)}</div>
     </div>`
   }
@@ -2717,12 +2951,12 @@ function mountRep(host, scene, options = {}) {
     const sent = progress === 3
     return `${bar('PM · 客户会话', status)}
       <div class="rp-contact">
-        <div class="rp-row">${avatar('男', 34)}<div><b>${customer}</b><small>迪拜 · 酒店采购</small></div>${fill}
+        <div class="rp-row">${chatPortrait(thread,34)}<div><b>${customer}</b><small>${thread[1]} · ${thread[2]}</small></div>${fill}
           ${avatar(portrait, 28)}<b>PM ${name}</b><small>${group}</small>
         </div>
         <div class="rp-room-log">
           <div class="rp-system">${icon('circle-check', 15)}${name} 已接收线索</div>
-          <div class="rp-inquiry">${avatar('男', 28)}<span>这是酒店平面图，请为 120 间客房配套家具报价。</span></div>
+          <div class="rp-inquiry">${chatPortrait(thread,28)}<span>这是${project.plan}平面图，请为${current ? project.product : ' 120 间客房配套家具'}报价。</span></div>
           ${sent ? log(true) : ''}
         </div>
         <div class="rp-row rp-message-action">${sent
@@ -2742,12 +2976,12 @@ function mountRep(host, scene, options = {}) {
     return `${bar('运营 · 跟进进展', tag('已建联', 'rp-mint') + action('assign', '回看分配', 'rp-light'))}
       <div class="rp-trace">
         <div class="rp-timeline">
-          <div class="rp-row">${avatar('男', 32)}<div><b>${customer}</b><small>迪拜 · 酒店采购</small></div></div>
+          <div class="rp-row">${chatPortrait(thread,32)}<div><b>${customer}</b><small>${thread[1]} · ${thread[2]}</small></div></div>
           <b>PM ${name} 的跟进记录</b>
           ${events.map(([time, title, desc]) => `<div class="rp-event"><span><b>${title}</b><small>${time}</small></span><p>${desc}</p></div>`).join('')}
         </div>
         <div class="rp-review">
-          <div class="rp-row"><b>PM 会话</b>${fill}<small>Alex · ${name}</small>${tag('只读')}</div>
+          <div class="rp-row"><b>PM 会话</b>${fill}<small>${customer.split(' ')[0]} · ${name}</small>${tag('只读')}</div>
           ${log()}
           <div class="rp-copilot">
             <div class="rp-row">${icon('sparkles', 15)}<b>AI 销冠</b>${fill}
@@ -2769,10 +3003,11 @@ function mountRep(host, scene, options = {}) {
     options.onStep?.(caption || titles[key])
   }
   const story = [
-    ...fields.map(([label, value], i) => ['intake', i === 5 ? 1900 : 1050, () => {
+    ...fields.map((_, i) => ['intake', i === 5 ? 1900 : 1050, () => {
       managed = true
       ownText = ''
       count = i + 1
+      const [label, value] = fields[i]
       render('intake', count === 6 ? '六项要素已收齐，评级为 A 级' : '确认' + label + ' · ' + value, true)
     }]),
     ['wake', 4800, () => render('wake')],
@@ -2836,6 +3071,7 @@ function mountRep(host, scene, options = {}) {
     if (destroyed) return
     pause()
     root.style?.removeProperty?.('--rp-play')
+    selectThread(0)
     owner = progress = ruleIndex = 0
     rules = defaultRules.map(item => ({ ...item }))
     frame = -1
@@ -2853,6 +3089,10 @@ function mountRep(host, scene, options = {}) {
     options.onManual?.()
   }
   function jump(key) {
+    if (key && typeof key === 'object' && chatContacts[key.thread]) {
+      selectThread(key.thread)
+      key = key.view
+    }
     if (destroyed || (key !== 'receive' && !Object.hasOwn(titles, key))) return
     manual()
     if (key === 'receive') {
@@ -2871,7 +3111,13 @@ function mountRep(host, scene, options = {}) {
     manual()
     let caption
     const rule = rules[ruleIndex]
-    if (key === 'manage') {
+    if (key.startsWith('person-')) {
+      selectThread(Number(key.slice(7)))
+      managed = true
+      count = 6
+      ownText = ''
+      owner = progress = ruleIndex = 0
+    } else if (key === 'manage') {
       managed = !managed
       ownText = ''
       caption = managed ? '已恢复 AI 托管' : '人工介入，AI 暂停回复'
@@ -2903,15 +3149,6 @@ function mountRep(host, scene, options = {}) {
   })
   root.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' && e.key === 'Enter' && !e.isComposing) operate('reply')
-  })
-  root.addEventListener('focusin', e => {
-    if (e.target.tagName === 'SELECT' && playing) manual()
-  })
-  root.addEventListener('change', e => {
-    if (e.target.tagName !== 'SELECT') return
-    manual()
-    rules[ruleIndex].hours = Number(e.target.value)
-    options.onStep?.('已调整未回复时长')
   })
   reset()
   if (options.autoplay) play()
@@ -5202,23 +5439,23 @@ const products={
      desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
      hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
-     points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端查看，仅占用 WhatsApp 官方一个登录席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
+     points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端同步查看，仅占用 WhatsApp 一个官方席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
     {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',
      points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方对照译文与回译，确认后再发送。'},
     {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
-     hint:'设置客户未回复时的激活计划，查看线索分配、接收和后续沟通。'},
-    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'读懂会话，',line:'看清项目价值。',tone:'#764ae7',
-     points:[['summary','messages-square','关联单聊和群聊，汇总需求和待办'],['research','file-text','发起项目背调，读图识别楼层和面积'],['value','map-pin','定位项目，分析周边成交单价']],
-     hint:'从「关联会话」勾选单聊和群聊，或发起项目背调，查看图纸与周边成交示例。'},
+     hint:'查看客户未回复时的自动激活计划，查看线索分配、接收和后续沟通。'},
+    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'总结会话，',line:'了解项目价值。',tone:'#764ae7',
+     points:[['summary','messages-square','关联单聊和群聊，汇总客户需求'],['research','file-text','发起项目背调，读图识别楼层和面积'],['engine','chart-no-axes-combined','销售分析引擎，跟踪项目阶段与待办']],
+     hint:'关联会话汇总客户需求，结合图纸分析项目，再从销售分析引擎添加跟进待办。'},
     {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩，',line:'一目了然。',tone:'#2264df',still:true,
      points:[['projects','square-chart-gantt','工作台','跟踪项目进展和关联商机'],
              ['operations','chart-spline','运营看板','对比各渠道投放和转化'],
              ['dashboard','chart-column','业绩看板','查看 PM 和 SM 排名及业绩分布']]}
   ],
   PIMS:[
-    {id:'pims-intro',label:'PIMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',
+    {id:'pims-intro',label:'PIMS 简介',glyph:'layers',title:'George Group',line:'智能报价',tone:'#2768ef',
      desc:'PIMS 识别图纸，PM 按空间快速报价。<br>SM 核对用料，确认后生成 PI 和下单表。',
      hint:'从一张图纸开始，查看同一个项目如何完成报价、核价和下单。'},
     {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',
@@ -5235,7 +5472,7 @@ const products={
      hint:'先生成 PI，再关联 CRM 商机，核对后生成下单表。两份样表均可导出。'}
   ],
   CRM:[
-    {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与商机管理',tone:'#2768ef',
+    {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与流程管理',tone:'#2768ef',
      desc:'用 CRM 分配线索、建立档案、跟进商机。<br>从首次询盘到报价，团队随时掌握项目进展。',
      hint:'查看一条酒店询盘如何分配给销售、建档、推进商机并生成报价。'},
     {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索，',line:'都有人跟进。',
