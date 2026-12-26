@@ -66,7 +66,7 @@ svg{display:block;flex-shrink:0}
 .wrap{width:min(1272px,100% - 2 * var(--gutter));margin:0 auto}
 #top{position:sticky;z-index:20;top:0;background:#fffffff0;backdrop-filter:blur(20px) saturate(1.3);border-bottom:1px solid #1118280e}
 #top.elevated{box-shadow:0 4px 14px #25397104;border-bottom-color:#11182812}
-.headrow,.logo,.app-nav,#top-menu,.button,.hero-actions,.jump-wrap,.jump a,.eyebrow,.stage-tools,.view-top,.view-bottom,.view-options{display:flex;align-items:center}
+.headrow,.logo,.app-nav,#top-menu,.button,.hero-actions,.jump-wrap,.jump a,.eyebrow,.stage-tools{display:flex;align-items:center}
 .headrow{height:calc(var(--nav) - 1px);gap:clamp(24px,2.6vw,42px)}
 .logo{font-size:22px;font-weight:700;letter-spacing:-.9px;white-space:nowrap;gap:9px}
 .app-nav,#top-menu{gap:clamp(23px,2.4vw,36px);height:100%;font-size:15px;font-weight:500;white-space:nowrap;color:#494d55}
@@ -110,7 +110,7 @@ svg{display:block;flex-shrink:0}
 .demo-fit{width:100%;aspect-ratio:680/460;position:relative}
 .demo-screen{width:680px;height:460px;position:absolute;left:0;top:0;transform-origin:0 0;font-size:14px;text-align:left;letter-spacing:normal;line-height:1.5;font-weight:400;user-select:none}
 .demo-screen input,.demo-screen textarea{user-select:text}
-/* The first screen reserves a full row for the clickable status, including in the enlarged demo. */
+/* Reserve a row for the clickable status under each opening scene. */
 .demo-stage:is([data-stage=overview],[data-stage$="-intro"]) .demo-fit{aspect-ratio:680/506}
 .demo-stage:is([data-stage=overview],[data-stage$="-intro"]) .demo-screen{height:506px}
 .demo-screen :is(.journey,.sc-host:has(>.sc-synced)){
@@ -122,9 +122,7 @@ svg{display:block;flex-shrink:0}
 .stage-tools button{width:32px;height:32px;color:#737c91;display:grid;place-items:center;background:#ffffffdf;border:1px solid #e1e6ef;border-radius:50%;box-shadow:0 3px 10px #252b4009}
 .stage-tools button:hover{background:#f2f6ff;color:#295fe9}
 .stage-tools button svg{width:14px;height:14px}
-.intro:has(.sc-main) .stage-tools [data-action=expand]{display:none}
 .intro:has(.cr-app) .stage-tools{bottom:-24px}
-.intro:has(.cr-app) .stage-tools [data-action=expand]{display:grid}
 .tour{position:relative}
 .jump{position:sticky;top:var(--nav);background:#ffffffed;backdrop-filter:blur(22px);z-index:10;border-block:1px solid var(--divider)}
 .jump-wrap{height:calc(var(--bar) - 2px);justify-content:space-between;max-width:1100px}
@@ -141,36 +139,8 @@ svg{display:block;flex-shrink:0}
 .chapter .demo-stage:before{content:"";position:absolute;inset:-7%;z-index:-1;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--tone) 15%,transparent) 5%,transparent 100%)}
 .eyebrow{font-size:15px;color:var(--tone,var(--blue));font-weight:560;gap:8px}
 .copy h2,.section-heading h2{font-size:clamp(34px,3.25vw,51px);font-weight:610;letter-spacing:-.05em;line-height:1.23;margin:19px 0}
-.with-pop{overflow:hidden}
-dialog{border:0;border-radius:24px;padding:0;color:var(--ink);max-width:calc(100% - 28px);max-height:92svh;overflow:auto;box-shadow:0 48px 110px #16285429;overscroll-behavior:contain}
-dialog::backdrop{background:#0b101b66;backdrop-filter:blur(10px)}
-dialog[open]{animation:enter-pop .25s ease}
-@keyframes enter-pop{from{opacity:0;transform:translateY(10px) scale(.981)}}
-.pop-close,.view-bottom button,.arrowbtn{border-radius:50%;height:34px;width:34px;flex-shrink:0;display:grid;place-items:center;color:#454e61;background:#f2f4f8}
-.pop-close{position:absolute;top:17px;right:18px;z-index:6}
-.pop-close:hover,.view-bottom button:hover,.arrowbtn:hover{background:#e5eaf5}
-.pop-stage{width:min(940px,94vw,max(630px,calc((92svh - 230px)*1.64)));background:#fafbfe}
-.view-zoom{display:none}
-.view-top{padding:20px 25px;gap:8px;position:relative;border-bottom:1px solid #ebeff4;background:white}
-.view-top strong{font-size:17px}.view-top span{font-size:12px;margin-left:6px;color:#7a8498}
-.view-options{gap:4px;justify-content:center;flex-wrap:wrap;padding:15px 8px 6px}
-.view-options button{padding:7px 16px;border-radius:18px;color:#6a7181;font-size:14px}
-.view-options button[aria-pressed=true]{background:#19212e;color:#fff}
-.view-body{width:90%;max-width:860px;margin:auto}
-.view-scroller{overflow:clip;padding:5px 0 21px;background:radial-gradient(ellipse at center,#dde8ff,transparent 70%)}
-.view-bottom{padding:15px 23px;border-top:1px solid #e8eaf0;gap:10px;background:white}
-.view-guidance{flex:1;color:#59637a;font-size:14px;line-height:1.5;margin-left:4px}
-.view-count{font-size:14px;min-width:36px;text-align:center;color:#6e7786;font-variant-numeric:tabular-nums}
-.view-bottom .view-play{color:white;background:#1c202e}
-.view-bottom .view-play:hover{background:var(--blue)}
-.board-shortcuts{display:flex;align-items:center;justify-content:center;gap:4px}
-.board-shortcuts button{width:auto;white-space:nowrap;padding:0 12px;background:none;border-radius:8px}
-.board-shortcuts button[aria-pressed=true]{color:var(--blue);background:#eef4ff;font-weight:600}
-@media(max-width:520px){
-  .pop-stage .view-bottom:has(.board-shortcuts){flex-wrap:wrap;justify-content:center}
-  .view-guidance:has(.board-shortcuts){flex:0 0 100%;order:-1}
-  .board-shortcuts button{padding-inline:9px}
-}
+.arrowbtn{border-radius:50%;height:34px;width:34px;flex-shrink:0;display:grid;place-items:center;color:#454e61;background:#f2f4f8}
+.arrowbtn:hover{background:#e5eaf5}
 @media(max-width:1100px){
 :root{--gutter:4vw;--nav:67px;--bar:68px}
 .headrow{gap:2vw}.app-nav{margin-left:1.5vw;gap:3.6vw}#top-menu{gap:2vw;font-size:14px}.nav-down{padding-inline:14px}
@@ -196,8 +166,6 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump a{font-size:14px;gap:6px}
 .chapter .grid-section{padding-block:68px}
 .stage-tools,.intro .stage-tools{bottom:-29px;opacity:1}
-.intro:has(.sc-main) .stage-tools [data-action=expand]{display:grid}
-.pop-stage{width:min(94vw,max(540px,calc((92svh - 230px)*1.64)))}
 }
 @media(max-width:600px){
 :root{--nav:60px;--bar:63px;--gutter:5.2vw}
@@ -215,30 +183,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump a+a:before{display:none}.jump a .glyph{width:18px}
 .copy h2,.section-heading h2{font-size:31px;margin-block:15px}
 .chapter .grid-section{padding-block:50px 57px;gap:25px}
-.view-zoom{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:46px;font-size:13px;color:#425982;padding:7px 8px;border-radius:12px;background:#eff4ff}
-.view-body{width:98%;margin:0 auto}
-.view-scroller.zoomed{overflow-x:auto;overflow-y:hidden}
-.view-scroller.zoomed .view-body{width:610px;margin-left:5px}
-.view-scroller.zoomed .demo-fit{overflow:clip;overflow-clip-margin:9px}
-.view-top span{margin:0;font-size:11px}
-.view-top,.view-bottom{padding:14px 12px}.view-options{gap:1px;padding:12px 2px 3px}.view-options button{font-size:12px;padding:7px 5px}
-.view-guidance,.view-count{font-size:12px;margin:0}.view-bottom{gap:5px}
-.view-top{min-height:60px}.pop-close{top:13px;right:13px}
-.view-scroller{padding-bottom:10px}.view-scroller::-webkit-scrollbar{height:4px}
-.view-scroller::-webkit-scrollbar-thumb{background:#c6ccda;border-radius:4px}
-.pop-stage{max-width:96vw}
-}
-@media(min-width:601px) and (max-height:765px){
-.pop-stage{max-height:97svh;width:min(94vw,max(525px,calc((97svh - 162px)*1.64)))}
-.view-top,.view-bottom{padding:9px 16px}.view-options{padding:7px 0 3px}.view-scroller{padding:3px 0 7px}
-.pop-close{top:5px;right:10px}
-.view-options button{padding-inline:11px}
 }
 @media(max-width:365px){
-.view-top span{display:none}
-.view-options button{padding-inline:3px;font-size:11px}
-.view-bottom{display:grid;grid-template-columns:1fr 34px 42px 34px}
-.view-guidance{grid-column:1/-1;grid-row:1}
 .hero-actions .button{padding-inline:12px}
 }
 @media(hover:none){.stage-tools{opacity:1}}
@@ -475,10 +421,14 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-room,.sc-read{flex:1;min-width:0;background:#f2f6fc;display:flex;flex-direction:column;position:relative}
 .sc-room-title{height:55px;padding:0 13px;background:white;flex:none;border-bottom:1px solid var(--br);gap:7px}
 .sc-room-title b{font-size:14px}
-.sc-room-title small{font-size:11.5px}
-.sc-toggle{font-size:11px;white-space:nowrap;color:#6a7a90}
-.sc-toggle i{width:23px;background:#ced7e3;border-radius:12px;padding:2px}
-.sc-toggle i:after{content:'';display:block;width:9px;height:9px;border-radius:50%;background:white}
+.sc-clock{position:relative;display:block;width:max-content;font-size:11px;font-weight:450;line-height:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-clock>:is(summary,span){display:flex;align-items:center;gap:3px;background:#f1f5fb;color:#496585;border-radius:5px;padding:1px 4px}
+.sc-clock>:is(summary,span)>span{color:#687c96}
+.sc-clock>summary{cursor:pointer;list-style:none}
+.sc-clock>summary::-webkit-details-marker{display:none}
+.sc-clock[open]>summary,.sc-clock>summary:hover{background:#e5eeff;color:#235ecf}
+.sc-clock-detail{position:absolute;z-index:5;top:calc(100% + 5px);left:0;color:#273c59;background:#fff;border:1px solid #dfe6f1;border-radius:9px;padding:9px 12px;font-size:12px;line-height:19px;box-shadow:0 6px 18px #213e7424}
+.sc-clock-detail>div{color:#526e92}
 .sc-fadebtn,.sc-senddoc{border-radius:6px;background:#ebf2ff;color:#2e63cd;font-size:12px;padding:5px 8px;white-space:nowrap}
 .sc-host .sc-fadebtn:hover,.sc-host .sc-senddoc:hover{background:#d9e7ff}
 .sc-threads{display:flex;flex-direction:column;min-height:0;flex:1;gap:13px;padding:14px;overflow:auto;scrollbar-width:none}
@@ -777,7 +727,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-toggle[aria-checked=true] i{background:var(--rp-blue)}
 .rp-toggle[aria-checked=true] i:after{transform:translateX(14px)}
 
-/* SCRM account rail and conversation. */
+/* SCRM conversation rail and active thread. */
 .rp-inbox{display:flex;height:100%}
 .rp-inbox .sc-mini{width:58px;padding:10px 6px;gap:12px}
 .rp-inbox .sc-mini>button{min-height:45px}
@@ -853,16 +803,16 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-team button[aria-pressed=true] .glyph{color:var(--rp-blue)}
 .rp-owner{background:#f2f7ff;padding:19px 16px;border:1px solid #cedef8;border-radius:9px;gap:12px}
 .rp-owner b{font-size:16px;color:#254780}
-.rp-owner small,.rp-contact>.rp-row div small,.rp-timeline>.rp-row small{display:block;margin-top:3px}
+.rp-owner small,.rp-contact>.rp-row>div>small,.rp-timeline>.rp-row small{display:block;margin-top:3px}
 .rp-owner>.glyph{color:var(--rp-blue)}
 .rp-contact{height:386px;display:grid;grid-template-rows:65px 1fr 76px;background:#f1f5fb}
 .rp-contact>.rp-row{background:white;padding-inline:21px}
 .rp-system,.rp-inquiry,.rp-message-action small{display:flex;align-items:center;gap:7px}
 .rp-system{margin:12px auto 0;justify-content:center;color:#1c7b60;font-size:13px}
 .rp-inquiry{margin:13px 21px 0}
-.rp-inquiry span{padding:8px 10px;border-radius:4px 12px 12px;background:white;box-shadow:0 1px 3px #1834550c}
+.rp-inquiry span:not(.sc-initial){padding:8px 10px;border-radius:4px 12px 12px;background:white;box-shadow:0 1px 3px #1834550c}
 .rp-contact .rp-log{background:none;gap:11px;padding:11px 21px}
-.rp-contact .rp-log span{font-size:14px;max-width:340px}
+.rp-contact .rp-log span:not(.sc-initial){font-size:14px;max-width:340px}
 .rp-message-action{border-top:1px solid var(--rp-edge)}
 .rp-message-action small{color:#147c60;font-size:14px}
 .rp-message-action>span:first-child{line-height:38px;padding:0 12px;background:#f4f7fb;border-radius:8px;flex:1}
@@ -878,14 +828,14 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-event:before{content:"";position:absolute;left:-17px;top:18px;width:7px;height:7px;background:#3974f5;box-shadow:0 0 0 3px #eaf1ff;border-radius:50%}
 .rp-event:not(:last-child):after{content:"";position:absolute;left:-14px;top:28px;bottom:-29px;border-left:1px solid #bfd4ff}
 .rp-event p{margin-top:5px}
-.rp-timeline span{display:flex;justify-content:space-between}
+.rp-event>span{display:flex;justify-content:space-between}
 .rp-timeline p,.rp-copilot p{font-size:13px;color:#596b85;line-height:20px}
 .rp-review{border:1px solid var(--rp-edge);border-radius:10px;overflow:hidden;align-self:start}
 .rp-review>.rp-row{padding:10px 14px}
 .rp-log{background:#f8f4ee;padding:14px 12px;display:grid;gap:13px}
 .rp-log>div{display:flex;align-items:center;gap:7px}
 .rp-log>div:nth-child(odd){justify-content:flex-end}
-.rp-log span{padding:8px 10px;max-width:245px;font-size:13px;line-height:19px;background:#fff;border-radius:10px;box-shadow:0 1px 3px #26365c0d}
+.rp-log span:not(.sc-initial){padding:8px 10px;max-width:245px;font-size:13px;line-height:19px;background:#fff;border-radius:10px;box-shadow:0 1px 3px #26365c0d}
 .rp-log>div:nth-child(odd) span{background:#e0edff}
 .rp-copilot{padding:13px 14px 15px}
 .rp-copilot button{font-size:13px;color:var(--rp-mute);border-radius:5px;padding:3px 6px}
@@ -1171,7 +1121,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-window strong, .an-window b { font-weight: 600; }
 .an-window small { font-size: 12px; color: var(--an-muted); }
 .an-header, .an-header > strong, .an-period, .an-tabs, .an-heading,
-.an-chip, .an-person, .an-profile, .an-drawer-head {
+.an-person, .an-profile, .an-drawer-head {
   display: flex;
   align-items: center;
 }
@@ -1211,52 +1161,45 @@ dialog[open]{animation:enter-pop .25s ease}
   color: var(--an-blue);
   box-shadow: 0 1px 4px #112c5f22;
 }
-.an-content {
-  padding: 12px 16px 14px;
-  display: grid;
-  grid-template-rows: 66px 43px 32px 187px;
-  row-gap: 8px;
-}
 .an-heading { gap: 10px; font-size: 15px; }
-.an-overall { grid-template-rows: 64px 113px 30px 121px; }
-.an-overall .an-table thead th { height: 23px; }
-.an-overall .an-table tbody button { height: 22px; }
-.an-overall .an-table td small { display: none; }
-.an-overall .an-levels span { line-height: 16px; }
-.an-ops-rank > .an-heading { height: 28px; }
-.an-ops-rank > .an-heading small { margin-left: auto; }
-.an-operators { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 3px; }
+.an-ops-rank { padding: 20px 22px; }
+.an-ops-rank .an-heading { font-size: 17px; height: 24px; margin-bottom: 16px; }
+.an-ops-rank .an-heading small { margin-left: auto; font-size: 13px; }
+.an-operators { display: grid; gap: 14px; }
 .an-operators button {
-  display: grid; gap: 3px; padding: 9px 10px; height: 82px;
-  background: linear-gradient(115deg,#fffbf1,white 76%);
-  border: 1px solid #ebe1c9; border-radius: 9px;
-  text-align: left; box-shadow: 0 2px 4px #20487706;
+  display: grid; grid-template-columns: 42px 1fr 85px 180px 20px; align-items: center; gap: 20px;
+  padding: 0 22px; height: 90px; border: 1px solid var(--an-line); border-radius: 13px; text-align: left;
+  box-shadow: 0 2px 5px #19265b05;
 }
-.an-operators button:nth-child(2) { background: linear-gradient(115deg,#f4f8ff,white 76%); border-color: #dae4f3; }
-.an-operators button:nth-child(3) { background: linear-gradient(115deg,#fff7f1,white 76%); border-color: #f1e3d5; }
-.an-operators button:hover { border-color: #6793f2; transform: translateY(-1px); }
-.an-operators button > span { display: flex; gap: 7px; align-items: center; font-weight: 600; }
-.an-operators button > span + span { color: var(--an-muted); font-size: 12px; font-weight: 400; }
-.an-operators button > span + span b { font-size: 15px; color: #182c46; letter-spacing: -.2px; }
-.an-operators svg { margin-left: auto; color: var(--an-blue); }
-.an-operators small { font-size: 11px; }
-.an-return { display: flex; align-items: center; gap: 4px; color: var(--an-blue); font-size: 12px; padding: 4px 6px; }
-.an-return:hover { background: #edf4ff; }
-.an-analysis .an-ratios, .an-analysis .an-table, .an-ops-rank { animation: an-rise .36s ease-out; }
-@keyframes an-rise { from { opacity:.4; transform:translateY(12px); } }
-.an-drawer.an-operator-drawer { width: 510px; }
-.an-distribution { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
-.an-distribution span { flex:1; text-align:center; padding: 6px 0; font-size: 12px; border-radius: 6px; }
+.an-operators button:first-child { background: linear-gradient(100deg,#f1f6ff,#fff); border-color:#d6e4ff; }
+.an-operators button:hover { border-color:#729cf0; background: #f5f9ff; }
+.an-operators .an-place { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; font-size:19px; }
+.an-operators strong { font-size:17px; }
+.an-operators button > span { display: grid; gap: 4px; font-size: 18px; }
+.an-operators small { font-size:13px; }
+.an-operators .an-op-score { position:relative; }
+.an-operators .an-op-score i { height:4px; position:absolute; top:calc(100% + 4px); width:100%; }
+.an-operators .an-op-score em { background: #6796ed; }
+.an-operators svg { color: var(--an-blue); }
+.an-drawer.an-operator-drawer { width: 450px; padding: 0 16px; }
+.an-operator-drawer .an-drawer-head { margin-inline: -16px; }
+.an-operator-drawer .an-profile { padding: 0 16px; height: 63px; margin-block: 14px; font-size:16px; }
+.an-operator-drawer .an-profile small { margin-left: auto; }
+.an-operator-drawer .an-profile strong:last-child { color: #2257bd; font-size:19px; }
+.an-operator-drawer .an-heading { font-size:15px; margin-bottom:10px; }
+.an-distribution { display: flex; gap: 8px; margin-bottom: 12px; }
+.an-distribution span { flex:1; text-align:center; padding: 7px 0; font-size: 13px; border-radius: 7px; }
 .an-distribution b { margin-left: 5px; }
-.an-distribution span:first-child, .op-stage-0 { background: #fef2df; color: #a36413; }
+.an-distribution span:first-child, .op-stage-0 { background: #fef2df; color: #965c0f; }
 .an-distribution span:nth-child(2), .op-stage-1 { background: #e8efff; color: #295bc0; }
 .an-distribution span:nth-child(3), .op-stage-2 { background: #ddf6ee; color: #117963; }
-.an-distribution span:last-child, .op-stage-3 { background: #e9edf4; color: #5a6a85; }
-.an-op-records { height: 170px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color:#bacbe3 transparent; border-radius: 9px; background:white; border:1px solid var(--an-line); }
-.an-op-records > div { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; align-items: center; height: 42px; padding: 0 14px; border-bottom: 1px solid #edf1f8; }
-.an-op-records span:not(:last-child) { color: var(--an-muted); font-size:12px; }
-.an-op-records [class^="op-stage-"] { padding: 3px 6px; font-size:11px; border-radius: 5px; min-width: 56px; text-align: center; }
-
+.an-op-records {
+  height: 202px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scrollbar-color:#bacbe3 transparent; border-radius: 9px; background:white; border:1px solid var(--an-line);
+}
+.an-op-records > div { display: flex; align-items:center; gap:9px; height:50px; padding:0 16px; border-bottom:1px solid #edf1f8; font-size:14px; }
+.an-op-records svg { color:#7799d4; }
+.an-op-records span { margin-left:auto; padding:4px 10px; font-size:12px; border-radius:6px; min-width:70px; text-align:center; }
 .an-heading strong {
   display: flex;
   gap: 8px;
@@ -1271,7 +1214,6 @@ dialog[open]{animation:enter-pop .25s ease}
   background: var(--an-blue);
 }
 .an-heading .an-tabs { margin-left: auto; }
-.an-chip { gap: 5px; color: var(--an-blue); font-size: 12px; background: #edf3ff; padding: 3px 7px; }
 .an-tiles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
 .an-tiles > div {
   padding: 10px 11px;
@@ -1306,49 +1248,10 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-table th, .an-table td { font-weight: 500; padding: 0 4px; }
 .an-table thead { background: #f5f8fc; color: #50617b; }
 .an-table thead th { height: 25px; border-bottom: 1px solid var(--an-line); }
-.an-table thead tr:first-child:not(:only-child) th { color: #486697; border-left: 1px solid var(--an-line); }
-.an-table thead tr:first-child:not(:only-child) th:first-child { border-left: none; }
 .an-table th:first-child { border-right: 1px solid var(--an-line); width: 112px; }
 .an-table tbody tr + tr { border-top: 1px solid #e9edf4; }
-.an-table tbody tr { cursor: pointer; }
-.an-table tbody tr:first-child > * { font-weight: 600; }
-.an-table tbody .an-selected { background: #eff5ff; color: #164db5; }
-.an-table tbody tr:not(.an-selected):hover { background: #f4f8ff; }
-.an-table tbody button {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 31px;
-  padding: 0 5px;
-  gap: 7px;
-  font-weight: 500;
-}
-.an-table tbody button:hover { color: var(--an-blue); }
-.an-table button span {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 5px;
-  color: white;
-  background: #3568db;
-}
-.an-table td small { display: block; color: #697790; font-size: 10px; }
-.an-table td.an-deals { color: var(--an-blue); font-weight: 600; }
-.an-table td:last-child { font-weight: 600; }
-.an-levels { display: flex; width: 91px; overflow: hidden; margin: auto; border-radius: 4px; }
-.an-levels span { flex-basis: 0; background: #3673e7; color: #fff; font: 500 10px/19px Arial,sans-serif; }
-.an-levels span:nth-child(2) { background: #11a68d; }
-.an-levels span:nth-child(3) { background: #ee9b35; }
-.an-ratios { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: center; padding: 0 4px; }
-.an-ratios > div { display: grid; grid-template-columns: 1fr auto; gap: 5px; font-size: 12px; color: var(--an-muted); }
-.an-ratios b { color: var(--an-blue); }
 .an-window i { grid-column: 1/-1; display: block; background: #e9eff8; border-radius: 4px; height: 5px; }
 .an-window i em { height: 100%; display: block; background: #4783f9; border-radius: inherit; }
-.an-ratios > div:nth-child(2) em { background: #19ae97; }
-.an-ratios > div:nth-child(3) em { background: #8676ef; }
 .an-performance {
   display: grid;
   grid-template-rows: 20px 58px 30px minmax(0,1fr);
@@ -1370,8 +1273,8 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 .an-window .an-pm-card {
   display: grid;
-  grid-template-rows: 18px 38px 22px;
-  gap: 5px;
+  grid-template-rows: 20px 42px;
+  gap: 12px;
   align-content: center;
   padding: 7px 11px;
   border: 1px solid var(--an-line);
@@ -1387,12 +1290,10 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-window .an-pm-card:hover { background: #f6faff; box-shadow: 0 2px 7px #1547b811; }
 .an-pm-card .an-badge { margin-left: auto; }
 .an-pm-values { display: grid; grid-template-columns: 1fr 1fr 22px; align-items: center; }
-.an-pm-values small { display: block; font-size: 11px; }
-.an-pm-values strong { display: block; font-size: 16px; letter-spacing: -.25px; }
+.an-pm-values small { display: block; margin-bottom: 2px; font-size: 12px; }
+.an-pm-values strong { display: block; font-size: 18px; letter-spacing: -.25px; }
 .an-pm-values .achieved { color: #088061; }
 .an-pm-values svg { width: 22px; height: 22px; border-radius: 50%; padding: 4px; color: var(--an-blue); background: #ebf3ff; }
-.an-pm-advice { display: flex; gap: 4px; align-items: center; padding: 0 7px; border-radius: 5px; background: #f4f7fe; font-size: 11px; color: #526585; }
-.an-pm-advice svg, .an-pm-advice b { color: #295ab7; }
 .an-person { gap: 6px; height: 19px; font-size: 14px; }
 .an-person small { font-size: 11px; }
 .an-level { border-radius: 4px; font-size: 10px; line-height: 14px; font-weight: 500; padding: 0 4px; color: #2663cb; background: #edf4ff; }
@@ -1409,17 +1310,18 @@ dialog[open]{animation:enter-pop .25s ease}
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 27px;
+  height: 30px;
   color: #475b74;
   flex: 1;
-  font-size: 12px;
+  font-size: 13px;
 }
 .an-stages button[aria-pressed=true] { background: white; color: var(--an-blue); font-weight: 600; box-shadow: 0 1px 4px #112c5f22; }
 .an-stages button:hover { color: var(--an-blue); }
-.an-overview > .an-heading { height: 44px; font-size: 13px; }
+.an-overview > .an-heading { height: 44px; font-size: 14px; }
 .an-overview > .an-heading strong::before { display: none; }
 .an-overview .an-tabs button { line-height: 21px; padding: 0 14px; }
-.an-overview .an-table { height: 173px; }
+.an-overview .an-table { height: 168px; }
+.an-overview .an-table table { font-size: 13px; }
 .an-overview .an-table tbody tr { cursor: auto; }
 .an-overview .an-table th:first-child { width: 82px; }
 .an-overview .an-table thead th { height: 30px; }
@@ -1427,64 +1329,80 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-overview .an-table thead button:is(:hover,[aria-pressed=true]) { color: var(--an-blue); }
 .an-overview .an-table .an-selected { background: #f7faff; font-weight: 600; color: #2d5cc5; }
 .an-overview .an-badge { margin-right: 7px; }
-.an-grades { display: flex; gap: 4px; justify-content: center; }
-.an-grades span { width: 42px; padding: 2px; border-radius: 5px; line-height: 13px; background: #eef4ff; color: #275fcf; }
-.an-grades span:nth-child(2) { background: #e9f8f6; color: #0a796b; }
-.an-grades span:nth-child(3) { background: #fff6e6; color: #9d6c19; }
-.an-expanded { padding-top: 8px; }
-.an-expanded > .an-heading { height: 40px; margin-bottom: 6px; }
-.an-expanded label { margin-left: auto; font-size: 12px; color: var(--an-muted); }
-.an-expanded select { font: inherit; color: #374c6e; border: 1px solid var(--an-line); background: #fff; padding: 4px; border-radius: 5px; min-width: 76px; cursor: pointer; }
-.an-expanded .an-project-board { display: flex; border-radius: 9px; border: 1px solid var(--an-line); height: 310px; overflow: hidden; }
-.an-expanded .an-stages { flex-direction: column; width: 80px; padding: 0; gap: 0; border-radius: 0; flex: none; }
-.an-expanded .an-stages button { flex-direction: column; border-radius: 0; background: #f8fafe; border-bottom: 1px solid var(--an-line); }
-.an-expanded .an-stages button[aria-pressed=true] { background: #ebf3ff; box-shadow: inset -3px 0 var(--an-blue); }
-.an-progress { display: grid; grid-template-columns: 158px minmax(0,1fr); flex: 1; min-width: 0; gap: 11px; padding: 9px 11px; }
-.an-projects { display: flex; flex-direction: column; gap: 6px; }
-.an-progress .an-heading { font-size: 13px; height: 27px; padding: 0 3px; }
-.an-progress .an-heading strong::before { display: none; }
-.an-progress .an-heading small { margin-left: auto; font-size: 11px; }
-.an-projects button {
+.an-progress {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  padding: 7px 9px;
-  height: 79px;
-  border: 1px solid var(--an-line);
-  border-radius: 8px;
-  text-align: left;
-  font-size: 12px;
+  grid-template-columns: 186px minmax(0,1fr);
+  gap: 15px;
 }
-.an-projects small { grid-column: 1/-1; font-size: 11px; }
-.an-projects small b { color: #364964; font-weight: 500; float: right; }
-.an-projects button[aria-pressed=true], .an-lanes button[aria-pressed=true] { border-color: #749ff8; color: #2452a2; background: #f5f9ff; box-shadow: 0 2px 7px #1547b811; }
-.an-projects button:hover, .an-lanes button:hover { border-color: #93b9ff; background: #f8faff; }
-.an-offers { border-left: 1px solid var(--an-line); padding-left: 10px; }
-.an-coverage { display: flex; align-items: center; gap: 10px; font-size: 11px; line-height: 25px; color: #426097; }
-.an-coverage i { flex: 1; }
-.an-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 7px; }
-.an-lanes button { height: 138px; border: 1px solid var(--an-line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-align: left; align-items: stretch; gap: 3px; }
+.an-progress .an-heading { font-size: 14px; height: 44px; }
+.an-progress .an-heading strong::before { display: none; }
+.an-progress .an-heading small { margin-left: auto; }
+.an-projects { padding-right: 15px; border-right: 1px solid var(--an-line); margin-top: 12px; }
+.an-projects .an-heading { height: 32px; padding-bottom: 12px; }
+.an-project-card {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  height: 62px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #bbd2fd;
+  background: #f1f6ff;
+  color: #1a4eaf;
+  font-size: 14px;
+}
+.an-project-card small { display: flex; align-items: center; gap: 4px; color: #52698b; }
+.an-project-placeholder {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  height: 46px;
+  margin-top: 7px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #edf0f6;
+  background: #fafbfd;
+}
+.an-project-placeholder::before, .an-project-placeholder::after {
+  content: "";
+  background: #cfd9e7;
+  border-radius: 5px;
+  filter: blur(3px);
+  width: 68%;
+  height: 8px;
+}
+.an-project-placeholder::after { width: 40%; height: 6px; background: #dadee7; }
+.an-project-placeholder:last-child::before { width: 54%; }
+.an-coverage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  height: 32px;
+  color: #365886;
+  background: #f6f9fd;
+  padding: 0 11px;
+  border-radius: 8px;
+}
+.an-coverage i { flex: 1; height: 6px; background: #e2eaf7; }
+.an-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.an-lanes > div {
+  height: 124px;
+  border: 1px solid var(--an-line);
+  border-radius: 9px;
+  overflow: hidden;
+  text-align: center;
+}
 .an-workbench [data-stage-tone="open"] { --step-bg:#e4efff; --step-color:#28528e; }
 .an-workbench [data-stage-tone="quote"] { --step-bg:#eeeafc; --step-color:#69529a; }
 .an-workbench [data-stage-tone="deposit"] { --step-bg:#fff1dc; --step-color:#935a11; }
 .an-workbench [data-stage-tone="order"] { --step-bg:#e3efff; --step-color:#285cc5; }
 .an-workbench [data-stage-tone="delivery"] { --step-bg:#dff5f5; --step-color:#0a746e; }
 .an-workbench [data-stage-tone="done"] { --step-bg:#e2f6e8; --step-color:#157045; }
-.an-workbench [data-stage-tone="lost"] { --step-bg:#f3f4f7; --step-color:#65738a; }
-.an-lanes button > span, .an-focus .an-tag { color: var(--step-color); background: var(--step-bg); }
-.an-lanes button > span { line-height: 25px; font-size: 12px; text-align: center; }
-.an-lanes strong, .an-lanes b, .an-lanes small { padding: 0 7px; }
-.an-lanes strong { margin: 4px 0 1px; line-height: 17px; }
-.an-lanes small { font-size: 11px; line-height: 15px; }
-.an-lanes b { font-size: 14px; line-height: 18px; }
-.an-lanes .an-share { display:flex; justify-content:space-between; }
-.an-share em { font-style:normal; font-variant-numeric:tabular-nums; }
-.an-lanes .an-result { display:flex; align-items:center; gap:4px; margin-top:2px; }
-.an-lanes .an-won { font-weight:550; color:#088061; }
-.an-focus { background: #f6f9fd; border-radius: 8px; padding: 9px 11px; font-size: 12px; margin-top: 10px; }
-.an-focus > div { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 7px; }
-.an-focus small { font-size: 11px; }
-.an-focus small b { display: block; font-size: 13px; color: #2a4164; margin-top: 2px; }
+.an-lanes span { display: block; line-height: 33px; font-weight: 500; color: var(--step-color); background: var(--step-bg); }
+.an-lanes strong { display: block; margin: 18px 0 6px; font-size: 14px; }
+.an-lanes b { font-size: 17px; letter-spacing: -.25px; }
+.an-lanes small { line-height: 23px; font-size: 14px; }
 .an-window .an-shade {
   position: absolute;
   inset: 0;
@@ -1569,7 +1487,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-color-2 { background: #e7f0ff; color: #245dbe; }
 .an-window button.an-cue { position: relative; z-index: 1; box-shadow: 0 0 0 2px #316bfa78, 0 0 0 5px #316bfa12; background: #f2f6ff; color: var(--an-blue); border-radius: 6px; }
 .an-pointer { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 3px #14295044); opacity: 0; }
-.an-tiles strong, .an-focus, .an-lanes, .an-overview { animation: an-update .32s ease-out; }
+.an-tiles strong, .an-progress, .an-overview { animation: an-update .32s ease-out; }
 .an-record em { animation: an-fill .52s .17s ease-out backwards; transform-origin: left; }
 .an-shade { animation: an-fade .26s ease-out; }
 @keyframes an-fill { from { transform: scaleX(0); } }
@@ -1884,16 +1802,16 @@ dialog[open]{animation:enter-pop .25s ease}
   padding:clamp(48px,5.2vw,76px) 0;color:white;overflow:clip;
   background:radial-gradient(ellipse 48% 118% at -3% 100%,#354c93,transparent),linear-gradient(135deg,#141f3f,#101426)
 }
-.review-grid{display:grid;gap:clamp(28px,3vw,44px);text-align:left}
-.review-heading{display:flex;align-items:center;gap:18px}
-#review-num{display:flex;gap:6px;margin-left:auto;width:152px}
-#review-num i{height:4px;border-radius:6px;background:#ffffff30;flex:1;overflow:hidden}
+.review-grid{--speaker-width:32%;--quote-gap:6%;text-align:left}
+.reviews h2{margin-bottom:clamp(28px,3vw,44px)}
+#review-num{display:flex;gap:5px;width:112px;margin:20px 0 0 calc(var(--speaker-width) + var(--quote-gap))}
+#review-num i{height:3px;border-radius:6px;background:#ffffff30;flex:1;overflow:hidden}
 #review-num .read{background:#a5c2ff}
 #review-num .reading:after{content:'';display:block;height:100%;background:#a5c2ff;border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
 @keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reviews blockquote{font-size:clamp(20px,1.7vw,27px);line-height:1.75;font-weight:475;letter-spacing:.1px;text-wrap:pretty;text-indent:-.5em}
-#review-text{min-height:5.25em;display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
-#review-text figure{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%;align-items:center}
+#review-text{min-height:3.5em;display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
+#review-text figure{display:grid;grid-template-columns:var(--speaker-width) minmax(0,1fr);gap:var(--quote-gap);align-items:center}
 #review-text .review-exit,#review-text .review-enter{grid-area:1/1;align-self:center}
 .review-exit{animation:review-leave .66s cubic-bezier(.4,0,.6,1) both}
 .review-enter{animation:review-arrive .82s .4s cubic-bezier(.22,.65,.3,1) both}
@@ -1904,21 +1822,20 @@ dialog[open]{animation:enter-pop .25s ease}
 .byline strong{font-size:20px;font-weight:600}
 .byline span{border-left:1px solid #ffffff47;padding-left:13px;font-size:15px;color:#d8e5ff;line-height:1.1}
 .byline small{grid-column:2/-1;font-size:15px;color:#bdcdeb}
-.community-note{font-size:12px;color:#b5c4e2}
 @media(max-width:1000px){
-  #review-text figure{grid-template-columns:35% minmax(0,1fr);gap:5%}
+  .review-grid{--speaker-width:35%;--quote-gap:5%}
   .byline{column-gap:10px}.byline .person{width:48px;height:48px;margin-right:0}
   .byline strong{font-size:17px}.byline span,.byline small{font-size:14px}
   .byline span{padding-left:10px}
   .reviews blockquote,#review-text{font-size:18px}
 }
+@media(max-width:900px){
+  #review-text{min-height:5.25em}
+}
 @media(max-width:700px){
   .reviews{padding:42px 0}
-  .review-grid{gap:26px}
-  .review-heading{display:grid;grid-template-columns:1fr auto;row-gap:9px}
-  .reviews h2{font-size:26px}
-  #review-num{width:min(108px,30vw);grid-area:1/2}
-  .community-note{grid-column:1/-1;font-size:11px}
+  .reviews h2{font-size:26px;margin-bottom:26px}
+  #review-num{width:96px;margin:16px 0 0}
   .reviews blockquote{font-size:17px;text-indent:0}
   #review-text{font-size:17px;min-height:calc(5.25em + 66px);align-content:start}
   #review-text figure{grid-template-columns:1fr;gap:18px}
@@ -1936,15 +1853,14 @@ dialog[open]{animation:enter-pop .25s ease}
   #review-text{min-height:calc(7em + 66px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .review-grid{align-items:start}
   .reviews figure+figure{margin-top:24px;padding-top:24px;border-top:1px solid #ffffff2b}
   #review-text{min-height:0}
 }
 /* A task-based help directory shared by all products. */
-.support{display:grid;align-content:center;min-height:min(740px,100svh - var(--nav) - 93px);grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(44px,min(6vw,50svh - 276px),94px)}
+.support{display:grid;align-content:center;min-height:min(740px,100svh - var(--nav) - 93px);grid-template-columns:32% minmax(0,1fr);column-gap:6%;padding-block:clamp(44px,min(6vw,50svh - 276px),94px)}
 .support h2{padding-top:16px;font-size:clamp(32px,3vw,44px);line-height:1.26;letter-spacing:-.04em;font-weight:620}
 .support-hint,.support-topic,.support-names,.support-names button{display:flex;align-items:center}
-.support-hint{justify-content:flex-end;gap:6px;color:#69748a;font-size:12px;line-height:1.6;margin-top:8px}
+.support-hint{grid-column:1/-1;justify-self:center;gap:6px;color:#69748a;font-size:12px;line-height:1.6;margin-top:14px}
 .support-list{padding:0;margin:0;list-style:none}
 .support-list li{display:grid;grid-template-columns:clamp(118px,12vw,190px) 1fr;gap:14px;padding:23px 0}
 .support-list li+li{border-top:1px solid var(--divider)}
@@ -1969,7 +1885,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .legal .arrowbtn{width:40px;height:40px}
 .legal .arrowbtn:hover{transform:translateY(-3px);color:var(--blue)}
 @media(max-width:1000px){
-  .support{gap:3%}
+  .support{column-gap:3%}
   .support-topic{gap:12px}
   .support-topic h3{font-size:16px}
   .support-role p{font-size:14px}
@@ -1978,6 +1894,7 @@ dialog[open]{animation:enter-pop .25s ease}
 @media(max-width:880px){
   .support{grid-template-columns:1fr;gap:20px;padding-block:54px}
   .support h2{padding:0}
+  .support-hint{margin-top:0}
 }
 @media(max-width:600px){
   .support{min-height:min(740px,100svh - var(--nav) - 83px);padding-block:42px 32px;gap:14px}
@@ -2018,7 +1935,6 @@ dialog[open]{animation:enter-pop .25s ease}
 <header id="top"></header>
 <main id="site"></main>
 <footer id="foot"></footer>
-<dialog id="pop" aria-label="演示详情"></dialog>
 <noscript>请在支持 JavaScript 的浏览器中打开营销 OS 互动演示。</noscript>
 <script>(()=>{
 "use strict";
@@ -2054,12 +1970,12 @@ function safeText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&l
 
 // A self-contained illustration of the 1.4 report, project drawer and confirmed task.
 // All names, figures and decisions belong to this playback only.
-function createSalesAnalysis(button,glyph,inPop){
+function createSalesAnalysis(button,glyph){
   const members=[
-    {name:'陈悦',team:'中东项目组',avatar:'女',messages:126,clients:18,days:22,project:'迪拜酒店',customer:'Alex M•••',
+    {name:'陈悦',team:'美洲组',avatar:'女',messages:126,clients:18,days:22,project:'迪拜酒店',customer:'Alex M•••',
       stage:2,summary:'客户已收到报价，要求拆分运费和安装费。',risk:'总价尚未确认',promise:'明天给客户发送分项报价。',
       task:'发送分项报价',action:'单列运费和安装费，确认客户能否接受总价。'},
-    {name:'梁泽',team:'欧洲项目组',avatar:'男',messages:82,clients:12,days:16,project:'伦敦酒店大堂',customer:'Ella K•••',
+    {name:'梁哲',team:'东南亚组',avatar:'男',messages:82,clients:12,days:16,project:'伦敦酒店大堂',customer:'Ella K•••',
       stage:1,summary:'客户倾向暖色系沙发，正在比较面料。',risk:'面料色号未定',promise:'明天提供两款暖色面料样板。',
       task:'确认面料色号',action:'将两款面料样板发给设计师，确认色号。'}
   ]
@@ -2111,10 +2027,9 @@ function createSalesAnalysis(button,glyph,inPop){
     </div></div>`
   }
   function render(){
-    return `<div class="sc-appbar">${glyph('returnSummary','返回会话总结','arrow-left','sc-x')}<i class="sc-chip">${star(15)}</i> AI 销冠 <span>/</span><b>销售分析引擎</b><span>/</span>全局总览
-       <span class="sc-push"></span>${icon('calendar-days',14)} 近 30 天
-       ${glyph('expand',inPop?'收起演示':'放大演示',inPop?'minimize-2':'maximize-2','sc-x')}</div>
-       <div class="sa-report">
+    return `<div class="sc-appbar">${glyph('returnSummary','返回会话总结','arrow-left','sc-x')}<i class="sc-chip">${star(15)}</i><b>销售分析引擎</b>
+       <span class="sc-push"></span>${icon('calendar-days',14)} 近 30 天</div>
+       <div class="sa-report" aria-label="全局总览">
          <div class="sa-metrics">${metrics.map(([label,value,unit])=>`<div><small>${label}</small><strong>${value}</strong> ${unit}</div>`).join('')}</div>
          <div class="sa-title"><b>销售沟通总览</b><small>WhatsApp · 企微</small></div>
          <div class="sa-members" ${active>=0?'inert':''}>${members.map(card).join('')}</div>
@@ -2134,23 +2049,75 @@ const brochures=[
 // Each conversation has its own messages, linked project and six intake fields.
 const chatContacts=[
   ['Alex M•••','迪拜','酒店采购','We need furniture for 120 hotel rooms in Dubai. Could you send a catalog?', '迪拜的酒店有 120 间客房需要家具，可以发份图册吗？','Sure, I’ll send our hotel collection.','The floor plans are ready.','AM','#3874d7',
-    {product:'定制家具',type:'酒店 · 120 间',role:'业主方采购',stage:'方案确认',plan:'酒店',team:'中东项目组',
+    {product:'定制家具',type:'酒店 · 120 间',role:'业主方采购',stage:'方案确认',plan:'酒店',zone:'Asia/Dubai',
      intro:'I need custom furniture for a 120-room hotel in Dubai.',introCN:'迪拜一家有 120 间客房的酒店需要定制家具。',kind:'A hotel with 120 rooms.',
      roleEN:'I handle purchasing for the owner.',roleCN:'我负责业主方的采购。',stageEN:'We’re finalizing the design.',stageCN:'我们正在确认设计方案。'}],
   ['Ella K•••','伦敦','设计师','Could you share some options for a hotel lobby?','能分享几款酒店大堂的家具吗？','Of course. I’ll send our lounge collection.','We prefer warm, natural colors.','EK','#05947e',
-    {product:'休闲沙发',type:'酒店大堂',role:'室内设计师',stage:'选材中',plan:'大堂',team:'欧洲项目组',
+    {product:'休闲沙发',type:'酒店大堂',role:'室内设计师',stage:'选材中',plan:'大堂',zone:'Europe/London',
      intro:'We need lounge sofas for a hotel lobby in London.',introCN:'伦敦的酒店大堂需要休闲沙发。',kind:'It’s a hotel lobby.',
      roleEN:'I’m the interior designer.',roleCN:'我是室内设计师。',stageEN:'We’re selecting fabrics.',stageCN:'我们正在挑选面料。'}],
   ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb',
-    {product:'餐桌椅',type:'餐厅 · 80 座',role:'餐厅业主',stage:'装修中',plan:'餐厅',team:'北美项目组',
+    {product:'餐桌椅',type:'餐厅 · 80 座',role:'餐厅业主',stage:'装修中',plan:'餐厅',zone:'America/Toronto',
      intro:'I need dining sets for an 80-seat restaurant in Toronto.',introCN:'多伦多一家 80 座的餐厅需要餐桌椅。',kind:'It’s an 80-seat restaurant.',
      roleEN:'Yes, I own the restaurant.',roleCN:'是的，我是这家餐厅的业主。',stageEN:'Renovation is underway.',stageCN:'餐厅正在装修。'}],
   ['Mia G•••','米兰','采购经理','Can we customize the headboards for our apartments?','公寓的床头板可以定制吗？','Yes. Please send the dimensions.','I will send you a drawing.','MG','#ce8654',
-    {product:'定制床头板',type:'公寓 · 60 套',role:'采购经理',stage:'样板间确认',plan:'公寓',team:'欧洲项目组',
+    {product:'定制床头板',type:'公寓 · 60 套',role:'采购经理',stage:'样板间确认',plan:'公寓',zone:'Europe/Rome',
      intro:'We need custom headboards for 60 apartments in Milan.',introCN:'米兰的 60 套公寓需要定制床头板。',kind:'It’s a block of 60 apartments.',
      roleEN:'I’m the purchasing manager.',roleCN:'我是项目的采购经理。',stageEN:'We’re reviewing the model unit.',stageCN:'我们正在确认样板间。'}]
 ]
 const chatPortrait=(c,size=27)=>`<span aria-hidden="true" class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
+// Use each customer's IANA zone so summer time and local dates follow the city.
+const chatClocks=new Map()
+function customerTime(zone,now=new Date()){
+  if(!chatClocks.has(zone))chatClocks.set(zone,new Intl.DateTimeFormat('zh-CN',{
+    timeZone:zone,timeZoneName:'shortOffset',weekday:'short',month:'numeric',day:'numeric',
+    hourCycle:'h23',hour:'2-digit',minute:'2-digit'
+  }))
+  const parts=Object.fromEntries(chatClocks.get(zone).formatToParts(now).map(({type,value})=>[type,value]))
+  const offset=Number(parts.timeZoneName.replace('GMT',''))
+  return {
+    clock:parts.hour+':'+parts.minute,
+    utc:'UTC'+(offset>=0?'+':'')+offset,
+    date:parts.month+'月'+parts.day+'日 '+parts.weekday,
+    difference:'比北京时间晚 '+(8-offset)+' 小时'
+  }
+}
+function customerClock(contact,still=false){
+  const city=contact[1],zone=contact[9].zone
+  const {clock,utc,date,difference}=customerTime(zone)
+  const label=`${icon('clock',12)} ${city} <time>${clock}</time> <span>${utc}</span>`
+  if(still)return `<span class="sc-clock" data-zone="${zone}"><span>${label}</span></span>`
+  return `<details class="sc-clock" data-zone="${zone}">
+    <summary title="查看${city}当地时间">${label}</summary>
+    <div class="sc-clock-detail">${city}当地时间 · <span>${date}</span><div>${difference}</div></div>
+  </details>`
+}
+function watchCustomerClock(root){
+  const win=root.ownerDocument?.defaultView
+  if(!win)return ()=>{}
+  let timer
+  function update(){
+    for(const node of root.querySelectorAll('.sc-clock')){
+      const {clock,utc,date,difference}=customerTime(node.dataset.zone)
+      node.querySelector('time').textContent=clock
+      node.querySelector('time + span').textContent=utc
+      const more=node.querySelector('.sc-clock-detail')
+      if(more){
+        more.querySelector('span').textContent=date
+        more.querySelector('div').textContent=difference
+      }
+    }
+    timer=win.setTimeout(update,60000-Date.now()%60000)
+  }
+  function close(e){
+    const details=e.target.closest('details.sc-clock[open]')
+    if(details&&!details.contains(e.relatedTarget))details.open=false
+  }
+  root.addEventListener('focusout',close)
+  root.addEventListener('keydown',e=>{if(e.key==='Escape')close(e)})
+  update()
+  return ()=>win.clearTimeout(timer)
+}
 function conversationRail(active,mode,assigned=false){
   const mini=mode==='mini'||mode==='rep',still=mode==='still'
   const rows=chatContacts.map((c,i)=>{
@@ -2173,6 +2140,7 @@ function mountChat(host,scene,options={}){
   const root=document.createElement('div')
   root.className='sc-host'
   host.replaceChildren(root)
+  const stopClock=watchCustomerClock(root)
   const initial={overview:'overview',pm:'translate',copilot:'summary'}[scene]
   const contacts=chatContacts,person=chatPortrait
   const q=s=>root.querySelector(s)
@@ -2190,13 +2158,13 @@ function mountChat(host,scene,options={}){
     who=0
     const c=contacts[0]
     const labels={
-      sync:'销售工作台，WhatsApp 云端在线，Alex 的酒店家具询盘和图册已同步至多端。',
+      sync:'SCRM，WhatsApp 云端在线，Alex 的酒店家具询盘和图册已同步至多端。',
       login:'WhatsApp 云端登录示意，多端同步查看，仅占用 WhatsApp 一个官方席位，展示码不可扫码。',
       review:'PM 会话及 AI 总结，客户为迪拜酒店采购 120 间客房家具，已收到图册，待确认房型和交付时间。'
     }
     const desk=`${conversationRail(0,'still')}
       <div class="sc-room">
-        <div class="sc-room-title">${person(c,30)}<div><b>${c[0]}</b><small>迪拜 · 酒店采购</small></div>
+        <div class="sc-room-title">${person(c,30)}<div><b>${c[0]} · ${c[2]}</b>${customerClock(c,true)}</div>
         </div>
         <div class="sc-threads">
           ${message(c[3],false,'今天 09:12')}
@@ -2237,7 +2205,7 @@ function mountChat(host,scene,options={}){
     }
     const login=`<div class="sc-cloud-mask"><div class="sc-cloud-card">
       <div><div class="sc-devices">${icon('cloud-check',22)} WhatsApp</div><strong>云端登录</strong>
-        <p>通过手机上的「已关联设备」<br>连接销售工作台。</p>
+        <p>通过手机上的「已关联设备」<br>连接 SCRM。</p>
         <span>${icon('check-circle',15)} 多端同步查看，仅占用 WhatsApp 一个官方席位</span>
         <span>${icon('check-circle',15)} 云端持续接收消息</span>
       </div>
@@ -2247,7 +2215,7 @@ function mountChat(host,scene,options={}){
     function show(key){
       if(destroyed||!Object.hasOwn(labels,key))return
       root.innerHTML=`<div class="sc-window sc-still" role="img" aria-label="${labels[key]}">
-        <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>
+        <div class="sc-appbar">${brand(23)}<b>SCRM</b><span class="sc-push"></span>
           <div class="sc-online"><i></i> WhatsApp 账号云端在线</div>
           <div class="sc-devices">${icon('monitor',15)}${icon('smartphone',15)}${icon('globe',15)} 多端同步</div>
         </div>
@@ -2257,7 +2225,7 @@ function mountChat(host,scene,options={}){
       options.onView?.(key)
     }
     show('sync')
-    return {jump:show,reset(){show('sync')},play(){},pause(){},destroy(){destroyed=true;root.remove()}}
+    return {jump:show,reset(){show('sync')},play(){},pause(){},destroy(){destroyed=true;stopClock();root.remove()}}
   }
 
   function tools(){
@@ -2273,8 +2241,8 @@ function mountChat(host,scene,options={}){
     const follow=view==='follow'
     const text=follow?(who?c[6]:'We have the final floor plan ready.'):group?'Please share the floor plan in this group.':c[3]
     return `<div class="sc-room ${compact?'sc-tight':''}">
-     <div class="sc-room-title">${person(c,30)}<div><b>${group?c[9].plan+'项目群':c[0]}</b><small>${c[1]} · ${c[2]}</small></div><span class="sc-push"></span>
-     ${scene==='pm'?'':button('agent','AI 托管 <i></i>','查看 AI 员工','sc-toggle')}${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
+     <div class="sc-room-title">${person(c,30)}<div><b>${group?c[9].plan+'项目群':c[0]+' · '+c[2]}</b>${customerClock(c)}</div><span class="sc-push"></span>
+     ${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
      <div class="sc-threads">
        ${message(text+(showCn&&!group?`<div class="sc-translation">${c[4]}</div>`:''),false,compact?'':'今天 09:12')}
        ${follow?message('Thanks. What time works for a call to go over the details?',true):file?message(`<div class="sc-attachment">${cover(file)}<span>${file.name}<small>PDF · ${file.size} ${icon('check-check',12)}</small></span></div>`,true):message(reply?safeText(reply):c[5],true,'',reply?'sc-fresh':'')}
@@ -2375,7 +2343,7 @@ function mountChat(host,scene,options={}){
       intake:['bot','AI 员工接待中',['正在确认客户身份','正在确认项目进度','已收集 5 / 6 项','六要素已收齐'][count-3]],
       rating:['badge-check','意向评级 · A 级','准备推送线索'],
       push:['bell','A 级线索已推送','已进入分配池，等待分配'],
-      assigned:['user-check','已分配给 PM 陈悦',contacts[who][9].team+' · 等待 PM 接收']
+      assigned:['user-check','已分配给 PM 陈悦','美洲组 · 等待 PM 接收']
     }[phase]
     return `<i>${icon(ic,22)}</i><span><b>${label}</b><small>${sub}</small></span>${icon('arrow-up-right',17)}`
   }
@@ -2383,10 +2351,10 @@ function mountChat(host,scene,options={}){
     const c=contacts[who],state=leadState()
     const thread=intakeFlow.slice(0,overviewStep+1).filter((item,i)=>item.from&&(item.from!=='typing'||i===overviewStep))
     return `<div class="sc-tour">
-      <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>${button('go-cloud','<i></i> 云端在线','查看云端托管','sc-online')} ${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>
+      <div class="sc-appbar">${brand(23)}<b>SCRM</b><span class="sc-push"></span>${button('go-cloud','<i></i> 云端在线','查看云端托管','sc-online')} </div>
       <div class="sc-workspace">
         ${conversationRail(who,'brief',state.assigned)}
-        <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b><small>${c[1]} · WhatsApp</small></div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
+        <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b>${customerClock(c)}</div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
         <div class="ov-feed"><div class="ov-stream">${thread.map(inquiryMessage).join('')}</div></div>
         <div class="sc-input">${glyph('go-materials','打开营销资料','plus')}${button('go-copilot',star(15),'AI 销冠','sc-magic')}<small>输入消息</small><span class="sc-push"></span>${glyph('go-translate','打开翻译确认','languages')}</div></div>
         <aside class="sc-summarybar"><div class="sc-side-head"><i class="sc-chip">${star(14)}</i>AI 员工<span class="sc-push"></span><small>六要素</small></div>
@@ -2426,7 +2394,7 @@ function mountChat(host,scene,options={}){
     const on=(key,title,enabled)=>button(key,title+'<i></i>',title,'tx-toggle '+(enabled?'is-on':''),enabled)
     const panel=confirming&&translateOn&&!translated&&!trayClosed
     return `<div class="tx-room sc-room">
-      <div class="sc-room-title">${person(c,30)}<b>${c[0]}</b><span class="sc-push"></span>${icon('phone',15)}</div>
+      <div class="sc-room-title">${person(c,30)}<div><b>${c[0]}</b>${customerClock(c)}</div><span class="sc-push"></span>${icon('phone',15)}</div>
       <div class="tx-chat">
         <div class="tx-msg">${who?c[3]:'Could you send me a room catalog?'}${receiveOn?`<small>${who?c[4]:'能发一份客房图册吗？'}</small>`:''}</div>
         <div class="tx-msg tx-out tx-paper">${cover(file)}<span>${icon('file-text',19)} ${file.label}.pdf <small>${file.size}</small></span></div>
@@ -2462,7 +2430,7 @@ function mountChat(host,scene,options={}){
     const c=contacts[who]
     return `<div class="sc-read"><div class="sc-side-head">${icon('messages-square',17)} 关联会话<span class="sc-push"></span><small>只读</small></div>
      <div class="sc-thread-tabs">${button('single','单聊 · '+c[0],'',group?'':'selected')}${button('group','群聊 · 选材沟通','',group?'selected':'')}</div>
-     <div class="sc-room-title">${person(c,26)}<b>${group?'选材沟通群':c[0]}</b><span class="sc-push"></span>${button('cn',icon('languages',13)+' 译文','','sc-fadebtn')}</div>
+     <div class="sc-room-title">${person(c,26)}<div><b>${group?'选材沟通群':c[0]}</b>${customerClock(c)}</div><span class="sc-push"></span>${button('cn',icon('languages',13)+' 译文','','sc-fadebtn')}</div>
      <div class="sc-threads">${message(group?(showCn?'已在群里发送平面图。':'I shared the floor plans here.'):(showCn?c[4]:c[3]),false,'09:12')}
      ${message(group?'收到，我会核对尺寸。':'已发图册，我会跟进选型。',true,'PM 陈•• · 09:36')}
      </div></div>`
@@ -2557,7 +2525,7 @@ function mountChat(host,scene,options={}){
     const openOverlay=q(".tx-glass, .ak-link")
     const active=view
     const compact=!['sync','review'].includes(active)
-    const nav=`<div class="sc-appbar">${brand(23)}<b>销售工作台</b> <span>/</span> SCRM <span class="sc-push"></span>${button('sync','<i></i> 云端在线','返回云端托管','sc-online')}${button('review',icon('messages-square',14)+' 查看会话','运营查看会话','sc-audit')}${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>`
+    const nav=`<div class="sc-appbar">${brand(23)}<b>SCRM</b><span class="sc-push"></span>${button('sync','<i></i> 云端在线','返回云端托管','sc-online')}${button('review',icon('messages-square',14)+' 查看会话','运营查看会话','sc-audit')}</div>`
     let main=''
     if(active==='overview'){
       root.innerHTML=`<div class="sc-window sc-main">${overview()}</div>${button('go-rep',leadNotice(leadState()),'','sc-synced sc-briefnote')}<div class="sc-hand">${pointer}</div>`
@@ -2594,7 +2562,6 @@ function mountChat(host,scene,options={}){
     clearTimeout(phase);feedback=''
     const [command,number]=key.split('-')
     const n=Number(number)
-    if(command==='expand'){options.onExpand?.();return}
     if(view==='engine'){
       if(command==='returnSummary'){view='summary';aiState='summary'}
       else engine.act(key)
@@ -2610,7 +2577,7 @@ function mountChat(host,scene,options={}){
       options.onNav?.(number,number==='rep'?{thread:who,view:next||'intake'}:next)
       return
     }
-    if(command==='agent'||command==='transfer'){options.onNav?.('rep',{thread:who,view:command==='transfer'?'assign':'intake'});return}
+    if(command==='transfer'){options.onNav?.('rep',{thread:who,view:'assign'});return}
     if(command==='person'){
       if(!contacts[n])return
       who=n
@@ -2712,7 +2679,7 @@ function mountChat(host,scene,options={}){
   function engineSteps(){
     return [
       [0,'查看近 30 天的销售沟通总览',()=>{
-        engine=createSalesAnalysis(button,glyph,options.inPop)
+        engine=createSalesAnalysis(button,glyph)
         view='engine';drawer=false;render()
       }],
       [2100,'查看陈悦跟进的迪拜酒店项目',()=>highlight('[data-cmd="inspect-0"]')],
@@ -2841,7 +2808,7 @@ function mountChat(host,scene,options={}){
       who=key.thread
       key=key.view
     }
-    if(key.startsWith('go-')||key==='expand'){handle(key);return}
+    if(key.startsWith('go-')){handle(key);return}
     manual()
     if(['summary','research','engine','summarize'].includes(key)){
       const action=key==='summarize'?'selected':key
@@ -2849,13 +2816,17 @@ function mountChat(host,scene,options={}){
       else play(action)
     }else handle(key)
   }
-  root.addEventListener('click',e=>{const el=e.target.closest('button[data-cmd]');if(el&&root.contains(el))jump(el.dataset.cmd)})
+  root.addEventListener('click',e=>{
+    const el=e.target.closest('button[data-cmd]')
+    if(el&&root.contains(el))jump(el.dataset.cmd)
+    else if(e.target.closest('.sc-clock summary'))manual()
+  })
   root.addEventListener('change',e=>{if(e.target.matches('.tx-settings select')){manual();lang=Number(e.target.value);render()}})
   root.addEventListener('input',e=>{if(e.target.matches('.sc-input input'))draft=e.target.value})
   root.addEventListener('focusin',e=>{if(e.target.matches('input,select'))manual()})
   root.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.sc-input input')){e.preventDefault();jump('reply')}})
   reset()
-  return {reset,pause,jump,play,destroy(){pause();clearTimeout(phase);root.remove()}}
+  return {reset,pause,jump,play,destroy(){pause();clearTimeout(phase);stopClock();root.remove()}}
 }
 
 function mountRep(host, scene, options = {}) {
@@ -2872,7 +2843,7 @@ function mountRep(host, scene, options = {}) {
     ['客户身份', '酒店采购', 'Yes, I handle purchasing for the hotel.', 'Could you share the floor plan?'],
     ['图纸清单', '已收到', '酒店平面图.pdf', 'Thanks! We’ll prepare a quote for all 120 rooms.']
   ]
-  const team = [['陈悦', '中东项目组', '女'], ['梁泽', '大客户组', '男']]
+  const team = [['陈悦', '美洲组', '女'], ['梁哲', '东南亚组', '男']]
   const defaultRules = [
     { title: '沉默客户唤醒', hours: 24, active: true, goal: false, condition: '项目所在地区', value: '阿联酋',
       text: 'Hi Alex, do you have any questions about the furniture options?', prompt: '询问客户对客房家具方案的意见，确认预算范围。' },
@@ -2882,7 +2853,7 @@ function mountRep(host, scene, options = {}) {
   const titles = {
     intake: '查看 AI 员工收集的六项需求',
     wake: '查看自动激活条件和话术',
-    assign: '将 A 级线索分配给项目负责人',
+    assign: '将 A 级线索分配给 PM',
     track: '运营回看 PM 联系客户后的跟进进展'
   }
   let current, customer, thread, project, fields
@@ -2891,7 +2862,6 @@ function mountRep(host, scene, options = {}) {
     thread = chatContacts[current]
     customer = thread[0]
     project = thread[9]
-    team[0][1] = project.team
     fields = !index ? hotelFields : [
       ['需求产品', project.product, thread[3], 'What stage is the project at?'],
       ['项目阶段', project.stage, project.stageEN, 'Where is the project located?'],
@@ -2916,7 +2886,7 @@ function mountRep(host, scene, options = {}) {
     const [, , incoming, reply] = fields[count - 1]
     return `<div class="rp-inbox">${conversationRail(current,'rep')}
       <div class="rp-room">
-        <div class="rp-bar">${chatPortrait(thread,30)}<b>${customer}</b>${tag(thread[1], 'rp-mint')}${fill}
+        <div class="rp-bar">${chatPortrait(thread,30)}<b>${customer}</b>${customerClock(thread)}${fill}
           ${tool('wake', '自动化任务', 'clock')}${toggle('manage', 'AI 托管', managed)}
           ${action('assign', icon('user-check', 15) + '分配', 'rp-light')}${tool('track', '跟进时间线', 'history')}
         </div>
@@ -2948,7 +2918,7 @@ function mountRep(host, scene, options = {}) {
   function wake() {
     const rule = rules[ruleIndex]
     const text = rule.text.replace('Alex', customer.split(' ')[0]).replace('hotel floor plan','floor plan')
-    return `${bar('接待策略 / 自动化任务', toggle('quiet', '按客户所在时区发送', quiet))}
+    return `${bar('自动化任务', toggle('quiet', '按客户所在时区发送', quiet))}
       <div class="rp-body">
         <div class="rp-rule-tabs">${rules.map((item, i) => `<button type="button" data-rp="rule-${i}" aria-pressed="${i === ruleIndex}"><i>${i + 1}</i>${item.title}</button>`).join('')}</div>
         <div class="rp-rule${playing ? ' rp-waking' : ''}">
@@ -2968,7 +2938,7 @@ function mountRep(host, scene, options = {}) {
 
   const handoff = [
     { duration: 2400, status: '待分配', key: 'dispatch', caption: '运营查看评级，选择负责跟进的 PM' },
-    { duration: 2500, status: '待接收', key: 'accept', caption: 'PM 打开「分配给我的线索」，点击接收线索' },
+    { duration: 2500, status: '待接收', key: 'accept', caption: 'PM 查看分配通知，点击接收线索' },
     { duration: 2200, status: '已接收', key: 'contact', caption: 'PM 打开会话，向客户确认到货时间' },
     { duration: 2800, status: '已联系', key: 'track', caption: '客户要求单列运费，PM 确认报价要求' }
   ]
@@ -2981,10 +2951,10 @@ function mountRep(host, scene, options = {}) {
     const [name, group, portrait] = team[owner]
     const status = tag(handoff[progress].status, progress === 1 ? 'rp-pending' : progress > 1 ? 'rp-mint' : '')
     if (progress > 1) return contact(status)
-    return `${bar((progress ? 'PM · 分配给我的线索' : '运营 · 线索分配') + ' · ' + customer, status)}
+    return `${bar('线索分配', status)}
       <div class="rp-body rp-assignment">
         <div class="rp-assess">
-          <div class="rp-row"><b>线索评级</b><small>AI 员工 · ${project.team.replace('项目','')}</small></div>
+          <div class="rp-row"><b>线索评级</b><small>${customer}</small></div>
           <div class="rp-stamp"><strong>A 级</strong>92 分</div>
           <div class="rp-assess-data">
             <div><small>项目所在地区</small><b>${fields[2][1]}</b></div>
@@ -2993,7 +2963,7 @@ function mountRep(host, scene, options = {}) {
           </div>
         </div>
         <div class="rp-ai-note">${icon('sparkles', 17)}<b>AI 总结</b>已收到平面图，需为${current ? project.product : ' 120 间客房'}报价，建议尽快确认预算和交付时间。</div>
-        ${progress === 0 ? `<b>选择项目负责人（PM）</b>
+        ${progress === 0 ? `<b>选择 PM</b>
           <div class="rp-team">${team.map(([person, group, who], i) => `<button type="button" data-rp="pm-${i}" aria-pressed="${owner === i}">
             ${avatar(who, 32)}<b>${person}</b><small>${group}</small>${fill}${icon(owner === i ? 'circle-check' : 'circle', 17)}</button>`).join('')}</div>
           <div class="rp-row"><small>已选择 ${group} · ${name}</small>${fill}${nextAction('分配给' + name, 'arrow-right')}</div>`
@@ -3022,9 +2992,9 @@ function mountRep(host, scene, options = {}) {
   function contact(status) {
     const [name, group, portrait] = team[owner]
     const sent = progress === 3
-    return `${bar('PM · 客户会话', status)}
+    return `${bar('客户会话', status)}
       <div class="rp-contact">
-        <div class="rp-row">${chatPortrait(thread,34)}<div><b>${customer}</b><small>${thread[1]} · ${thread[2]}</small></div>${fill}
+        <div class="rp-row">${chatPortrait(thread,34)}<div><b>${customer}</b><small>${thread[2]}</small></div>${customerClock(thread)}${fill}
           ${avatar(portrait, 28)}<b>PM ${name}</b><small>${group}</small>
         </div>
         <div class="rp-room-log">
@@ -3046,7 +3016,7 @@ function mountRep(host, scene, options = {}) {
       ['09:51', '客户回复', '要求 9 月到货，运费单列'],
       ['09:36', '联系客户', name + ' 询问期望到货时间']
     ]
-    return `${bar('运营 · 跟进进展', tag('已建联', 'rp-mint') + action('assign', '回看分配', 'rp-light'))}
+    return `${bar('跟进进展')}
       <div class="rp-trace">
         <div class="rp-timeline">
           <div class="rp-row">${chatPortrait(thread,32)}<div><b>${customer}</b><small>${thread[1]} · ${thread[2]}</small></div></div>
@@ -3219,13 +3189,15 @@ function mountRep(host, scene, options = {}) {
   root.addEventListener('click', e => {
     const button = e.target.closest('button[data-rp]')
     if (button && root.contains(button)) operate(button.dataset.rp)
+    else if (e.target.closest('.sc-clock summary')) manual()
   })
   root.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' && e.key === 'Enter' && !e.isComposing) operate('reply')
   })
   reset()
+  const stopClock = watchCustomerClock(root)
   if (options.autoplay) play()
-  return { play, pause, reset, jump, destroy() { pause(); destroyed = true; root.remove() } }
+  return { play, pause, reset, jump, destroy() { pause(); stopClock(); destroyed = true; root.remove() } }
 }
 
 // One interactive board at a time, with a single progress line for each tour.
@@ -3270,12 +3242,6 @@ function mountAnalytics(host, scene, options = {}) {
   root.setAttribute('aria-label', title+'演示')
   host.appendChild(root)
 
-  // Fictional examples. Each row stores spend, inquiries, A/B/C leads, projects, deals and sales.
-  const sources = ['Instagram', 'Facebook', 'Google Ads']
-  const campaigns = [
-    [[15840,212,46,57,38,18,6,193850], [13460,164,36,47,29,15,4,132620], [17526,159,53,42,31,16,7,283920]],
-    [[14680,185,39,47,34,16,4,157600], [11735,150,31,38,27,11,3,110420], [16159,143,44,39,25,14,6,244150]]
-  ]
   const reps = {
     pm: [
       ['欧**', 5, 328650,287350,360000,249450],
@@ -3290,11 +3256,7 @@ function mountAnalytics(host, scene, options = {}) {
   const money = v => '¥' + number(v)
   const percent = ratio => (100 * ratio).toFixed(1) + '%'
   const sum = (rows, field) => rows.reduce((n, row) => n + row[field], 0)
-  const dataByMonth = campaigns.map(rows => rows.map(([cost, inquiries, a, b, c, projects, deals, sales], i) => ({
-    name: sources[i], cost, inquiries, a, b, c, leads: a + b + c, projects, deals, sales
-  })))
-  let view, month, chosen, sort, detail, pmConversion, role, phase, projectId, selectedOffer, field, ascending, grade
-  let expandedAnalysis
+  let view, month, sort, detail, role, phase, field, ascending
   const label = () => month ? '上月' : '本月'
   function members() {
     return reps.pm.map(([name, level, current, previous, target, paid], id) => {
@@ -3315,123 +3277,44 @@ function mountAnalytics(host, scene, options = {}) {
     return `<div class="an-tiles">${values.map(([title, value, glyph]) =>
       `<div><span>${title}${glyph ? icon(glyph, 14) : ''}</span><strong>${value}</strong></div>`).join('')}</div>`
   }
-  function levels(row) {
-    return `<div class="an-levels" aria-label="A 级 ${row.a}，B 级 ${row.b}，C 级 ${row.c}">${['a','b','c'].map(key =>
-      `<span style="flex-grow:${row[key]}">${row[key]}</span>`).join('')}</div>`
-  }
-  function conversion(rows) {
-    const headers = pmConversion
-      ? '<th>PM</th><th>客户数</th><th>立项数</th><th>商机数</th><th>成交数</th><th>成交金额</th>'
-      : '<th>投放平台</th><th>消耗</th><th>进线</th><th>有效线索</th><th>A/B/C 等级</th><th>立项</th><th>成交</th><th>业绩金额</th>'
-    return `<div class="an-table"><table aria-label="${pmConversion ? 'PM 转化看板' : '投放渠道对比'}">
-      <thead>${pmConversion || !expandedAnalysis ? '' : '<tr><th></th><th colspan="2">投放消耗</th><th colspan="2">询盘质量</th><th>销售转化</th><th colspan="2">成交结果</th></tr>'}
-      <tr>${headers}</tr></thead>
-      <tbody>${rows.map((r, i) => `<tr class="${i - 1 === chosen ? 'an-selected' : ''}">
-        <th scope="row"><button type="button" data-an="${i ? 'row-'+(i-1) : 'all'}" aria-pressed="${i - 1 === chosen}">
-          <span>${i}</span>${r.name}</button></th>
-        ${pmConversion
-          ? `<td>${r.leads}</td><td>${r.projects}<small>${percent(r.projects/r.leads)}</small></td>
-            <td>${r.opportunities}<small>${percent(r.opportunities/r.leads)}</small></td>`
-          : `<td>${money(r.cost)}</td><td>${r.inquiries}</td>
-            <td>${r.leads}<small>${percent(r.leads/r.inquiries)}</small></td><td>${levels(r)}</td><td>${r.projects}</td>`}
-        <td class="an-deals">${r.deals}<small>${percent(r.deals/r.leads)}</small></td>
-        <td>${money(r.sales)}</td></tr>`).join('')}</tbody></table></div>`
-  }
-  // Split each channel across the team, keeping the monthly totals exact.
-  function pmTeam(){
-    return month
-      ? [['方**',122,16,32,5,215780],['岳**',103,13,26,5,170910],['夏**',99,12,21,3,125480]]
-      : [['方**',147,21,39,7,256700],['岳**',128,15,33,6,204220],['夏**',104,13,27,4,149470]]
-  }
-  // Use the same projects for the ranked operators, acquisition channels and PM totals.
-  function acquisitions(){
-    const names=['观澜','金湾','云海','枫林','临港','星河','松林','南湾','蓝山','月岛']
-    const types=['公寓','酒店','别墅','艺术展厅','办公中心']
-    const channels=dataByMonth[month]
-    const rows=Array.from({length:Math.max(...channels.map(row=>row.projects))},(_,i)=>
-      channels.filter(row=>i<row.projects).map(row=>({channel:row.name,won:Math.floor((i+1)*row.deals/row.projects)>Math.floor(i*row.deals/row.projects)}))
-    ).flat()
-    const owners=pmTeam()
-    const queue=won=>owners.flatMap(([pm,,projects,,deals])=>Array(won?deals:projects-deals).fill(pm))
-    const wins=queue(true), pending=queue(false)
-    return rows.map((row,i)=>{
-      const list=row.won?wins:pending
-      return {...row,name:names[i%names.length]+types[(i+Math.floor(i/names.length))%types.length],pm:list.splice(i%list.length,1)[0]}
-    })
-  }
-  function operators(){
-    const people=['林**','陈**','杨**'].map((name,id)=>({name,id,cost:0,inquiries:0,sales:0,items:[]}))
-    dataByMonth[month].forEach((row,i)=>{
-      for(const k of ['cost','inquiries','sales']){
-        const first=Math.round(row[k]*[.46,.32,.39][i])
-        const second=Math.round(row[k]*[.30,.42,.29][i])
-        people[0][k]+=first
-        people[1][k]+=second
-        people[2][k]+=row[k]-first-second
-      }
-    })
-    acquisitions().forEach((r,i)=>{
-      const owner=people[[0,1,2,0,1,0,2,1][i%8]]
-      const j=owner.items.length
-      owner.items.push({...r,stage:r.won?(j%2?2:1):(j%6===5?3:0)})
-    })
-    return people.sort((a,b)=>b.sales-a.sales)
-  }
-  function operatorCards(){
-    return `<div class="an-ops-rank">
-      ${heading('运营排名','<small>团队总览 · 按业绩金额排序</small>')}
-      <div class="an-operators">${operators().map((m,i)=>`
-        <button type="button" data-an="operator-${m.id}" aria-label="查看${m.name}的运营详情">
-          <span><b class="an-badge an-top-${i+1}">第 ${i+1} 名</b>${m.name}${icon('chevron-right',14)}</span>
-          <span>业绩金额 <b>${money(m.sales)}</b></span>
-          <small>投放 ${money(m.cost)} · 进线 ${m.inquiries}</small>
+  // Keep the ranking and the opened person's distribution on the same small fixture.
+  const operators = [
+    ['林**',242338,['观澜公寓','金湾酒店','云海别墅','枫林展厅','临港办公中心','星河酒店','松林住宅','南湾公寓'],[1,2,0,0,1,0,2,0]],
+    ['陈**',196192,['西岸公寓','格林花园','银湾度假村','松山别墅','湖畔酒店','环港会所','竹林小院'],[0,2,1,2,0,0,1]],
+    ['杨**',171860,['滨河酒店','青山花园','海岸会所','星光公寓','山麓展厅','林间别院'],[2,1,0,0,1,0]]
+  ].map(([name,sales,names,states])=>({name,sales,items:names.map((project,i)=>({project,stage:states[i]}))}))
+  function operations(){
+    return `<section class="an-ops-rank" aria-label="运营排名">
+      ${heading('团队总览','<small>本月业绩排名</small>')}
+      <div class="an-operators">${operators.map((m,i)=>`
+        <button type="button" data-an="operator-${i}" aria-haspopup="dialog" aria-label="查看${m.name}的运营详情">
+          <b class="an-place an-top-${i+1}">${i+1}</b>
+          <strong>${m.name}</strong>
+          <span><small>立项数</small><b>${m.items.length}</b></span>
+          <span class="an-op-score"><small>业绩金额</small><b>${money(m.sales)}</b>
+            <i><em data-meter="operator-${i}" style="width:${percent(m.sales/operators[0].sales)}"></em></i></span>
+          ${icon('chevron-right',18)}
         </button>`).join('')}</div>
-    </div>`
+    </section>`
   }
   function operatorDrawer(){
-    const team=operators(), m=team.find(p=>p.id===detail), rank=team.indexOf(m)+1
-    const items=m.items
-    const counts=[0,1,2,3].map(stage=>items.filter(r=>r.stage===stage).length)
+    const {name,sales,items}=operators[detail]
+    const labels=['待成交','部分成交','全部成交']
     return `<button type="button" class="an-shade" data-an="dismiss" tabindex="-1" aria-label="返回运营看板"></button>
       <div class="an-drawer an-operator-drawer" role="dialog" aria-label="运营详情">
         <div class="an-drawer-head"><strong>运营详情</strong>
           <button type="button" data-an="close" aria-label="关闭运营详情">${icon('x',17)}</button>
         </div>
-        <div class="an-profile"><b>${m.name[0]}</b><div class="an-person"><strong>${m.name}</strong><small>运营 · 威猛创客中心</small></div>
-          <div class="an-ranks"><span>部门业绩 第 ${rank} 名</span><span>公司业绩 第 ${rank*2} 名</span></div>
+        <div class="an-profile">
+          <strong>${name}</strong><span class="an-badge an-top-${detail+1}">第 ${detail+1} 名</span>
+          <small>本月业绩</small><strong>${money(sales)}</strong>
         </div>
-        ${tiles([['投放消耗',money(m.cost)],['询盘进线',m.inquiries],['CRM 立项',items.length],[label()+'业绩',money(m.sales)]])}
-        ${heading('项目分布',`<span>${label()}立项 ${items.length} 个</span>`)}
-        <div class="an-distribution">${counts.map((n,i)=>`<span>${stages[i+1]} <b>${n}</b></span>`).join('')}</div>
-        <div class="an-op-records an-detail-scroll" tabindex="0" aria-label="项目分布明细">
-          ${items.map(r=>`<div><b>${r.name}</b><span>${r.channel}</span><span>PM · ${r.pm}</span><span class="op-stage-${r.stage}">${stages[r.stage+1]}</span></div>`).join('')}
+        ${heading('项目分布',`<span>共 ${items.length} 个项目</span>`)}
+        <div class="an-distribution">${labels.map((text,i)=>`<span>${text} <b>${items.filter(r=>r.stage===i).length}</b></span>`).join('')}</div>
+        <div class="an-op-records an-detail-scroll" tabindex="0" role="region" aria-label="项目分布明细">
+          ${items.map(r=>`<div>${icon('folder-closed',16)}<b>${r.project}</b><span class="op-stage-${r.stage}">${labels[r.stage]}</span></div>`).join('')}
         </div>
       </div>`
-  }
-  function operations() {
-    const data = dataByMonth[month], team = pmTeam()
-    const rows = pmConversion ? team.map(([name, leads, projects, opportunities, deals, sales]) =>
-      ({name,leads,projects,opportunities,deals,sales})) : data
-    const total = Object.fromEntries(Object.keys(rows[0]).map(k => [k,k === 'name' ? '总计' : sum(rows,k)]))
-    const r = rows[chosen] || total
-    const items = pmConversion
-      ? [['客户数',r.leads,'users-round'],['立项数',r.projects,'folder-open'],['成交数',r.deals,'check-circle'],['成交金额',money(r.sales),'hand-coins']]
-      : [['投放消耗',money(r.cost),'chart-column'],['广告进线',r.inquiries,'message-square'],['有效线索',r.leads,'user-check'],['业绩金额',money(r.sales),'hand-coins']]
-    const scope = chosen < 0 ? '' : `<button class="an-chip" data-an="clear" type="button">${r.name} ${icon('x',12)}</button>`
-    const rates = pmConversion
-      ? [['客户立项率',r.projects/r.leads],['商机转化率',r.opportunities/r.leads],['成交率',r.deals/r.leads]]
-      : [['线索有效率',r.leads/r.inquiries],['线索立项率',r.projects/r.leads],['线索成交率',r.deals/r.leads]]
-    const flow = `<div class="an-ratios">${rates.map(([name,ratio],i) =>
-      `<div><span>${name}</span><b>${percent(ratio)}</b>
-       <i><em data-meter="rate${i}" style="width:${percent(ratio)}"></em></i></div>`).join('')}</div>`
-    const back=`<button type="button" class="an-return" data-an="teamview">${icon('arrow-left',13)}运营排名</button>`
-    const filters=tabs('运营分析视角',[['ads','投放渠道'],['conversions','PM 转化看板']],expandedAnalysis?(pmConversion?'conversions':'ads'):'')
-    return `<div class="an-content ${expandedAnalysis?'an-analysis':'an-overall'}">
-      ${tiles(items)}
-      ${expandedAnalysis?flow:operatorCards()}
-      ${heading('运营分析',(expandedAnalysis?back:'')+scope+filters)}
-      ${conversion([total, ...rows])}
-    </div>`
   }
 
   function identity(member) {
@@ -3448,7 +3331,6 @@ function mountAnalytics(host, scene, options = {}) {
       [label()+'业绩', money(amount)], [label()+'回款', money(sum(list,'received'))],
       ['业绩目标', money(target)], ['目标达成率', percent(amount/target)]
     ]
-    const advice = ['优先确认办公项目的交付时间','核对展厅尾款到账情况','跟进酒店二期的采购计划','与客户确认别墅增购清单']
     return `<section class="an-performance" aria-label="PM 业绩">
       ${heading('业绩概览','<small>PM · 海外创客中心</small>')}
       ${tiles(totals)}
@@ -3460,7 +3342,6 @@ function mountAnalytics(host, scene, options = {}) {
           <span><small>目标达成率</small><strong class="${m.rate>=1?'achieved':''}">${percent(m.rate)}</strong></span>
           ${icon('arrow-right',15)}
         </span>
-        <span class="an-pm-advice">${icon('sparkles',12)}<b>AI 建议</b>${advice[m.id]}</span>
       </button>`).join('')}</div>
     </section>`
   }
@@ -3513,112 +3394,97 @@ function mountAnalytics(host, scene, options = {}) {
   }
 
   // Build the workbench totals, staff breakdown and project cards from the same sample.
-  const stages = ['线索总览','待成交','部分成交','全部成交','已输单']
-  // A quote is not a sale. As in Demo 1.4, 待下单 is the first won stage.
-  // Keep quoted value, closed value and receipts separate for each opportunity.
+  const stages = ['线索总览','待成交','部分成交','全部成交']
+  // 待下单 is the first won stage. Quoted value is independent of cash received.
   const stageFacts = {
     洽谈中:['open',0], 报价中:['quote',0], 待下定:['deposit',0],
-    待下单:['order',.3], 交付中:['delivery',.6], 已完成:['done',1], 已输单:['lost',0]
+    待下单:['order',.3], 交付中:['delivery',.6], 已完成:['done',1]
   }
   const portfolio = [
-    // project, age in days, PM, country, three opportunities [category, stage, quote]
-    [projects[0],3,0,'阿联酋',[['办公家具','洽谈中',null],['隔断定制','报价中',86200],['照明灯饰','待下定',32800]]],
-    [projects[1],4,1,'澳大利亚',[['展柜定制','报价中',75600],['墙板','洽谈中',null],['地板','报价中',42700]]],
-    [projects[2],12,2,'新加坡',[['客房家具','待下定',196000],['卫浴配套','报价中',68200],['门窗','待下定',84500]]],
-    [projects[3],19,1,'新加坡',[['厨餐厅定制','报价中',172000],['地板铺装','待下单',78000],['门窗采购','交付中',248000]]],
-    [projects[4],2,3,'澳大利亚',[['卫浴配套','洽谈中',null],['全屋柜体','报价中',126000],['客厅家具','待下单',98000]]],
-    [projects[5],5,0,'阿联酋',[['幕墙门窗','报价中',215000],['公共照明','待下定',56000],['大厅石材','已完成',116000]]],
-    ['花园住宅二期',1,0,'加拿大',[['定制衣柜','待下单',158000],['厨房电器','交付中',93200],['木地板','已完成',68000]]],
-    ['绿洲商务酒店',16,2,'阿联酋',[['酒店用品','已完成',75600],['客房家具','已完成',265000],['卫浴配套','交付中',87000]]],
-    ['东岸联排别墅',5,3,'澳大利亚',[['花园门窗','交付中',143000],['餐厨定制','待下单',162000],['户外家具','交付中',73500]]],
-    ['云岭度假村',3,1,'加拿大',[['酒店用品','已输单',57200],['卫浴配套','已输单',88200],['庭院灯饰','已输单',31000]]],
-    ['北港精品公寓',6,0,'法国',[['沙发茶几','已输单',121000],['卧室柜体','已输单',78400],['防盗门窗','已输单',88000]]],
-    ['枫林会客厅',13,2,'新加坡',[['背景墙板','已输单',46000],['茶室定制','已输单',36000],['地面石材','已输单',69500]]]
-  ].map(([name,age,pm,country,items],id) => {
+    // project, PM, country, three opportunities [category, stage, quote]
+    [projects[0],0,'阿联酋',[['办公家具','洽谈中',null],['隔断定制','报价中',86200],['照明灯饰','待下定',32800]]],
+    [projects[1],1,'澳大利亚',[['展柜定制','报价中',75600],['墙板','洽谈中',null],['地板','报价中',42700]]],
+    [projects[2],2,'新加坡',[['客房家具','待下定',196000],['卫浴配套','报价中',68200],['门窗','待下定',84500]]],
+    [projects[3],1,'新加坡',[['厨餐厅定制','报价中',172000],['地板铺装','待下单',78000],['门窗采购','交付中',248000]]],
+    [projects[4],3,'澳大利亚',[['卫浴配套','洽谈中',null],['全屋柜体','报价中',126000],['客厅家具','待下单',98000]]],
+    [projects[5],0,'阿联酋',[['幕墙门窗','报价中',215000],['公共照明','待下定',56000],['大厅石材','已完成',116000]]],
+    ['花园住宅二期',0,'加拿大',[['定制衣柜','待下单',158000],['厨房电器','交付中',93200],['木地板','已完成',68000]]],
+    ['绿洲商务酒店',2,'阿联酋',[['酒店用品','已完成',75600],['客房家具','已完成',265000],['卫浴配套','交付中',87000]]],
+    ['东岸联排别墅',3,'澳大利亚',[['花园门窗','交付中',143000],['餐厨定制','待下单',162000],['户外家具','交付中',73500]]]
+  ].map(([name,pm,country,items]) => {
     const categories = items.map(([category,step,quote],i) => {
       const [tone,paidShare] = stageFacts[step]
-      const amount = paidShare > .2 ? quote : 0
-      const paid = Math.round((quote || 0)*paidShare)
-      const days = Math.min(age,1 + (id*3+i*2)%6)
-      return {category,step,quote,amount,paid,tone,days,sm:(pm+i)%4,level:(id+i*2)%3}
+      const amount = paidShare ? quote : 0
+      const paid = Math.round(amount*paidShare)
+      return {category,step,quote,amount,paid,tone,sm:(pm+i)%4}
     })
     const won = categories.filter(d=>d.amount>0).length
-    const stage = categories.every(d=>d.step==='已输单') ? 4 : won===0 ? 1 : won===categories.length ? 3 : 2
-    return {id,name,stage,categories,won,age,pm,level:'ABC'[id%3],country}
+    const stage = won===0 ? 1 : won===categories.length ? 3 : 2
+    return {name,stage,categories,pm,country}
   })
   function overview(rows, deals) {
     const sm = role === 'sm'
     const columns = sm
-      ? [['分配商机','count'],['商机等级'],['报价数','quotes'],['订单金额','amount'],['业绩金额','paid']]
-      : [['分配线索','count'],['线索等级'],['客户数','customers'],['项目数','projects'],['商机数','deals']]
+      ? [['分配商机','count'],['报价数','quotes'],['订单金额','amount'],['业绩金额','paid']]
+      : [['分配线索','count'],['客户数','customers'],['项目数','projects'],['商机数','deals']]
     const staff = reps[role].map(([name],i) => {
-      const own = rows.filter(r => r.pm === i)
-      const items = deals.filter(d => d.sm === i)
-      const [a,b,c] = [0,1,2].map(k => sm ? items.filter(d=>d.level===k).length
-        : (month ? [5,4,3] : [14,12,10])[k] + (3*i+k)%5)
-      return {name,a,b,c,count:a+b+c,customers:own.length + (month?2:5)+i,projects:own.length,
-        deals:own.reduce((n,r)=>n+r.categories.length,0),quotes:items.filter(d=>d.quote!==null).length, amount:sum(items,'amount'),
-        paid:sum(items,'paid')}
+      if (sm) {
+        const items = deals.filter(d=>d.sm===i)
+        return {name,count:items.length,quotes:items.filter(d=>d.quote!==null).length,
+          amount:sum(items,'amount'),paid:sum(items,'paid')}
+      }
+      const own = rows.filter(r=>r.pm===i)
+      return {name,count:[39,43,42,41][i],customers:own.length+5+i,projects:own.length,
+        deals:own.reduce((n,r)=>n+r.categories.length,0)}
     }).sort((a,b)=>(a[field]-b[field])*(ascending?1:-1))
-    const grades = r => `<div class="an-grades">${[r.a,r.b,r.c].map(v=>`<span>${v}<small>${Math.round(100*v/r.count)}%</small></span>`).join('')}</div>`
     return `<div class="an-overview">
       ${heading('明细列表',tabs('查看团队',[['team-pm','PM'],['team-sm','SM']],'team-'+role))}
       <div class="an-table"><table aria-label="${role.toUpperCase()} 明细列表"><thead><tr><th>${role.toUpperCase()}</th>
-        ${columns.map(([label,key])=>`<th>${key?`<button type="button" data-an="field-${key}" aria-pressed="${field===key}">${label}${field===key?(ascending?' ↑':' ↓'):' ↕'}</button>`:label+' · A / B / C'}</th>`).join('')}
+        ${columns.map(([label,key])=>`<th><button type="button" data-an="field-${key}" aria-pressed="${field===key}">${label}${field===key?(ascending?' ↑':' ↓'):' ↕'}</button></th>`).join('')}
       </tr></thead><tbody>${staff.map((r,i)=>`<tr data-rank="${role}-${r.name}"><th scope="row"><b class="an-badge an-top-${i+1}">${i+1}</b>${r.name}</th>
-        ${columns.map(([,key])=>`<td class="${key===field?'an-selected':''}">${!key?grades(r):['amount','paid'].includes(key)?money(r[key]):r[key]}</td>`).join('')}</tr>`).join('')}
+        ${columns.map(([,key])=>`<td class="${key===field?'an-selected':''}">${['amount','paid'].includes(key)?money(r[key]):r[key]}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div></div>`
   }
-  function progress(rows) {
-    const list = rows.filter(r => r.stage===phase && (!grade || r.level===grade))
-    const project = list.find(r => r.id===projectId) || list[0]
+  function progress() {
+    const list = portfolio.filter(r=>r.stage===phase)
+    const project = list[0]
     const quotes = project.categories.filter(d=>d.quote!==null).length
-    const totalQuote = sum(project.categories,'quote')
-    const selected = project.categories[selectedOffer]
+    const coverage = percent(quotes/13)
     return `<div class="an-progress">
       <div class="an-projects">
         ${heading('项目列表',`<small>${list.length} 个</small>`)}
-        ${list.map(r=>`<button type="button" data-an="project-${r.id}" aria-pressed="${project===r}">
-          <strong>${r.name}</strong><span class="an-tag an-color-${r.id%3}">${r.level}</span>
-          <small>国家地区 <b>${r.country}</b></small><small>负责人 <b>${reps.pm[r.pm][0]}</b></small>
-        </button>`).join('')}
+        <div class="an-project-card">
+          <strong>${project.name}</strong>
+          <small>${icon('map-pin',13)}${project.country}</small>
+        </div>
+        ${list.slice(1).map(()=>'<div class="an-project-placeholder" aria-hidden="true"></div>').join('')}
       </div>
       <div class="an-offers">
-        ${heading('商机进度',`<small>成交 ${project.won} / ${project.categories.length} 个 · 已报价 ${quotes} / 13 品类</small>`)}
-        <div class="an-coverage"><i><em data-meter="coverage" style="width:${percent(quotes/13)}"></em></i>齐套率 ${percent(quotes/13)}</div>
-        <div class="an-lanes">
-          ${project.categories.map((d,i)=>`<button type="button" data-an="offer-${i}" aria-pressed="${i===selectedOffer}" data-stage-tone="${d.tone}">
+        ${heading('商机进度',`<small>已报价 ${quotes} / 13 品类</small>`)}
+        <div class="an-coverage"><i><em data-meter="coverage" style="width:${coverage}"></em></i>齐套率 ${coverage}</div>
+        <div class="an-lanes">${project.categories.map(d=>`
+          <div data-stage-tone="${d.tone}">
             <span>${d.step}</span>
             <strong>${d.category}</strong>
-            <small class="an-share">${d.quote===null?'未报价':'报价占比'}<em>${d.quote===null?'':percent(d.quote/totalQuote)}</em></small>
-            <b>${d.quote===null?'—':money(d.quote)}</b>
-            <small>${reps.sm[d.sm][0]} · 停留 ${d.days} 天</small>
-            <small class="an-result ${d.amount?'an-won':''}">${icon(d.amount?'check-circle':'circle',12)}${d.amount?'已成交':'未成交'}</small>
-          </button>`).join('')}
-        </div>
-        <div class="an-focus">
-          <strong>${project.name} · ${selected.category}</strong><span class="an-tag" data-stage-tone="${selected.tone}">${selected.step}</span>
-          <div><small>报价金额<b>${selected.quote===null?'—':money(selected.quote)}</b></small>
-          <small>成单金额<b>${money(selected.amount)}</b></small><small>实收金额<b>${money(selected.paid)}</b></small></div>
+            ${d.quote===null?'<small>未报价</small>':`<b>${money(d.quote)}</b>`}
+          </div>`).join('')}
         </div>
       </div>
     </div>`
   }
   function workbench() {
-    const rows = portfolio.filter(r=>r.age<=(month?7:30))
-    const grades = rows.filter(r=>r.stage===phase).map(r=>r.level)
-    const deals = rows.flatMap(r=>r.categories)
-    const filter = `<label>项目等级 <select aria-label="项目等级" data-an="grade">${['',...grades].map(g=>`<option value="${g}" ${grade===g?'selected':''}>${g?g+' 级':'不限'}</option>`).join('')}</select></label>`
-    const summary = tiles([['新建项目',rows.length,'folder-open'],['新建商机',deals.length,'hand-coins'],['新建报价',deals.filter(d=>d.quote!==null).length,'file-text'],['业绩金额',money(sum(deals,'paid')),'chart-column']])
-    return `<div class="an-workbench ${phase?'an-expanded':''}">
-      ${phase?'':summary}
-      ${heading('项目进展',phase?filter:'')}
-      <div class="an-project-board">
-        <div class="an-stages">
-          ${stages.map((s,i)=>`<button type="button" data-an="phase-${i}" aria-pressed="${phase===i}">${icon(['blocks','clock','columns-3','check-circle','file-text'][i],15)}${s}</button>`).join('')}
-        </div>
-        ${phase?progress(rows):overview(rows,deals)}
+    const deals = portfolio.flatMap(r=>r.categories)
+    const summary = tiles([
+      ['新建项目',portfolio.length,'folder-open'],['新建商机',deals.length,'hand-coins'],
+      ['新建报价',deals.filter(d=>d.quote!==null).length,'file-text'],['业绩金额',money(sum(deals,'paid')),'chart-column']
+    ])
+    return `<div class="an-workbench">
+      ${summary}
+      ${heading('项目进展')}
+      <div class="an-stages" role="group" aria-label="项目进展">
+        ${stages.map((s,i)=>`<button type="button" data-an="phase-${i}" aria-pressed="${phase===i}">${icon(['blocks','clock','columns-3','check-circle'][i],15)}${s}</button>`).join('')}
       </div>
+      ${phase?progress():overview(portfolio,deals)}
     </div>`
   }
 
@@ -3633,11 +3499,11 @@ function mountAnalytics(host, scene, options = {}) {
   function render() {
     const oldRows = new Map(elements('[data-rank]').map(el=>[el.dataset.rank,[el.offsetLeft,el.offsetTop]]))
     const oldMeters = new Map(elements('[data-meter]').map(el=>[el.dataset.meter,el.style.width]))
-    const periods = scene==='projects' ? [['current','近30天'],['previous','近7天']] : [['current','本月'],['previous','上月']]
+    const periods = [['current','本月'],['previous','上月']]
     const content = scene==='operations' ? operations() : scene==='dashboard'?management():workbench()
     root.innerHTML = `<div class="an-base"${detail===null?'':' inert'}>
       <div class="an-header"><strong>${icon(glyph,17)}${title}</strong>
-        <div class="an-period">${icon('calendar-days',15)}${tabs('时间范围',periods,periods[month][0])}</div>
+        ${scene==='dashboard'?`<div class="an-period">${tabs('时间范围',periods,periods[month][0])}</div>`:''}
       </div>${content}</div>${detail===null?'':scene==='operations'?operatorDrawer():drawer()}
       <div class="an-pointer" aria-hidden="true" style="transform:translate(${cursorX}px,${cursorY}px)">${typeof pointer==='string'?pointer:''}</div>`
     elements('[data-rank]').forEach(el=>{
@@ -3668,28 +3534,19 @@ function mountAnalytics(host, scene, options = {}) {
     el.style.transform = to
     animate(el,[{transform:from,opacity:0},{transform:to,opacity:1,offset:.8},{transform:to+' scale(.82)'}],640)
   }
-  function select(key, value) {
+  function select(key) {
     const [action,id,index] = key.split('-')
-    if (action==='current'||action==='previous') {
-      month=Number(action==='previous'); grade=''
-    } else if (action==='operator') detail=+id
-    else if (action==='teamview') {expandedAnalysis=pmConversion=false;chosen=-1}
-    else if (action==='row') {chosen=+id;expandedAnalysis=true}
-    else if (action==='ads'||action==='conversions'||action==='all'||action==='clear') {
-      if (action==='ads'||action==='conversions') {pmConversion=action==='conversions';expandedAnalysis=true}
-      chosen=-1
-    } else if (action==='amount'||action==='rate') sort=key
-    else if (action==='member') {view=id;detail=+index}
+    if (action==='current'||action==='previous') month=Number(action==='previous')
+    else if (action==='operator') detail=+id
+    else if (action==='amount'||action==='rate') sort=key
+    else if (action==='member') detail=+index
     else if (action==='dismiss'||action==='close') detail=null
     else if (action==='team') {role=id;field='count';ascending=false}
     else if (action==='field') {ascending=field===id&&!ascending;field=id}
-    else if (action==='phase') {phase=+id;projectId=-1;selectedOffer=phase===2?2:phase===1?1:0;grade=''}
-    else if (action==='grade') {grade=value;projectId=-1;selectedOffer=phase===2?2:phase===1?1:0}
-    else if (action==='project') {projectId=+id;selectedOffer=phase===2?2:phase===1?1:0}
-    else if (action==='offer') selectedOffer=+id
-    if (scene==='operations') view=detail!==null?'operator':!expandedAnalysis?'team':pmConversion?'conversion':chosen<0?'channels':'quality'
-    if (scene==='dashboard' && detail===null) view='ranking'
-    if (scene==='projects') view=!phase?'overview':action==='offer'||action==='project'?'opportunity':'progress'
+    else if (action==='phase') phase=+id
+    if (scene==='operations') view=detail===null?'team':'operator'
+    if (scene==='dashboard') view=detail===null?'ranking':'pm'
+    if (scene==='projects') view=phase?'progress':'overview'
     render()
   }
 
@@ -3702,7 +3559,7 @@ function mountAnalytics(host, scene, options = {}) {
     // Leave time to read the middle project before moving to the final two.
     const t=scene==='operations'? Math.min(1,ms/2000)
       : Math.min(1,ms/1000)*.5 + Math.max(0,Math.min(1,(ms-2250)/1000))*.5
-    const distance=Math.min(scrollTarget.scrollHeight-scrollTarget.clientHeight,scene==='operations'?168:Infinity)
+    const distance=scrollTarget.scrollHeight-scrollTarget.clientHeight
     scrollTarget.scrollTop=distance*(1-Math.cos(Math.PI*t))/2
     if(t<1)scrollFrame=requestAnimationFrame(scrollDetail)
     else scrollTarget=null
@@ -3714,8 +3571,8 @@ function mountAnalytics(host, scene, options = {}) {
     scrollFrame=requestAnimationFrame(scrollDetail)
   }
   const itinerary = {
-    projects:[[1900,'phase-1'],[4250,'phase-2'],[6250,'project-4'],[8100,'offer-1'],[10100,'offer-2'],[12500,'phase-3'],[14900]],
-    operations:[[2250,'operator-0'],[4200,pan],[8050,'close'],[9850,'ads'],[11800,'row-2'],[14100,'conversions'],[16600]],
+    projects:[[1900,'phase-1'],[4500,'phase-2'],[8350,'phase-3'],[11000]],
+    operations:[[2250,'operator-0'],[4200,pan],[8050,'close'],[9350]],
     dashboard:[[2600,'member-pm-0'],[5100,pan],[11000,'close'],[12400]]
   }[scene]
   const frames=itinerary.flatMap(([time,action])=>typeof action==='string'
@@ -3741,10 +3598,10 @@ function mountAnalytics(host, scene, options = {}) {
     root.getAnimations?.({subtree:true}).forEach(a=>a.pause())
   }
   function initial(cover=false) {
-    phase=selectedOffer=scene==='projects'&&cover?2:0
+    phase=scene==='projects'&&cover?2:0
     view=scene==='operations'?'team':scene==='dashboard'?'ranking':phase?'progress':'overview'
-    month=0; sort='amount'; detail=null; expandedAnalysis=pmConversion=ascending=false
-    chosen=projectId=-1; role='pm';field='count';grade=''
+    month=0; sort='amount'; detail=null; ascending=false
+    role='pm';field='count'
   }
   function reset() {
     if (destroyed) return
@@ -3763,43 +3620,36 @@ function mountAnalytics(host, scene, options = {}) {
     schedule()
     if(scrollTarget)scrollFrame=requestAnimationFrame(scrollDetail)
   }
-  function takeOver(key,value) {
+  function takeOver(key) {
     if (destroyed) return
     pause();manual=true
-    select(key,value)
+    select(key)
     options.onManual?.()
   }
   function jump(key) {
     const actions={
-      operations:{team:'teamview',operator:'operator-0',channels:'ads',quality:'row-2',conversion:'conversions'},
+      operations:{team:'close',operator:'operator-0'},
       dashboard:{ranking:'close',pm:'member-pm-0'},
-      projects:{overview:'phase-0',progress:'phase-1',opportunity:'project-4'}
+      projects:{overview:'phase-0',progress:'phase-1'}
     }[scene]
     if (!Object.hasOwn(actions,key)||destroyed) return
     initial()
-    if (key==='opportunity') phase=2
     takeOver(actions[key])
   }
   const opener=()=>scene==='operations'?'operator-'+detail:'member-pm-'+detail
   function click(event) {
-    const control=event.target.closest('button[data-an]')||event.target.closest('.an-table tbody tr')?.querySelector('button[data-an]')
+    const control=event.target.closest('button[data-an]')
     if (!control||!root.contains(control)) return
     const key=control.dataset.an
     const restore=detail===null?key:opener()
     takeOver(key)
-    const focus=detail===null?(key==='clear'?'all':restore):'close'
+    const focus=detail===null?restore:'close'
     if (!event.detail||detail!==null) controls(focus)?.focus({preventScroll:true})
   }
   function stopForInput(event) {
-    if (timer!==null && (event.target.dataset.an==='grade'||event.target.closest?.('.an-detail-scroll'))) {
+    if (timer!==null && event.target.closest?.('.an-detail-scroll')) {
       pause(); manual=true
       options.onManual?.()
-    }
-  }
-  function change(event) {
-    if (event.target.dataset.an==='grade') {
-      takeOver('grade',event.target.value)
-      controls('grade')?.focus({preventScroll:true})
     }
   }
   function keydown(event) {
@@ -3813,7 +3663,6 @@ function mountAnalytics(host, scene, options = {}) {
   root.addEventListener('click',click)
   root.addEventListener('pointerdown',stopForInput)
   root.addEventListener('wheel',stopForInput,{passive:true})
-  root.addEventListener('change',change)
   root.addEventListener('keydown',keydown)
   if (options.autoplay) play()
   else reset()
@@ -3822,7 +3671,6 @@ function mountAnalytics(host, scene, options = {}) {
     root.removeEventListener('click',click)
     root.removeEventListener('pointerdown',stopForInput)
     root.removeEventListener('wheel',stopForInput)
-    root.removeEventListener('change',change)
     root.removeEventListener('keydown',keydown)
     root.remove()
   }}
@@ -3843,7 +3691,7 @@ function mountCRM(host, scene, options = {}) {
     ['Sofia R.', '公寓橱柜', '09:48', '马德里', 's***@c***.es', 'We need kitchen cabinets for 45 apartments in Madrid.', '欧洲', '橱柜定制'],
     ['Noah B.', '餐厅桌椅', '09:35', '多伦多', 'n***@b***.ca', 'Please send a catalog of dining sets for our restaurant in Toronto.', '北美', '餐饮空间']
   ]
-  const owners = ['陈悦', '梁泽']
+  const owners = ['陈悦', '梁哲']
   const stages = ['需求确认', '方案沟通', '项目报价']
   const updates = ['已确认 120 间客房的家具需求', '已提交客房家具配置方案', '客户已确认方案，等待正式报价']
   const prices = [['bed-double', '定制床架', 1, 380], ['archive', '床头柜', 2, 80], ['armchair', '休闲椅', 1, 180]]
@@ -5327,7 +5175,7 @@ function mountJourney(host,scene,options={}){
   root.className='journey'
   host.replaceChildren(root)
   root.innerHTML=`<div class="jr-window">
-    <div class="jr-bar">${brand(24)}<b>${quote?'PIMS':'CRM'}</b><i>/</i>${quote?'报价工作台':'销售工作台'}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
+    <div class="jr-bar">${brand(24)}<b>${quote?'PIMS':'CRM'}</b>${quote?'<i>/</i>报价工作台':''}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
     <div class="jr-top"><strong>${quote?'Aurora Villa':'迪拜酒店项目'}</strong><span>·</span>${quote?'全屋定制':'客房家具'} <em>示例项目</em></div>
     <div class="jr-steps">${features.map((f,i)=>`<button data-step="${i}" type="button">${icon(f.glyph,16)}${f.label}<i aria-hidden="true"></i></button>`).join('')}</div>
     <div class="jr-content"></div>
@@ -5495,12 +5343,9 @@ function extraSections(){
     </section>
     <section id="reviews" class="reviews" data-chapter="reviews" aria-labelledby="reviews-heading">
       <div class="wrap review-grid">
-        <div class="review-heading">
-          <h2 id="reviews-heading">用户评价</h2>
-          <small class="community-note">共创故事和用户评价为示例</small>
-          <div id="review-num" aria-hidden="true"></div>
-        </div>
+        <h2 id="reviews-heading">用户评价</h2>
         <div id="review-text" aria-live="off"></div>
+        <div id="review-num" aria-hidden="true"></div>
       </div>
     </section>
   </div>`
@@ -5528,19 +5373,17 @@ function contactSection(){
   return `<section id="contact" data-chapter="contact" aria-labelledby="contact-title">
     <div class="wrap support">
       <h2 id="contact-title">联系我们</h2>
-      <div class="support-directory">
-        <ul class="support-list">${supportTopics.map(([glyph,topic,roles])=>`
+      <ul class="support-list">${supportTopics.map(([glyph,topic,roles])=>`
         <li>
           <div class="support-topic">${icon(glyph,21)}<h3>${topic}</h3></div>
           <div class="support-roles">${roles.map(supportRole).join('')}</div>
         </li>`).join('')}
-        </ul>
-        <small class="support-hint"><svg width="17" height="15" viewBox="0 0 30 26" aria-hidden="true">
+      </ul>
+      <small class="support-hint"><svg width="17" height="15" viewBox="0 0 30 26" aria-hidden="true">
           <path fill="#2778F5" d="M12.1 1C5.4 1 .6 5.2.6 10.4c0 3.1 1.8 5.8 4.9 7.7L4.6 22l4.9-2.6c6.4 1.4 14.1-2.6 14.1-9S18.7 1 12.1 1Z"/>
           <path fill="#18C48A" stroke="white" stroke-width="1.5" d="M19.8 7.6c5.5 0 9.6 3.5 9.6 8 0 2.5-1.5 4.8-3.9 6.2l.7 3.4-4.1-2.1c-6 1.1-12-2.3-12-7.5 0-4.5 4.3-8 9.7-8Z"/>
           <g fill="white"><circle cx="16.6" cy="14.7" r="1.15"/><circle cx="22.8" cy="14.7" r="1.15"/></g></svg>
-          点击姓名复制，在企业微信中搜索</small>
-      </div>
+          点击复制姓名在企业微信中联系</small>
     </div>
     <div id="copy-feedback" role="status" aria-live="polite"></div>
   </section>`
@@ -5683,7 +5526,7 @@ const products={
     {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩',line:'一目了然',tone:'#2264df',
      hint:'切换项目阶段查看商机，点击运营或 PM 的排名卡片查看个人项目明细。',
      points:[['projects','square-chart-gantt','工作台','按成交阶段跟踪项目和商机'],
-             ['operations','chart-spline','运营看板','查看运营排名与渠道转化'],
+             ['operations','chart-spline','运营看板','查看运营排名和项目分布'],
              ['dashboard','chart-column','业绩看板','查看 PM 排名和本月业绩来源']]}
   ],
   PIMS:[
@@ -5727,26 +5570,7 @@ const isData=id=>product==='SCRM'&&boardViews.some(([key])=>key===id)
 let product
 const current=()=>products[product]
 const findScene=id=>current().find(f=>f.id===id)
-const pop=$('#pop')
-let disposePop=null, active='', cleanups=[], instances=[], navigationLock=false
-function closePop(){
-  if(disposePop){disposePop();disposePop=null}
-  if(pop.open){pop.close();instances.forEach(item=>item.refresh())}
-  pop.replaceChildren();document.documentElement.classList.remove('with-pop')
-}
-function openPop(type,html,title){
-  closePop()
-  instances.forEach(c=>c.suspend())
-  pop.className='pop-'+type;pop.setAttribute('aria-label',title)
-  pop.innerHTML=`<button class="pop-close" aria-label="关闭" data-action="close">${icon('x',19)}</button>${html}`
-  document.documentElement.classList.add('with-pop');pop.showModal();pop.scrollTop=0
-}
-pop.addEventListener('cancel',e=>{e.preventDefault();closePop()})
-pop.addEventListener('click',e=>{
-  if(e.target!==pop)return
-  const b=pop.getBoundingClientRect()
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePop()
-})
+let active='', cleanups=[], instances=[], navigationLock=false
 function topbar(){
   $('#top').innerHTML=`<div class="wrap headrow">
   <a class="logo" href="#${product.toLowerCase()}" data-go="home" aria-label="营销 OS">${brand()}<span>营销 OS</span></a>
@@ -5763,13 +5587,12 @@ function topbar(){
 function dotscape(){
   return `<div class="halo" aria-hidden="true"><div></div><svg viewBox="0 0 930 580" preserveAspectRatio="none"><defs><pattern id="microdots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.73" fill="#6d95f8"/></pattern></defs><rect width="100%" height="100%" fill="url(#microdots)"/></svg></div>`
 }
-function stage(f,isPop=false){
+function stage(f){
   return `<div class="demo-stage" style="--demo-speed:${demoSpeed}" data-stage="${f.id}" role="group" aria-label="${f.label} · 模拟演示">
       <div class="demo-fit"><div class="demo-screen"></div></div>
-      ${isPop?'':`<div class="stage-tools">
+      <div class="stage-tools">
         <button class="play-small" data-action="play-inline" title="播放动效" aria-label="播放动效">${playGlyph}</button>
-        ${f.still?'':`<button data-action="expand" title="放大画面" aria-label="放大画面">${icon('maximize-2',14)}</button>`}
-      </div>`}
+      </div>
     </div>`
 }
 function featureCopy(f){
@@ -5849,13 +5672,13 @@ function pictureSequence(panel,points,options){
     jump,pause,reset(){jump(keys[0])},destroy(){pause();panel.destroy()}
   }
 }
-function mountStage(el,inPop=false,callbacks={}){
+function mountStage(el){
   const screen=$('.demo-screen',el),fit=$('.demo-fit',el)
   const name=el.dataset.stage
   const feature=findScene(name)
   const special={drawing:mountDrawing,'pims-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
   const mount=special[name]||{PIMS:mountPIMS,CRM:mountCRM,SCRM:mountChat}[product]
-  const points=inPop?[]:$$('[data-point]',el.closest('[data-chapter]'))
+  const points=$$('[data-point]',el.closest('[data-chapter]'))
   const marker=points.length?$('.clip-highlight',el.closest('[data-chapter]')):null
   let selectedView,progress,slide
   function onSegment(duration){
@@ -5879,7 +5702,6 @@ function mountStage(el,inPop=false,callbacks={}){
         )
       }
     }
-    callbacks.onView?.(key)
   }
   let isPlaying=false,complete=false,hasInteracted=false,seen=false,autoTimer,autoResume=false
   const resize=()=>{
@@ -5899,7 +5721,6 @@ function mountStage(el,inPop=false,callbacks={}){
       control.innerHTML=state?icon('pause',14):finished?icon('rotate-ccw',14):playGlyph
       control.title=lab;control.setAttribute('aria-label',lab)
     }
-    callbacks.onState?.(isPlaying,finished)
   }
   function interact(){
     clearTimeout(autoTimer);hasInteracted=true;autoResume=false
@@ -5907,24 +5728,20 @@ function mountStage(el,inPop=false,callbacks={}){
     update(false)
   }
   const options={
-    autoplay:false,speed:demoSpeed,inPop,onView,onSegment,onStep:callbacks.onStep,
-    startDraft:(name==='pm'||name==='drawing')&&!inPop&&!motionOff.matches,
+    autoplay:false,speed:demoSpeed,onView,onSegment,
+    startDraft:(name==='pm'||name==='drawing')&&!motionOff.matches,
     onFinish(){
-      update(false,true);callbacks.onFinish?.()
-      if(!inPop&&!hasInteracted&&!motionOff.matches){
+      update(false,true)
+      if(!hasInteracted&&!motionOff.matches){
         if(marker){play(feature.points[0][0]);return}
-        autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted&&fit.clientWidth)play()},(product==='SCRM'?2300:4300)/demoSpeed)
+        autoTimer=setTimeout(()=>{if(!document.hidden&&!hasInteracted&&fit.clientWidth)play()},(product==='SCRM'?2300:4300)/demoSpeed)
       }
     },
     onManual:interact,
     onRun(key){interact();play(key)},
-    onExpand(){if(!inPop)theater(name,false,selectedView);else closePop()},
     onNav(id,key){
-      if(inPop)callbacks.onNav?.(id,key)
-      else{
-        navigate(id)
-        if(key)instances.find(c=>c.name===id)?.jump(key)
-      }
+      navigate(id)
+      if(key)instances.find(c=>c.name===id)?.jump(key)
     }
   }
   const mounted=mount(screen,name,options)
@@ -5950,96 +5767,22 @@ function mountStage(el,inPop=false,callbacks={}){
     const validView=points.some(button=>button.dataset.point===selectedView)
     play(marker&&!progress&&!motionOff.matches&&validView?selectedView:undefined)
   }
-  function reset(){suspend();panel.reset();update(false)}
-  let observer
-  if(!inPop){
-    observer=new IntersectionObserver(entries=>{
-      for(const ent of entries){
-        if(ent.intersectionRatio>.53){
-          if((seen&&!autoResume&&!complete)||hasInteracted||motionOff.matches||pop.open)return
-          clearTimeout(autoTimer)
-          autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted){seen=true;autoResume=false;play()}},(name==='overview'?120:name===current()[0].id?1300:420)/demoSpeed)
-        }else{
-          if(isPlaying)autoResume=true
-          suspend()
-        }
+  const observer=new IntersectionObserver(entries=>{
+    for(const ent of entries){
+      if(ent.intersectionRatio>.53){
+        if((seen&&!autoResume&&!complete)||hasInteracted||motionOff.matches)return
+        clearTimeout(autoTimer)
+        autoTimer=setTimeout(()=>{if(!document.hidden&&!hasInteracted){seen=true;autoResume=false;play()}},(name==='overview'?120:name===current()[0].id?1300:420)/demoSpeed)
+      }else{
+        if(isPlaying)autoResume=true
+        suspend()
       }
-    },{threshold:[0,.53,.54]})
-    observer.observe(fit)
-  }
+    }
+  },{threshold:[0,.53,.54]})
+  observer.observe(fit)
   function refresh(){if(observer){observer.unobserve(fit);observer.observe(fit)}}
-  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){if(feature.still||name==='data')cue(key);else panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
+  const api={name,el,play,cue,suspend,toggle,refresh,jump(key){if(feature.still||name==='data')cue(key);else panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
   return api
-}
-function theater(id,autoplay=true,view){
-  const seq=current().filter(f=>!f.still)
-  let n=seq.findIndex(f=>f.id===id),panel,advance,continuous=autoplay
-  if(n<0)n=0
-  openPop('stage',`<div class="viewer">
-    <div class="view-top">${brand(24)}<strong>${product} 演示</strong><span>模拟数据</span><button class="view-zoom" aria-pressed="false">${icon('zoom-in',16)} 放大</button></div>
-    <div class="view-options">${seq.map((f,i)=>`<button data-index="${i}">${f.label}</button>`).join('')}</div>
-    <div class="view-scroller"><div class="view-body"></div></div>
-    <div class="view-bottom">
-      <button class="view-play" aria-label="播放" title="播放">${playGlyph}</button>
-      <div class="view-guidance" aria-live="polite"></div>
-      <button class="view-prev" aria-label="上一项">${icon('chevron-left',18)}</button><span class="view-count"></span><button class="view-next" aria-label="下一项">${icon('chevron-right',18)}</button>
-    </div>
-  </div>`,'产品演示')
-  const body=$('.view-body',pop),toggle=$('.view-play',pop),note=$('.view-guidance',pop)
-  const zoom=$('.view-zoom',pop),scroller=$('.view-scroller',pop)
-  zoom.onclick=()=>{
-    const large=scroller.classList.toggle('zoomed')
-    zoom.setAttribute('aria-pressed',String(large))
-    zoom.innerHTML=large?icon('zoom-out',16)+' 全景':icon('zoom-in',16)+' 放大'
-    scroller.scrollLeft=0
-  }
-  const select=(i,run=true,goTo)=>{
-    clearTimeout(advance);panel?.destroy()
-    n=(i+seq.length)%seq.length
-    const f=seq[n]
-    body.innerHTML=stage(f,true)
-    $('.view-scroller',pop).scrollLeft=0
-    $$('.view-options button',pop).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))
-    $('.view-count',pop).textContent=`${n+1} / ${seq.length}`
-    continuous=run
-    // Keep the three board shortcuts accessible when the main page is behind the viewer.
-    if(f.id==='data'){
-      note.innerHTML=`<div class="board-shortcuts" aria-label="切换看板" role="group">${boardViews.map(([key,,title])=>
-        `<button type="button" data-board="${key}">${title}</button>`).join('')}</div>`
-      $$('[data-board]',note).forEach(button=>button.onclick=()=>{
-        continuous=false
-        panel.suspend()
-        panel.cue(button.dataset.board)
-      })
-    }else note.textContent=f.hint
-    panel=mountStage($('.demo-stage',body),true,{
-      onStep(msg){note.textContent=msg},
-      onView(key){
-        if(f.id==='data')$$('[data-board]',note).forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.board)))
-      },
-      onState(play,done){
-        const action=play?'暂停':done?'重播':'播放'
-        toggle.setAttribute('aria-label',action);toggle.title=action
-        toggle.innerHTML=play?icon('pause',18):done?icon('rotate-ccw',17):playGlyph
-        if(!play){clearTimeout(advance);if(f.id!=='data')note.textContent=f.hint}
-      },
-      onFinish(){if(continuous&&n<seq.length-1)advance=setTimeout(()=>select(n+1),1200/demoSpeed)},
-      onNav(key,subview){
-        const index=seq.findIndex(j=>j.id===key)
-        if(index>=0)select(index,false,subview)
-        else{closePop();navigate(key)}
-      }
-    })
-    if(run)panel.play()
-    else if(goTo&&goTo!=='overview')panel.cue(goTo)
-    else panel.reset()
-  }
-  $('.view-prev',pop).onclick=()=>select(n-1)
-  $('.view-next',pop).onclick=()=>select(n+1)
-  $$('.view-options button',pop).forEach((b,i)=>b.onclick=()=>select(i))
-  toggle.onclick=()=>{clearTimeout(advance);continuous=true;panel.toggle()}
-  select(n,autoplay,view)
-  disposePop=()=>{clearTimeout(advance);panel?.destroy()}
 }
 function setAnchor(name){
   if(active===name)return
@@ -6082,7 +5825,6 @@ function closeMenu(){
   $('#hamburger')?.setAttribute('aria-label','展开导航')
 }
 function render(){
-  closePop()
   instances.forEach(c=>c.destroy());cleanups.forEach(fn=>fn());cleanups=[]
   active=''
   topbar()
@@ -6118,7 +5860,6 @@ document.addEventListener('click',e=>{
     return
   }
   if(!action)return
-  if(action==='close')closePop()
   if(action==='menu'){
     const show=$('#top').classList.toggle('open-menu')
     b.setAttribute('aria-expanded',String(show))
@@ -6131,10 +5872,6 @@ document.addEventListener('click',e=>{
       const rect=module.el.getBoundingClientRect()
       if(rect.bottom>innerHeight||rect.top<64)module.el.scrollIntoView({behavior:motionOff.matches?'instant':'smooth',block:'center'})
     }
-  }
-  if(action==='expand'){
-    const id=b.closest('[data-stage]').dataset.stage
-    theater(id,false,instances.find(c=>c.name===id)?.view)
   }
   if(action==='play-inline')instances.find(c=>c.el===b.closest('[data-stage]'))?.toggle()
 })
@@ -6150,7 +5887,7 @@ document.addEventListener('keydown',e=>{
 })
 document.addEventListener('visibilitychange',()=>instances.forEach(p=>document.hidden?p.suspend():p.refresh()))
 window.addEventListener('scroll',()=>{if(!navigationLock){navigationLock=true;requestAnimationFrame(()=>{scrollSpy();navigationLock=false})}},{passive:true})
-window.addEventListener('popstate',()=>{closePop();route()})
+window.addEventListener('popstate',route)
 if('scrollRestoration'in history)history.scrollRestoration='manual'
 route()
 
