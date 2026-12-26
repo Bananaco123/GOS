@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>营销 OS · SCRM、CRM 与 POMS</title>
-<meta name="description" content="敬城集团 George Group 一站式营销工具，包含 SCRM 云端托管、PM 工具箱、AI 员工、AI 销冠和数据看板，以及 CRM 商机管理与 POMS 快速报价。">
+<meta name="description" content="George Group 一站式营销工具。SCRM 管理客户会话，CRM 跟进商机，POMS 从 AI 识图、快速报价到生成 PI 与下单表。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='24' fill='%233065ff'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32ZM33 67V41l17-10 17 10v26M46 66V49l4-2 4 2v17' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <!-- ISC License
@@ -66,7 +66,7 @@ svg{display:block;flex-shrink:0}
 .wrap{width:min(1272px,100% - 2 * var(--gutter));margin:0 auto}
 #top{position:sticky;z-index:20;top:0;background:#fffffff0;backdrop-filter:blur(20px) saturate(1.3);border-bottom:1px solid #1118280e}
 #top.elevated{box-shadow:0 4px 14px #25397104;border-bottom-color:#11182812}
-.headrow,.logo,.app-nav,#top-menu,.button,.hero-actions,.release-tag,.jump-wrap,.jump a,.eyebrow,.stage-tools,.view-top,.view-bottom,.view-options{display:flex;align-items:center}
+.headrow,.logo,.app-nav,#top-menu,.button,.hero-actions,.jump-wrap,.jump a,.eyebrow,.stage-tools,.view-top,.view-bottom,.view-options{display:flex;align-items:center}
 .headrow{height:calc(var(--nav) - 1px);gap:clamp(24px,3.2vw,54px)}
 .logo{font-size:22px;font-weight:700;letter-spacing:-.9px;white-space:nowrap;gap:9px}
 .app-nav,#top-menu{gap:clamp(27px,3.1vw,48px);height:100%;font-size:15px;font-weight:500;white-space:nowrap;color:#494d55}
@@ -92,13 +92,8 @@ svg{display:block;flex-shrink:0}
 .grid-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:3.2%;align-items:center;min-height:clamp(570px,46vw,690px);padding-block:68px}
 .hero-body{min-height:clamp(545px,min(49vw,72svh),750px);padding-block:clamp(46px,min(6.3vw,9svh),112px) clamp(46px,min(5.8vw,8svh),106px)}
 .copy{position:relative;z-index:2}
-.release-tag{font-size:13px;font-weight:530;gap:9px;color:#315cc4;background:#f1f6ff;border:1px solid #e0ebff;border-radius:24px;line-height:1.25;padding:7px 10px 7px 13px;width:fit-content}
-.release-tag span{height:10px;border-right:1px solid #c8d7f3}
-.release-tag i{width:6px;height:6px;border-radius:50%;background:#397aff;box-shadow:0 0 0 3px #407fff14}
-.release-tag svg{margin-left:-4px}
-.release-tag:hover{background:#e5efff}
-.copy h1{font-weight:650;font-size:clamp(47px,4.87vw,73px);line-height:1.19;letter-spacing:-.052em;white-space:nowrap;margin:24px 0 21px -.04em}
-.copy h1 span{background:linear-gradient(108deg,#1560f6 5%,#387bfe 57%,#7456f5);color:transparent;background-clip:text;-webkit-background-clip:text}
+.copy h1{font-weight:650;font-size:min(4.72vw,68px);line-height:1.16;letter-spacing:-.05em;white-space:nowrap;margin:0 0 22px -.04em}
+.copy h1 span{display:inline-block;font-size:1.08em;line-height:1.2;letter-spacing:-.052em;word-spacing:.05em;margin-bottom:.11em;background:linear-gradient(108deg,#1560f6 5%,#387bfe 57%,#7456f5);color:transparent;background-clip:text;-webkit-background-clip:text}
 .copy p{max-width:23em;font-weight:400;font-size:clamp(16px,1.32vw,19px);line-height:1.8;color:#646976;letter-spacing:.01em;text-wrap:pretty}
 .hero-actions{gap:14px;margin-top:35px;flex-wrap:wrap}
 .demo-stage{position:relative;width:100%;min-width:0;isolation:isolate}
@@ -155,7 +150,6 @@ dialog[open]{animation:enter-pop .25s ease}
 @media(max-width:1100px){
 :root{--gutter:4vw;--nav:67px;--bar:68px}
 .headrow{gap:2.5vw}.app-nav{margin-left:2vw;gap:25px}#top-menu{gap:2.55vw}
-.copy h1{font-size:5.07vw}
 .hero-actions .button{font-size:15px;padding-inline:18px;min-height:46px}
 .grid-section{min-height:500px}
 .chapter .grid-section{gap:4%;grid-template-columns:39% 57%;padding-block:70px}
@@ -170,11 +164,9 @@ dialog[open]{animation:enter-pop .25s ease}
 #top-menu a{padding:13px 0}#top-menu:before{display:none}
 .hero-body,.chapter .grid-section{display:flex;flex-direction:column;gap:40px;padding:50px 0;align-items:center;text-align:center}
 .left-ui .copy{order:0}
-.copy h1{font-size:clamp(43px,7.6vw,56px);margin:20px 0 15px}
 .copy p{font-size:16px;max-width:28em;text-wrap:balance}
 .hero-actions,.eyebrow{justify-content:center}
 .hero-actions{margin-top:22px}
-.release-tag{margin-inline:auto}
 .demo-stage{max-width:650px}
 .halo{width:115%;height:60%;top:auto;bottom:0;right:-7.5%}
 .jump a{font-size:14px;gap:6px}
@@ -191,10 +183,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .nav-down{padding:0;min-height:34px;width:34px;border-radius:9px}
 .nav-down span{display:none}
 .hero-body{padding:42px 0 50px;gap:34px}
-.copy h1{font-size:clamp(39px,10.8vw,53px)}
 .copy p{font-size:15px;line-height:1.75}
 .hero-actions{gap:10px}.hero-actions .button{font-size:14px;min-height:44px;padding-inline:16px;gap:7px;border-radius:10px}
-.release-tag{font-size:12px}
 .jump-wrap{width:98%}.jump a{flex-direction:column;gap:4px;font-size:12px}
 .jump a+a:before{display:none}.jump a .glyph{width:18px}
 .copy h2,.section-heading h2{font-size:34px;margin-block:15px}
@@ -247,25 +237,25 @@ dialog[open]{animation:enter-pop .25s ease}
 .tour .copy,.tour .points{min-width:0}
 .tour [data-point] span{text-wrap:pretty}
 .tour [data-point]{scroll-margin-top:calc(var(--nav) + var(--bar) + 12px)}
-#overview h1{font-size:min(3.32vw,48px);line-height:1.18;letter-spacing:-.045em}
-[data-tour=SCRM] .chapter .eyebrow{font-size:clamp(18px,1.5vw,22px);font-weight:620;gap:.48em}
-[data-tour=SCRM] .chapter .eyebrow svg{width:1.26em;height:1.26em;stroke-width:1.95}
-#overview h1 span{display:inline-block;font-size:1.31em;line-height:1.23;margin-top:.18em;letter-spacing:-.048em}
-#overview .copy p{max-width:27em;font-size:clamp(15px,1.28vw,18.5px);letter-spacing:0;text-wrap:balance}
+.tour .chapter .eyebrow{font-size:clamp(18px,1.5vw,22px);font-weight:620;gap:.48em}
+.tour .chapter .eyebrow svg{width:1.26em;height:1.26em;stroke-width:1.95}
+.intro .copy p{max-width:27em;font-size:clamp(15px,1.28vw,18.5px);letter-spacing:0;text-wrap:balance}
 @media(min-width:881px){
-[data-tour=SCRM] .chapter>.grid-section{padding-block:70px;column-gap:4%;grid-template-columns:39% 57%;min-height:clamp(530px,44vw,680px)}
-[data-tour=SCRM] .left-ui>.grid-section{grid-template-columns:57% 39%}
-.scene-rep h2,.scene-pricing h1{letter-spacing:-.055em}
-[data-tour=SCRM] .jump a{font-size:clamp(16px,1.32vw,18px)}
-[data-tour=SCRM] .jump a svg{width:1.31em;height:1.31em}
+.tour .chapter>.grid-section{padding-block:70px;column-gap:4%;grid-template-columns:39% 57%;min-height:clamp(530px,44vw,680px)}
+.tour .left-ui>.grid-section{grid-template-columns:57% 39%}
+.scene-rep h2,.scene-pricing h2{letter-spacing:-.055em}
+.tour .jump a{font-size:clamp(16px,1.32vw,18px)}
+.tour .jump a svg{width:1.31em;height:1.31em}
 .scene-cloud .copy h2{font-size:clamp(32px,3.48vw,52px)}
 .scene-data .copy h2{font-size:clamp(32px,3.54vw,55px)}
 .scene-pm h2{white-space:nowrap}
-.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(33px,3.4vw,54px)}
+.scene-pricing .copy h2,.scene-drawing .copy h2{font-size:clamp(32px,3.52vw,55px)}
+.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(31px,3.4vw,53px)}
 }
 @media(max-width:880px){
-#overview h1{font-size:min(8.35vw,50px)}
-#overview .copy p{margin-inline:auto}
+.intro .copy p{margin-inline:auto}
+.intro .copy h1{font-size:min(11.65vw,58px);margin:0 0 16px}
+#top-menu+#hamburger{margin-left:auto}
 .jump-wrap{width:97%}
 .jump a{flex-direction:column;gap:4px;font-size:13px}
 .jump a+a:before{display:none}
@@ -274,9 +264,10 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump-wrap{width:100%}
 .jump a{font-size:clamp(10.5px,2.9vw,12px);gap:5px}.jump a svg{width:17px;height:17px}
 .jump a:after{left:7%;right:7%}
-.scene-rep h2,.scene-documents h2{font-size:clamp(30px,8.2vw,41px)}
+.scene-rep h2,.scene-smquote h2,.scene-documents h2{font-size:clamp(30px,8.2vw,41px)}
 .scene-cloud .copy h2{font-size:min(8.55vw,38px)}
-#overview .copy p{font-size:clamp(13px,3.7vw,15px)}
+[data-tour=POMS] .jump a{font-size:clamp(10.5px,2.9vw,12px)}
+.intro .copy p{font-size:clamp(13px,3.7vw,15px)}
 }
 
 @media(max-width:600px){
@@ -284,7 +275,7 @@ dialog[open]{animation:enter-pop .25s ease}
 #overview .demo-screen{width:512px}
 #overview .sc-tour :is(.sc-accounts,.sc-brief-list){display:none}
 #overview .sc-briefnote{left:14px}
-#overview .hero-body{padding-top:33px;gap:26px}
+.intro .hero-body{padding-top:33px;gap:26px}
 }
 
 /* Static images use the same two-column section as the other capabilities. */
@@ -313,7 +304,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-data .points button{min-height:34px}
 .scene-data .points span{gap:9px}
 .scene-data h2{font-size:clamp(29px,8.1vw,37px)}
-#overview .copy p{font-size:clamp(14px,3.62vw,16px)}
+.intro .copy p{font-size:clamp(14px,3.62vw,16px)}
 }
 @media(min-width:375px) and (max-width:600px){
 .headrow{gap:1.6vw}
@@ -1616,6 +1607,106 @@ dialog[open]{animation:enter-pop .25s ease}
 @media (max-width:390px){#top .logo{font-size:16px;gap:4px}#top .logo svg{width:24px}.app-nav button{font-size:13px}#hamburger{width:25px}}
 @media (max-width:349px){#top .logo{font-size:0;gap:0}#top .app-nav{margin-left:auto}}
 
+.dr-editor{display:grid;grid-template-columns:424px 1fr;flex:1;min-height:0}
+.dr-left{background:#f6f9fe}
+.dr-file,.dr-total,.dr-hint,.dr-row{display:flex;align-items:center;gap:7px}
+.dr-file{font-size:12px;color:#64758c;padding:0 18px;height:43px}
+.dr-board{position:relative;width:424px;height:316px}
+.dr-plan{width:100%;overflow:visible}
+.dr-plan text{font-family:inherit}
+.dr-sidebar{border-left:1px solid #dde5f0;padding:14px 15px;display:flex;flex-direction:column;min-width:0}
+.dr-sidebar .po-row b{font-size:14px}
+.dr-sidebar .po-row span{background:#edf4ff;color:#2864e8;font-size:12px;padding:3px 8px;border-radius:6px}
+.dr-list{margin-top:10px}
+.dr-row{height:40px;padding:0 5px;border-bottom:1px solid #edf1f6;border-radius:5px}
+.dr-row i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.dr-row svg{color:#8191a8;cursor:text}
+.dr-row small{margin-left:auto}
+.dr-row input{font-size:13px;width:80px;text-align:left;padding:4px 0;border:0;background:none;min-width:0;cursor:text}
+.dr-row:focus-within{box-shadow:0 0 0 1.5px #82aafa;color:var(--po)}
+.dr-row:hover,.dr-row:focus-within{background:#f1f6ff}
+.dr-total{height:35px;font-size:12px;font-weight:560}
+.dr-total b{font-size:14px}
+.dr-hint{font-size:12px;color:#536c93;margin:auto 0 10px;justify-content:center}
+.dr-wait{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--po)}
+.dr-wait b{font-size:15px;color:#233c5e}
+.dr-wait button{margin-top:11px}
+.dr-host .dr-tile{position:absolute;left:121px;top:114px;padding:16px 21px;gap:12px;background:white;box-shadow:0 8px 27px #22478027;border-radius:12px;border:1px solid #a2bcfe;text-align:left;color:#1b345e;cursor:grab}
+.dr-tile .glyph{color:var(--po)}
+.dr-tile span{line-height:1.65;font-weight:600}
+.dr-tile svg:last-child{position:absolute;right:6px;bottom:-15px}
+.dr-host[data-step="0"] .dr-ink{opacity:.32}
+.dr-host[data-step="0"] .dr-board:before{content:"";position:absolute;inset:45px 49px;border-radius:12px;background:#e3eeffb0;border:2px dashed #8ab3fb}
+.dr-host:not([data-play=manual]) .dr-tile{animation:dr-drag 1.6s both}
+@keyframes dr-drag{0%,14%{transform:translate(129px,-81px) rotate(4deg)}64%,79%{transform:translate(0,0)}100%{transform:scale(.83);opacity:0}}
+.dr-laser{position:absolute;left:25px;right:25px;top:29px;height:2px;background:#226dfc;box-shadow:0 0 9px 1px #286df969;animation:dr-pass 1.9s ease-in-out both}
+.dr-laser:before{content:"";position:absolute;inset:-44px 0 0;background:linear-gradient(#2a82ff00,#2a82ff5e)}
+@keyframes dr-pass{0%{opacity:0}12%,86%{opacity:1}100%{transform:translateY(266px);opacity:0}}
+.dr-meter{width:75%;height:4px;border-radius:4px;overflow:hidden;background:#e1e9f6;margin-top:11px}
+.dr-meter:before{content:"";display:block;background:#4182ff;height:100%;transform-origin:left;animation:dr-read 1.85s ease both}
+.dr-host[data-step="2"] .dr-meter:before{animation-duration:1.42s}
+@keyframes dr-read{from{transform:scaleX(0)}}
+.dr-host[data-step="2"] .dr-fill,.dr-host[data-step="3"] :is(.dr-name,.dr-row){animation:dr-zone .37s ease calc(var(--n)*.18s) backwards}
+@keyframes dr-zone{from{opacity:0;translate:0 5px}}
+.dr-host input[data-divider]{position:absolute;left:155px;top:210px;width:90px;margin:0;height:30px;appearance:none;background:none;border:0;cursor:ew-resize;touch-action:none}
+.dr-host input[data-divider]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border:2px solid white;border-radius:50%;box-shadow:0 1px 6px #1957c452;background:linear-gradient(90deg,#fff 2px,transparent 2px 6px,#fff 6px) center / 8px 11px no-repeat #2768ef}
+.dr-host input[data-divider]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#2768ef}
+.dr-host input[data-divider]:focus-visible{outline:2px solid #7a9eff;border-radius:10px}
+.dr-host[data-step="4"] input[data-divider],.dr-host[data-step="6"] .dr-row:last-child{animation:dr-glow 1.4s ease both}
+@keyframes dr-glow{25%,75%{border-radius:8px;background:#397aff22;box-shadow:0 0 0 2px #6498fa}}
+.dr-host[data-play=paused] *,.dr-host[data-play=paused] *:before{animation-play-state:paused!important}
+.dr-host[data-play=manual] *{animation:none!important}
+
+.journey{position:relative;width:100%;height:100%;color:#1d2c44;font-size:14px;font-variant-numeric:tabular-nums;--jr-muted:#76859b;--jr-border:#e5ebf3}
+.jr-window{position:absolute;inset:8px 13px 42px;background:#fff;border-radius:18px;border:1px solid #dbe3f1;box-shadow:0 24px 58px -18px #1e428228,0 3px 12px #304c7810}
+.jr-bar,.jr-top,.jr-steps,.jr-steps button,.jr-note,.jr-line,.jr-event,.jr-room,.jr-person,.jr-bar small,.jr-summary strong{display:flex;align-items:center}
+.jr-bar{height:51px;gap:10px;color:#64748b;padding:0 17px;background:linear-gradient(180deg,#fff,#fbfcff);border-bottom:1px solid var(--jr-border);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.jr-bar b{font-size:15px;color:#233048}
+.jr-bar i,.jr-top>span{font-style:normal;color:#cbd5e5}
+.jr-bar span{flex:1}
+.jr-bar small{gap:5px;font-size:12px;color:#348374;margin-right:7px}
+.jr-top{margin:19px 24px 16px;gap:10px;color:var(--jr-muted)}
+.jr-top strong{font-size:22px;color:#182943;font-weight:630;letter-spacing:-.55px}
+.jr-top em{font-style:normal;margin-left:auto;background:#f3f6fa;color:#637797;border-radius:7px;padding:4px 10px;font-size:12px}
+.jr-steps{margin:0 23px;gap:6px}
+.jr-steps button{height:39px;flex:1;justify-content:center;gap:7px;font-weight:510;font-size:13px;background:#f3f6fa;color:#738096;border-radius:7px;transition:background .3s,color .3s}
+.jr-steps button.done{color:#2761d3;background:#eaf2ff}
+.jr-steps button:hover{background:#deeaff;color:#195ccf}
+.jr-steps button[aria-pressed=true]{color:#fff;background:linear-gradient(120deg,#377eff,#285fee);box-shadow:0 4px 12px #2c6bfd26}
+.jr-content{display:grid;grid-template-columns:1fr 1.09fr;gap:14px;margin:19px 23px 0}
+.jr-content>div{border:1px solid var(--jr-border);border-radius:12px;padding:15px 17px;height:201px}
+.jr-record,.jr-summary{background:linear-gradient(155deg,#fcfdff,#f6f9ff)}
+.jr-person{gap:11px;border-bottom:1px solid var(--jr-border);padding:1px 0 15px;margin-bottom:9px}
+.jr-person i,.jr-note i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:15px;font-weight:550;color:#285fd9;background:linear-gradient(145deg,#e0edff,#c4dbff)}
+.jr-person b,.jr-room b{font-weight:600;font-size:15px}
+.journey small{display:block;color:var(--jr-muted);font-size:12px;margin-top:2px}
+.journey .jr-bar small{display:flex;color:#348374;margin:0 7px 0 0}
+.jr-person span{margin-left:auto;color:#277564;font-size:12px;padding:4px 8px;border-radius:7px;background:#dbf7ee}
+.jr-line{justify-content:space-between;font-size:13px;color:var(--jr-muted);min-height:35px}
+.jr-line b{font-weight:560;color:#293953}
+.jr-room{gap:11px;margin-bottom:8px}
+.jr-room img{width:68px;height:45px;object-fit:cover;border-radius:6px}
+.jr-event{gap:7px;height:29px;font-size:13px;color:#8c99ac;position:relative}
+.jr-event time{margin-left:auto;font-size:12px}
+.jr-event.done{color:#52637b}
+.jr-event.done svg{color:#17a688}
+.jr-event.live{font-weight:600;color:#205fe4;animation:jr-up .36s ease-out}
+.jr-content .jr-art{position:relative;overflow:hidden;padding:0;background:#f8faff}
+.jr-art svg{width:100%;height:100%;object-fit:contain}
+.jr-art span{position:absolute;bottom:9px;left:10px;border:1px solid #fff;background:#ffffffed;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:550;color:#445776;box-shadow:0 4px 14px #2b446015}
+.jr-summary strong{gap:9px;font-size:16px;font-weight:600;margin-bottom:11px;height:29px}
+.jr-summary strong svg{color:#2c66ed}
+.jr-summary .jr-line{min-height:39px;font-size:14px;animation:jr-up .38s ease-out}
+.jr-summary .jr-line:last-child{margin-top:7px;min-height:47px;border-top:1px solid #dce5f1}
+.jr-summary .jr-line:last-child b{color:#1c63ec;font-size:17px}
+.jr-note{position:absolute;bottom:4px;left:45px;min-width:342px;gap:13px;text-align:left;padding:14px 18px;background:#fffffff7;border:1px solid #e3e9f1;border-radius:16px;box-shadow:0 16px 40px -10px #22386830,0 2px 7px #1c32600c}
+.jr-note i{border-radius:12px;background:#edf4ff;animation:jr-up .36s ease-out}
+.jr-note b{font-weight:610;font-size:15px}
+.jr-note span{animation:jr-up .36s ease-out}
+.jr-note>svg{color:#8495ae;margin-left:auto}
+.jr-note:hover{transform:translateY(-2px);border-color:#bcd2ff}
+@keyframes jr-up{from{opacity:.2;transform:translateY(6px)}}
+
 .release-zone{padding:clamp(44px,5vw,80px) 0;background:#f7f8fb}
 .drop-grid{display:grid;grid-template-columns:40% 53%;gap:7%;align-items:center}
 .install,.section-heading,.co-build,.people button,.maker-detail{display:flex;flex-direction:column;align-items:center}
@@ -1629,10 +1720,13 @@ dialog[open]{animation:enter-pop .25s ease}
 .platform-download:disabled{cursor:default;opacity:1;min-height:52px;-webkit-text-fill-color:currentColor}
 .platform-download[data-platform=windows]{color:#1a293e;background:#ffffffef;border-color:#d4dfef}
 .platform-download[data-platform=windows] svg{color:#2871d9}
-.version-head,.people,.maker-detail a,.review-ctrl,.byline,.byline a,.foothome,.legal,.foothome nav{display:flex;align-items:center}
+.version-head,.maker-detail a,.byline,.foothome,.legal,.foothome nav{display:flex;align-items:center}
 .version-head{gap:8px 15px;flex-wrap:wrap;margin-bottom:12px}
 .version-head>span{font-size:12px;color:#68738a;background:#eceff5;border-radius:16px;padding:4px 9px}
 #updates{min-width:0}
+.history-only{max-width:920px}
+.history-only .version-head{margin-bottom:24px}
+.history-only .log{padding-block:20px}
 .version-list{margin:0;padding:0;list-style:none}
 .log{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:5px 16px;align-items:center;padding:16px 0}
 .log+.log{border-top:1px solid #dfe4ee}
@@ -1641,60 +1735,82 @@ dialog[open]{animation:enter-pop .25s ease}
 .log h3{font-size:16px;font-weight:560;line-height:1.5}
 .log-date{font-size:13px;color:#70798d;white-space:nowrap}
 .log p{grid-column:2/-1;color:var(--steel);font-size:14px;line-height:1.65;text-wrap:pretty}
-.maker-detail a{gap:5px;font-size:14px;color:var(--blue);font-weight:530;margin-top:14px}
-.maker-detail a:hover{color:#122e8c}
-.co-build{text-align:center;padding:98px 0 90px}
-.section-heading h2{margin-top:16px;font-size:clamp(33px,3.1vw,48px)}
-.people{gap:clamp(28px,5.2vw,80px);margin:30px 0 34px}
-.people button{color:#71798a;gap:13px;font-size:14px;position:relative}
+/* One community section for all products. */
+.community{padding-bottom:24px}
+.co-build{text-align:center;padding:clamp(44px,4.2vw,72px) 0 clamp(26px,2.8vw,42px)}
+.co-build h2,.reviews h2{font-size:clamp(32px,3vw,44px);font-weight:620;letter-spacing:-.04em;line-height:1.26}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(584px,100%);margin:32px 0 25px}
+.people button{color:#596378;gap:13px;font-size:15px;font-weight:510;white-space:nowrap;border-radius:14px}
 .people button svg{transition:transform .24s,outline-color .3s;outline:2px solid transparent;outline-offset:4px}
 .people button:hover svg{transform:translateY(-3px)}
-.people button[aria-pressed=true]{color:var(--blue);font-weight:550}
+.people button[aria-pressed=true]{color:var(--blue);font-weight:600}
 .people button[aria-pressed=true] svg{outline-color:var(--blue)}
-.maker-detail{max-width:520px;min-height:140px}
-.maker-detail h3{font-size:22px;font-weight:590;letter-spacing:-.5px}
-.maker-detail p{line-height:1.85;font-size:16px;color:#6b717e;margin-top:12px;text-wrap:balance;animation:cs-up .25s ease}
-.reviews{padding:96px 0;color:white;isolation:isolate;background:radial-gradient(ellipse 48% 118% at -3% 100%,#354c93,transparent),linear-gradient(135deg,#141f3f,#101426)}
-.review-grid{display:grid;grid-template-columns:40% 52%;gap:8%;align-items:center}
-.reviews .eyebrow{color:#9cbaff}
-.reviews .section-heading{align-items:flex-start}
-.reviews .section-heading small{color:#abb7d3;font-size:12px}
-.quotes{position:relative}
-.quotes blockquote{font-size:clamp(21px,1.7vw,27px);line-height:1.75;font-weight:475;min-height:5.25em;letter-spacing:.1px;text-wrap:pretty;animation:cs-up .3s ease}
-.byline{margin-top:20px;gap:12px;font-size:15px}.byline a{gap:3px;margin-top:5px;color:#bcccf1;font-size:12px;width:fit-content}
-.byline a:hover{color:white}
-.review-ctrl{position:absolute;right:0;bottom:2px;gap:10px}
-.review-ctrl .arrowbtn{background:#ffffff0d;border:1px solid #ffffff26;color:white;height:38px;width:38px}
-.review-ctrl .arrowbtn:hover{background:#ffffff30}
-.review-ctrl span{color:#bac2d9;font-size:13px;letter-spacing:1px;margin-right:8px}
+.maker-detail{max-width:600px}
+.maker-detail h3{font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.035em}
+.maker-detail p{line-height:1.8;font-size:16px;color:#616c7e;margin-top:9px;text-wrap:balance}
+.maker-detail a{gap:5px;font-size:14px;color:var(--blue);font-weight:540;margin-top:13px}
+.maker-detail a:hover{color:#122e8c}
+.maker-detail>*,.reviews figure{animation:community-enter .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes community-enter{from{opacity:0;transform:translateY(8px)}}
+.reviews{
+  display:grid;grid-template-columns:24% minmax(0,1fr);align-items:center;gap:6%;
+  padding:clamp(26px,2.6vw,42px) clamp(32px,5.7vw,96px);
+  background:radial-gradient(ellipse 60% 110% at 0 100%,#dce9ff,transparent),linear-gradient(118deg,#f3f7ff,#f6f6ff);
+  border:1px solid #e6ecfc;border-radius:26px;color:#192744
+}
+.reviews h2{font-size:clamp(24px,2.25vw,33px)}
+#review-num{display:flex;gap:5px;margin-top:16px;width:124px}
+#review-num i{height:4px;border-radius:6px;background:#baccee99;flex:1;overflow:hidden}
+#review-num .read{background:#7ea3f7}
+#review-num .reading:after{content:'';display:block;height:100%;background:var(--blue);border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
+@keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reviews blockquote{font-size:clamp(17px,1.45vw,22px);line-height:1.72;min-height:3.44em;font-weight:490;letter-spacing:.005em;text-wrap:balance}
+.byline{margin-top:15px;gap:10px;color:#3a4d70;font-size:14px;font-weight:520}
+.byline span{border-left:1px solid #c2cfe8;padding-left:10px;font-size:13px;color:#60749b;letter-spacing:.025em}
+.community-note{display:block;text-align:center;font-size:12px;color:#737e92;margin-top:14px}
+@media(max-width:880px){
+  .reviews{grid-template-columns:1fr;gap:16px;border-radius:20px;padding:26px 30px}
+  .review-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  #review-num{width:min(108px,38%);margin-top:0}
+}
+@media(max-width:600px){
+  .people{margin:26px 0 22px}
+  .people button{font-size:clamp(11px,3.15vw,14px);gap:11px}
+  .people button svg{width:clamp(40px,12vw,54px);height:auto}
+  .maker-detail h3{font-size:20px}
+  .maker-detail p{font-size:14px;line-height:1.75}
+  .reviews{padding:23px 20px;gap:13px}
+  .reviews h2{font-size:21px}
+  .reviews blockquote{font-size:16px;min-height:5.16em;text-wrap:pretty}
+  .byline{margin-top:12px;font-size:13px}
+  .community-note{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reviews{align-items:start}
+  .reviews figure+figure{margin-top:18px;padding-top:18px;border-top:1px solid #d8e2f5}
+  .reviews blockquote{min-height:0}
+}
 .foothome,.legal{justify-content:space-between;gap:20px}
 .foothome{padding:42px 0 30px}.foothome .logo{font-size:18px}
 .foothome nav{color:#555e71;font-size:14px;gap:30px;flex-wrap:wrap}
 .foothome button:hover{color:var(--blue)}
 .legal{flex-wrap:wrap;gap:8px 18px;padding:22px 0 34px;font-size:12px;color:#788193;border-top:1px solid var(--divider)}
 @media(max-width:880px){
-.drop-grid,.review-grid{display:flex;flex-direction:column;gap:48px;align-items:stretch}
-.reviews .section-heading{align-items:center}
-.release-zone,.reviews,.co-build{padding:60px 0}
+.drop-grid{display:flex;flex-direction:column;gap:48px;align-items:stretch}
+.release-zone{padding:60px 0}
 .foothome{flex-wrap:wrap}.foothome nav{order:3;width:100%;gap:17px 24px}
 }
 @media(max-width:600px){
-.people{width:100%;gap:5px;justify-content:space-around}
-.people button{font-size:13px}.people button svg{width:51px;height:51px}
-.maker-detail p{font-size:15px}
 .platforms{gap:8px;width:min(310px,100%)}
 .platform-download{gap:8px;font-size:14px;min-height:58px}
 .platform-download svg{width:20px;height:20px}
 .log{grid-template-columns:42px minmax(0,1fr) auto;gap:7px 10px;padding:14px 0}
 .log h3{font-size:15px}.log .vtag{font-size:12px}
 .log-date{font-size:11px}.log p{grid-column:1/-1}
-.quotes blockquote{font-size:19px}.review-ctrl span{display:none}.reviews .section-heading{align-items:flex-start}
 .legal{font-size:11px}.foothome nav{font-size:13px;gap:17px}
 }
 @media(max-width:360px){
 .platform-download{gap:6px;font-size:13px}.platform-download svg{width:18px;height:18px}
-.byline{gap:8px;font-size:13px}.byline a{font-size:11px}
-.review-ctrl{gap:6px}.review-ctrl .arrowbtn{width:32px;height:32px}
 }
 </style>
 </head>
@@ -3972,7 +4088,7 @@ function mountPOMS(host,scene,options={}){
           <small>柜门材料</small>
           <div class="po-options${flag('finish')}">${pomsFinishes.map(([name,,color],i)=>button('finish'+i,swatch(color,name),'',press(r.material===i,name))).join('')}</div>
           <div class="po-row po-parts${flag('parts')}">${icon('workflow',15)} <span>${r.stone?(r.stoneQty===null?'关联台面':'核定台面')+' <b>'+r.stone.toFixed(1)+' m</b>':'不含台面'}</span><em></em>${r.hingeQty===null?'':'核定'}铰链 <b>${r.hinges} 个</b></div>
-          <div class="po-row po-calc"><div><small>当前空间</small><strong class="${flag('price')}">${money(r.amount)}</strong></div><em></em>${button('cabinet','SM 选填','po-line')}${button('overview','汇总 '+icon('arrow-right',14),'po-main')}</div>
+          <div class="po-row po-calc"><div><small>当前空间</small><strong class="${flag('price')}">${money(r.amount)}</strong></div><em></em>${button('cabinet','SM 结构化报价','po-line')}${button('overview','汇总 '+icon('arrow-right',14),'po-main')}</div>
         </div>
       </div>`
   }
@@ -3981,7 +4097,7 @@ function mountPOMS(host,scene,options={}){
       <div class="po-row po-terms"><span>定金比例</span>${deposit()}<em></em><small>演示汇率　1 USD = 7.20 RMB</small></div>
       <div class="po-totals">${[['项目总价',data.total],['定金',data.down],['尾款',data.balance]].map(([label,n])=>`<div><small>${label}</small><strong>${money(n)}</strong></div>`).join('')}</div>
       <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row"><i>0${i+1}</i><b>${r.name}</b>${swatch(pomsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
-      <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('cabinet',icon('layers',15)+' SM 选填报价','po-line'+flag('sm'))}${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
+      <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('cabinet',icon('layers',15)+' SM 结构化报价','po-line'+flag('sm'))}${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
     </div>`
   }
 
@@ -4015,7 +4131,7 @@ function mountPOMS(host,scene,options={}){
       hardware:r.fitting+' × '+r.hinges,
       countertop:r.slab+' · '+r.stone.toFixed(1)+' m'
     }
-    return bar('SM 选填报价','layers',`<span class="po-tag">定制二</span>`+currency())+spaces(data)+
+    return bar('SM 结构化报价','layers',`<span class="po-tag">定制二部</span>`+currency())+spaces(data)+
       `<div class="po-sm">
         <div class="po-snapshot"><div class="po-row"><b>${r.name} · ${r.finish}</b><em></em>${button('room',icon('pencil',13)+' 尺寸','po-back')}</div>
           <div class="po-draw">${pomsDrawing(r.name,r.length,r.finish,'render')}</div>
@@ -4344,6 +4460,319 @@ function mountPOMS(host,scene,options={}){
   return {play,pause,jump,reset,destroy(){pause();destroyed=true;pomsShared.listeners.delete(refresh);root.remove()}}
 }
 
+const drawingRooms=['厨房','衣帽间','主卧','餐厅','客厅']
+const drawingColors=['#3174eb','#9563df','#149a86','#de8728','#3888bc']
+function drawingSpaces(cut){
+  return [[32,32,128,124],[160,32,96,124],[256,32,136,124],[32,156,cut-32,136],[cut,156,392-cut,136]]
+}
+const drawingFloor=`<g fill="#fff" stroke="#8390a3" stroke-width="1.2" stroke-linejoin="round">
+    <!-- Kitchen worktops, sink, hob and island -->
+    <path d="M35 35H157V56H56V153H35Z"/>
+    <rect x="84" y="38" width="35" height="15" rx="3"/><path d="M101 38V53M101 35v8M56 85H35M56 123H35"/>
+    <circle cx="45" cy="95" r="6"/><circle cx="45" cy="113" r="6"/>
+    <rect x="85" y="80" width="56" height="19" rx="2"/><path d="M91 80v-7h14v7m14 0v-7h14v7"/>
+    <!-- Built-in wardrobes -->
+    <path d="M163 35H253V54H183V153H163Z"/><path d="M163 35l20 19 23-19 23 19 24-19M163 54l20 25-20 24 20 25-20 25M163 103h20M206 35v19"/>
+    <rect x="236" y="104" width="17" height="49"/>
+    <!-- Bed with pillows and nightstands -->
+    <rect x="294" y="36" width="67" height="79" rx="3"/>
+    <rect x="300" y="41" width="25" height="14" rx="3"/><rect x="330" y="41" width="25" height="14" rx="3"/>
+    <path d="M294 61h67m-67 8h67m-12-8 12 12M271 36h20v20h-20ZM364 36h20v20h-20Z"/>
+    <circle cx="281" cy="46" r="6"/><circle cx="374" cy="46" r="6"/>
+    <!-- Dining set -->
+    <g transform="translate(109 235)">
+      <rect x="-32" y="-23" width="64" height="46" rx="7"/>
+      <path d="M-21-23v-9h15v9m12 0v-9h15v9M-21 23v9h15v-9m12 0v9h15v-9M-32-8h-9V8h9M32-8h9V8h-9"/>
+      <circle r="7"/><circle r="3"/>
+    </g>
+    <!-- Living area, armchair, rug, coffee table and TV console -->
+    <rect x="256" y="180" width="113" height="99" rx="3" stroke-dasharray="3 2"/>
+    <rect x="261" y="242" width="99" height="34" rx="5"/>
+    <path d="M269 243v25h83v-25m-55 0v25m27-25v25M347 159h40v16h-40Z"/>
+    <rect x="292" y="205" width="48" height="23" rx="8"/>
+    <circle cx="368" cy="219" r="13"/><circle cx="368" cy="219" r="9"/>
+    <path d="M393 183h-10v67h10M388 193v47"/>
+  </g>
+  <g fill="none" stroke="#34465f" stroke-width="5">
+    <path d="M32 199V32H392V292H32V236M160 32V156M256 32V64M256 99V156M32 156H112M146 156H274M308 156H392"/>
+  </g>
+  <g fill="none" stroke="#6a7991" stroke-width="1.2">
+    <path d="M32 236h37a37 37 0 0 0-37-37M146 156v-34a34 34 0 0 0-34 34M274 156v-34a34 34 0 0 1 34 34M256 64h35a35 35 0 0 1-35 35"/>
+    <path d="M72 29h60v6H72ZM304 29h49v6h-49ZM76 289h66v6H76ZM245 289h103v6H245Z" fill="#fff"/>
+    <path d="M72 32h60M304 32h49M76 292h66M245 292h103"/>
+  </g>
+  <g stroke="#94a3b7" stroke-width=".8" fill="none"><path d="M32 24V12m0 7h360m0-7v12M24 32H13m5 0v260m-5 0h11"/></g>
+  <g fill="#70819b" text-anchor="middle" font-size="10.5"><path d="M187 12h50v13h-50ZM12 140h13v44H12Z" fill="#f6f9fe"/>
+    <text x="212" y="22">9 000</text><text transform="translate(21 162) rotate(-90)">6 500</text></g>`
+function drawingPlan(zones,colors,cut,names,step){
+  return `<svg class="dr-plan" viewBox="0 0 424 316" aria-label="示例住宅平面图" role="img">
+      <path fill="white" d="M32 32h360v260H32Z"/>${drawingFloor}
+      ${step>=2?zones.map(([x,y,w,h],i)=>`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" fill="${colors[i]}" fill-opacity=".16" stroke="${colors[i]}" stroke-width="1.5" class="dr-fill" style="--n:${i}"/>`).join(''):''}
+      ${step>=3?zones.map(([x,y,w],i)=>{
+        const label=names[i],width=Math.max(49,label.length*13+11)
+        return `<g class="dr-name" style="--n:${i}" transform="translate(${x+w/2} ${i<3?126:181})">
+          <rect x="${-width/2}" y="-12" width="${width}" height="24" rx="6" fill="white" stroke="${colors[i]}"/>
+          <text y="4.5" font-size="13" font-weight="600" text-anchor="middle" fill="#223956">${safeText(label)}</text></g>`
+      }).join(''):''}
+      ${step>=3?`<path d="M${cut} 157v132" stroke="#2864f5" stroke-width="2" stroke-dasharray="5 3"/>`:''}
+    </svg>`
+}
+
+// One fictional floor plan. Coordinates are in pixels, at 40 px per metre.
+function mountDrawing(host,scene,options={}){
+  const root=document.createElement('div')
+  root.className='po-host dr-host'
+  host.replaceChildren(root)
+  const $=s=>root.querySelector(s)
+  const defaults=drawingRooms,colors=drawingColors
+  const timeline=[
+    ['import',1650,'拖入客户发来的户型图'],
+    ['import',1900,'识别墙体、门窗和空间边界'],
+    ['split',1450,'划分五个空间'],
+    ['split',2350,'根据图纸自动命名每个空间'],
+    ['adjust',1450,'餐厅和客厅之间没有实体墙，可以调整分界线'],
+    ['adjust',1550,'拖动分界线，两边的面积一起更新'],
+    ['adjust',2400,'把客厅改名为会客厅']
+  ]
+  let names,cut,step,playing=false,timer,due,left,destroyed=false,started=false
+  const spaces=()=>drawingSpaces(cut)
+  const area=([,,w,h])=>(w*h/1600).toFixed(2)+' ㎡'
+  const plan=()=>drawingPlan(spaces(),colors,cut,names,step)
+  function row(zone,i){
+    return `<label class="dr-row" style="--c:${colors[i]};--n:${i}"><i></i>
+      <input aria-label="空间 ${i+1} 名称" maxlength="6" data-room="${i}" value="${safeText(names[i])}">
+      <small data-area="${i}">${area(zone)}</small>${icon('pencil',13)}</label>`
+  }
+  function render(){
+    const assigned=step>=3,key=timeline[step][0]
+    root.dataset.step=step
+    root.innerHTML=`<div class="po-window">
+      <header class="po-bar"><i>${icon('scan-line',18)}</i><b>AI 识图</b><span class="po-sub">Aurora Villa</span><em></em>
+        <small>示例图纸</small><button data-dr="again">${icon('refresh-cw',14)} 重新识别</button></header>
+      <div class="dr-editor">
+        <div class="dr-left">
+          <div class="dr-file">${icon('file-text',14)}一层平面图.pdf <em></em>1 / 1</div>
+          <div class="dr-board">
+            <div class="dr-ink">${plan()}</div>
+            ${step===0?`<button draggable="true" data-dr="file" class="dr-tile">${icon('file-text',28)}<span>一层平面图.pdf<small>拖入示例图纸</small></span>${pointer}</button>`:''}
+            ${step===1?'<div class="dr-laser"></div>':''}
+            ${assigned?`<input type="range" data-divider min="168" max="232" step="2" value="${cut}" aria-label="调整餐厅与客厅的分界线">`:''}
+          </div>
+        </div>
+        <aside class="dr-sidebar"><div class="po-row"><b>空间清单</b><em></em><span>${assigned?'5 个空间':step===2?'5 个区域':step?'识别中':'待识别'}</span></div>
+          ${assigned?`<div class="dr-list">${spaces().map(row).join('')}</div>
+            <div class="dr-total">合计<em></em><b>58.50 ㎡</b></div>
+            <div class="dr-hint">${icon('pencil',13)}${step===6?'已更新空间名称和面积':'拖动分界线，点击名称修改'}</div>
+            <button class="po-main" data-dr="quote">PM 快速报价 ${icon('arrow-right',15)}</button>`:
+            `<div class="dr-wait">${icon(step?'scan-search':'files',33)}
+              <b>${['导入客户图纸','AI 正在识别','正在自动命名'][step]}</b>
+              <small>${['自动拆分并命名空间','提取墙体、门窗和空间边界','已划分 5 个空间'][step]}</small>
+              ${step===0?'<button class="po-main" data-dr="file">识别示例图纸</button>':'<div class="dr-meter"></div>'}</div>`}
+        </aside>
+      </div>
+    </div>`
+    options.onView?.(key)
+    options.onStep?.(timeline[step][2])
+  }
+  function pause(){
+    if(!playing)return
+    clearTimeout(timer);left=Math.max(0,due-performance.now());playing=false;root.dataset.play='paused'
+  }
+  function manual(){
+    pause();started=false;root.dataset.play='manual'
+    options.onManual?.()
+  }
+  function reset(){
+    if(destroyed)return
+    pause();started=false;root.dataset.play='manual'
+    step=options.startDraft?0:3;cut=208;names=defaults.slice();render()
+  }
+  function jump(key){
+    if(destroyed||!['import','split','adjust'].includes(key))return
+    manual()
+    step={import:0,split:3,adjust:4}[key]
+    render()
+  }
+  // Keep the sample drag on the same clock as the scan, including pause/resume.
+  function schedule(){
+    due=performance.now()+left
+    timer=setTimeout(()=>{
+      if(!playing||destroyed)return
+      if(step===timeline.length-1){playing=started=false;options.onFinish?.();return}
+      if(step===4&&cut>180){
+        cut-=2
+        $('[data-divider]').value=cut
+        updateMap()
+        left=46
+        schedule()
+        return
+      }
+      step++
+      if(step===6)names[4]='会客厅'
+      left=timeline[step][1];render();schedule()
+    },left)
+  }
+  function play(from){
+    if(destroyed)return
+    if(from){pause();started=false}
+    if(playing)return
+    playing=true;root.dataset.play='playing'
+    if(!started){
+      step=from==='adjust'?4:from==='split'?2:0
+      cut=208;names=defaults.slice()
+      started=true;left=timeline[step][1];render()
+    }
+    schedule()
+  }
+  function importDemo(){
+    if(options.onRun)options.onRun('import')
+    else{pause();started=false;play()}
+  }
+  function updateMap(){
+    $('.dr-ink').innerHTML=plan()
+    spaces().forEach((zone,i)=>{ $('[data-area="'+i+'"]').textContent=area(zone) })
+    $('.dr-hint').textContent='已更新空间信息'
+  }
+  root.addEventListener('click',e=>{
+    const code=e.target.closest('[data-dr]')?.dataset.dr
+    if(!code)return
+    manual()
+    if(code==='quote')options.onNav?.('pricing','room')
+    else importDemo()
+  })
+  root.addEventListener('dragstart',e=>{
+    if(e.target.closest('.dr-tile'))manual()
+  })
+  root.addEventListener('dragover',e=>e.preventDefault())
+  root.addEventListener('drop',e=>{
+    e.preventDefault()
+    manual();importDemo()
+  })
+  function startEdit(e){
+    if(!e.target.matches('input')||destroyed)return
+    manual();step=4;root.dataset.step=4;options.onView?.('adjust')
+  }
+  root.addEventListener('focusin',startEdit)
+  root.addEventListener('pointerdown',e=>{
+    if(e.target.hasAttribute('data-divider')&&playing)startEdit(e)
+  })
+  root.addEventListener('input',e=>{
+    const field=e.target
+    if(playing)startEdit(e)
+    if(field.hasAttribute('data-divider'))cut=Number(field.value)
+    else if(field.hasAttribute('data-room'))names[+field.dataset.room]=field.value.trim().slice(0,6)||defaults[+field.dataset.room]
+    else return
+    updateMap()
+  })
+  root.addEventListener('focusout',e=>{
+    if(e.target.hasAttribute('data-room'))e.target.value=names[+e.target.dataset.room]
+  })
+  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('input'))e.target.blur()})
+  reset()
+  if(options.autoplay)play()
+  return {play,pause,reset,jump,destroy(){pause();destroyed=true;root.remove()}}
+}
+
+// A single example moves through the four stages of each web product.
+// The introduction is independent from edits in the detailed demos below it.
+function mountJourney(host,scene,options={}){
+  const quote=scene==='poms-intro'
+  const features=quote?products.POMS.slice(1):products.CRM.slice(1)
+  const sample=quote?pomsCalculate(pomsProject()):null
+  const price=n=>'¥'+n.toLocaleString('en-US')
+  const steps=quote?[
+    ['图纸已识别','已识别 5 个空间，选取厨房和衣帽间报价'],
+    ['PM 报价已汇总','两个空间的材料、尺寸和金额已汇总'],
+    ['SM 核价完成','已核对柜体、铰链和台面用量'],
+    ['PI 与下单表已生成','已关联 CRM 商机，可核对下单明细']
+  ]:[
+    ['线索已分配','陈悦接手迪拜酒店的家具询盘'],
+    ['客户已建档','联系人、询盘和跟进记录已关联'],
+    ['商机进入方案沟通','客户确认了 120 间客房的家具清单'],
+    ['项目报价已生成','已按客房数汇总床架、床头柜和休闲椅']
+  ]
+  const root=document.createElement('div')
+  root.className='journey'
+  host.replaceChildren(root)
+  root.innerHTML=`<div class="jr-window">
+    <div class="jr-bar">${brand(24)}<b>${quote?'POMS':'CRM'}</b><i>/</i>${quote?'报价工作台':'销售工作台'}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
+    <div class="jr-top"><strong>${quote?'Aurora Villa':'迪拜酒店项目'}</strong><span>·</span>${quote?'全屋定制':'客房家具'} <em>示例项目</em></div>
+    <div class="jr-steps">${features.map((f,i)=>`<button data-step="${i}" type="button">${icon(f.glyph,16)}${f.label}</button>`).join('')}</div>
+    <div class="jr-content"></div>
+  </div><button type="button" class="jr-note"></button>`
+  const content=root.querySelector('.jr-content'),note=root.querySelector('.jr-note')
+  const buttons=root.querySelectorAll('[data-step]')
+  const line=(label,value)=>`<div class="jr-line"><span>${label}</span><b>${value}</b></div>`
+  function sales(i){
+    const events=['来自官网的询盘','建立客户档案','确认客房配置方案','生成项目报价']
+    const status=['已分配','跟进中','方案沟通','已报价'][i]
+    const times=['10:02','10:06','11:30','14:20']
+    return `<div class="jr-record">
+      <div class="jr-person"><i>AM</i><div><b>Alex M.</b><small>D••• Hospitality</small></div><span>${status}</span></div>
+      ${line('项目所在地','阿联酋 · 迪拜')}${line('项目规模','120 间客房')}${line('跟进人','陈悦')}
+    </div>
+    <div class="jr-events"><div class="jr-room"><img src="${photos.bed}" alt="酒店客房"><div><b>酒店家具项目</b><small>${i===3?'报价金额 · $86,400':'床架 · 床头柜 · 休闲椅'}</small></div></div>
+      ${events.map((text,n)=>`<div class="jr-event ${n===i?'live':n<i?'done':''}">${icon(n<=i?'check-circle':'circle',15)}${text}<time>${n<=i?times[n]:'待处理'}</time></div>`).join('')}
+    </div>`
+  }
+  function estimate(i){
+    const room=sample.rooms[i===2?1:0]
+    const labels=['图纸识别','材料与尺寸','分项核价','下单资料']
+    const rows=[
+      [['识别空间','5 个'],['定制范围','厨房、衣帽间'],['报价空间','2 个']],
+      [...sample.rooms.map(r=>[r.name,price(r.amount)]),['项目总价',price(sample.total)]],
+      [['柜体',price(room.cabinetCost)],['五金 · '+room.hinges+' 个铰链',price(room.hardwareCost)],['衣帽间小计',price(room.amount)]],
+      [['形式发票 PI','已生成'],['下单表','已生成'],['订单金额',price(sample.total)]]
+    ]
+    const art=i===0?drawingPlan(drawingSpaces(208),drawingColors,208,drawingRooms,3)
+      :`${pomsDrawing(room.name,room.length,room.finish)}<span>${room.name} · ${room.finish}</span>`
+    return `<div class="jr-art">${art}</div>
+      <div class="jr-summary"><strong>${icon(features[i].glyph,18)}${labels[i]}</strong>
+      ${rows[i].map(([label,value])=>line(label,value)).join('')}</div>`
+  }
+  let index=0,playing=false,finished=false,dead=false,timer,until,left
+  const dwell=3200
+  function show(i){
+    index=i;left=dwell
+    buttons.forEach((button,n)=>{
+      button.setAttribute('aria-pressed',String(n===i))
+      button.classList.toggle('done',n<i)
+    })
+    content.innerHTML=quote?estimate(i):sales(i)
+    note.innerHTML=`<i>${icon(features[i].glyph,22)}</i><span><b>${steps[i][0]}</b><small>${steps[i][1]}</small></span>${icon('arrow-up-right',18)}`
+    note.setAttribute('aria-label','查看'+features[i].label)
+    options.onStep?.(steps[i][1])
+    options.onView?.(features[i].id)
+  }
+  function schedule(){
+    until=performance.now()+left
+    timer=setTimeout(()=>{
+      if(!playing||dead)return
+      if(index===steps.length-1){playing=false;finished=true;options.onFinish?.();return}
+      show(index+1);schedule()
+    },left)
+  }
+  function pause(){
+    if(playing)left=Math.max(0,until-performance.now())
+    playing=false;clearTimeout(timer)
+  }
+  function play(){
+    if(playing||dead)return
+    if(finished)reset()
+    playing=true;schedule()
+  }
+  function reset(){pause();finished=false;show(0)}
+  function jump(key){
+    const i=features.findIndex(f=>f.id===key)
+    if(i<0||dead)return
+    pause();finished=false;show(i)
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>{options.onManual?.();jump(features[i].id)})
+  note.onclick=()=>options.onNav?.(features[index].id)
+  reset()
+  return {jump,pause,play,reset,destroy(){dead=true;pause();root.remove()}}
+}
+
 // All dates and quotes below are fixtures for the marketing prototype only.
 const releases={
   SCRM:[
@@ -4354,8 +4783,9 @@ const releases={
     ['1.0','8 月 15 日','WhatsApp 云端托管','支持一次登录、多端同步，运营可以查看关联会话。']
   ],
   POMS:[
+    ['1.3','12 月 24 日','AI 识图与空间拆分','拖入图纸后自动识别并命名空间，支持手动调整分界线和空间名称。'],
     ['1.2','12 月 18 日','从 PI 到下单表','先生成 PI，再关联 CRM 商机、核对明细，生成下单表。'],
-    ['1.1','11 月 20 日','SM 选填报价','按需核定柜体、五金和台面用量，更新项目总价。'],
+    ['1.1','11 月 20 日','SM 结构化报价','按需核定柜体、五金和台面用量，更新项目总价。'],
     ['1.0','10 月 16 日','PM 按图快速报价','对照参考图调整柜长和材料，关联台面、五金和项目总价一起更新。']
   ],
   CRM:[
@@ -4368,16 +4798,16 @@ const releases={
 // The same people, reviews and current selections stay in place across products.
 const sharedChoice={creator:0,review:0}
 const creators=[
-  ['销售','一线销售','让图册留在对话里','客户要资料时，销售最清楚找文件要花多少时间。把常用图册放在会话旁，选好就能发。','SCRM','pm','materials'],
-  ['运营','渠道运营','让线索质量看得见','运营同事把每周复盘的两个问题带进看板。哪个渠道询盘更多，哪个渠道带来的有效客户更多？','SCRM','operations','quality'],
-  ['设计','产品设计','让交接更有条理','把反复询问的客户需求收拢到同一份档案。换一位同事跟进，也能看到上一轮沟通。','CRM','client'],
-  ['研发','工程研发','让报价跟着尺寸变化','项目销售提出，客户临时改柜长时，台面和五金也得重新算。我们让这些用量随柜长更新，SM 还可以单独核定。','POMS','smquote','hardware']
+  ['销售','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
+  ['运营','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
+  ['研发','Vincent 创客','AI 机器人','Vincent 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
+  ['设计','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
 ]
 const reviews=[
-  ['老板','海外事业部负责人','以前周会先花半小时对数。现在大家打开同一张看板，直接讨论哪个渠道值得加投入。','SCRM','operations','channels'],
-  ['研发','项目销售经理','客户把客房数从 100 间改成 120 间，我只改了一个数字，同事就能核对整份报价。','CRM','quote'],
-  ['设计','订单专员','厨房和衣帽间用两套颜色。现在按空间选好色卡，工厂收到一张表就能逐项核对。','POMS','documents','sheet'],
-  ['女','海外销售顾问','客户上一句还在问有没有英文图册，下一句我就能把资料发过去。整个过程都没离开对话。','SCRM','pm','materials']
+  ['女','海外销售顾问','SCRM','客户刚问有没有英文图册，我就在对话旁边找到了。点开确认封面，直接发给他。'],
+  ['老板','渠道运营经理','SCRM','这周询盘最多的渠道，立项却不多。有了这张看板，开会时我们就知道该从哪里查起。'],
+  ['研发','项目销售经理','CRM','同事休假，我接手他的项目。打开客户档案就能看到上次谈到哪儿，接着跟客户确认交期就行。'],
+  ['设计','订单专员','POMS','厨房和衣帽间选了两种颜色。现在下单表里按空间列好色号，我和工厂核对起来方便多了。']
 ]
 function sectionLabel(prod,scene){
   const field=prod==='SCRM'&&boardViews.find(([id])=>id===scene)
@@ -4394,14 +4824,15 @@ function platformDownload(platform,name){
 }
 function releaseSection(){
   const history=releases[product]
-  return `<section class="release-zone" id="download" data-chapter="updates">
-    <div class="wrap drop-grid">
-      <div class="install">
+  const desktop=product==='SCRM'
+  return `<section class="release-zone" ${desktop?'id="download"':''} data-chapter="updates">
+    <div class="wrap ${desktop?'drop-grid':'history-only'}">
+      ${desktop?`<div class="install">
         <div class="app-piece">${brand(64)}</div>
         <h2>下载 ${product}</h2>
         <div class="platforms">${platformDownload('macos','macOS')}${platformDownload('windows','Windows')}</div>
         <p>版本号 ${history[0][0]}</p>
-      </div>
+      </div>`:''}
       <section id="updates" aria-labelledby="version-title">
         <div class="version-head"><h2 id="version-title">${product} 迭代历史</h2><span>模拟记录</span></div>
         <ol class="version-list">${history.map(([v,date,title,body])=>`<li class="log">
@@ -4413,25 +4844,27 @@ function releaseSection(){
   </section>`
 }
 function extraSections(){
-  return `<section class="co-build wrap" id="team" data-chapter="team">
-    <div class="section-heading"><div class="eyebrow">${icon('users-round',18)}共创团队</div><h2>一起用，也一起造。</h2></div>
-    <div class="people">
-      ${creators.map(([portrait,name],i)=>`<button type="button" aria-pressed="${i===sharedChoice.creator}" data-role="${i}">${avatar(portrait,68)}<span>${name}</span></button>`).join('')}
-    </div>
-    <div class="maker-detail" aria-live="polite"></div>
-  </section>
-  <section class="reviews" id="reviews" data-chapter="reviews">
-    <div class="wrap review-grid">
-      <div class="section-heading"><div class="eyebrow">${icon('message-circle-more',18)}用户好评</div><h2>听听他们怎么说。</h2><small>人物与评价均为模拟示例</small></div>
-      <div class="quotes"><div id="review-text" aria-live="polite"></div>
-        <div class="review-ctrl"><span id="review-num"></span><button class="arrowbtn" data-shift="-1" aria-label="上一条好评">${icon('arrow-left',17)}</button><button class="arrowbtn" data-shift="1" aria-label="下一条好评">${icon('arrow-right',17)}</button></div>
+  return `<div class="community wrap">
+    <section class="co-build" id="team" data-chapter="team" aria-labelledby="team-heading">
+      <h2 id="team-heading">共创团队</h2>
+      <div class="people" role="group" aria-label="选择共创团队">
+        ${creators.map(([portrait,name],i)=>`<button type="button" aria-pressed="${i===sharedChoice.creator}" aria-controls="maker-story" data-role="${i}">${avatar(portrait,56)}<span>${name}</span></button>`).join('')}
       </div>
-    </div>
-  </section>`
+      <div id="maker-story" class="maker-detail" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <section id="reviews" class="reviews" data-chapter="reviews" aria-labelledby="reviews-heading">
+      <div class="review-heading">
+        <h2 id="reviews-heading">用户评价</h2>
+        <div id="review-num" aria-hidden="true"></div>
+      </div>
+      <div id="review-text" aria-live="off"></div>
+    </section>
+    <small class="community-note">共创故事和用户评价为示例</small>
+  </div>`
 }
 function footerHtml(){
   return `<div class="wrap"><div class="foothome"><a class="logo" href="#" data-go="home">${brand(28)}营销 OS</a>
-  <nav aria-label="底部导航"><button data-app="SCRM">SCRM</button><button data-app="CRM">CRM</button><button data-app="POMS">POMS</button><button data-go="download">下载应用</button><button data-go="updates">迭代历史</button><button data-go="team">共创团队</button><button data-go="reviews">用户好评</button></nav>
+  <nav aria-label="底部导航"><button data-app="SCRM">SCRM</button><button data-app="CRM">CRM</button><button data-app="POMS">POMS</button>${product==='SCRM'?'<button data-go="download">下载应用</button>':''}<button data-go="updates">迭代历史</button><button data-go="team">共创团队</button><button data-go="reviews">用户评价</button></nav>
   <button class="arrowbtn" aria-label="回到顶部" data-go="home">${icon('arrow-up',18)}</button></div>
   <div class="legal"><span>© 2026 营销 OS</span><span>designed by 出海找我团队</span></div></div>`
 }
@@ -4459,21 +4892,53 @@ function wireSections(){
   }
   makers.forEach((el,i)=>el.onclick=()=>role(i))
   role(sharedChoice.creator)
-  function show(index){
-    sharedChoice.review=index
-    const [portrait,name,quote,prod,scene,point]=reviews[index]
-    const box=$('#review-text')
-    box.innerHTML=`<blockquote>“${quote}”</blockquote><div class="byline">${avatar(portrait,44)}<span>${name}<a></a></span></div>`
-    featureLink(box,prod,scene,point)
-    $('#review-num').textContent=`0${index+1} / 0${reviews.length}`
+
+  const box=$('#review-text'),progress=$('#review-num')
+  const cycle=6800
+  let timer,observer,disposed=false,visible=typeof IntersectionObserver==='undefined'
+  function quote([portrait,name,app,text]){
+    return `<figure><blockquote>“${text}”</blockquote>
+      <figcaption class="byline">${avatar(portrait,34)}${name}<span>${app}</span></figcaption></figure>`
   }
-  $$('[data-shift]').forEach(b=>b.onclick=()=>show((sharedChoice.review+Number(b.dataset.shift)+reviews.length)%reviews.length))
-  show(sharedChoice.review)
+  function drawReviews(){
+    if(disposed)return
+    if(timer!==undefined){clearTimeout(timer);timer=undefined}
+    progress.hidden=motionOff.matches
+    if(motionOff.matches){
+      box.innerHTML=reviews.map(quote).join('')
+      return
+    }
+    const current=sharedChoice.review
+    const running=visible&&!document.hidden
+    box.innerHTML=quote(reviews[current])
+    progress.innerHTML=reviews.map((_,i)=>`<i class="${i<current?'read':i===current&&running?'reading':''}" style="--cycle:${cycle}ms"></i>`).join('')
+    if(running)timer=setTimeout(()=>{
+      sharedChoice.review=(current+1)%reviews.length
+      drawReviews()
+    },cycle)
+  }
+  if(!visible){
+    observer=new IntersectionObserver(([entry])=>{
+      const next=entry.intersectionRatio>=.3
+      if(visible!==next){visible=next;drawReviews()}
+    },{threshold:.3})
+    observer.observe($('#reviews'))
+  }
+  document.addEventListener('visibilitychange',drawReviews)
+  motionOff.addEventListener?.('change',drawReviews)
+  cleanups.push(()=>{
+    disposed=true
+    if(timer!==undefined)clearTimeout(timer)
+    observer?.disconnect()
+    document.removeEventListener('visibilitychange',drawReviews)
+    motionOff.removeEventListener?.('change',drawReviews)
+  })
+  drawReviews()
 }
 
 const products={
   SCRM:[
-    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'敬城集团 George Group',line:'一站式营销工具',tone:'#2768ef',loop:true,
+    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',loop:true,
      desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
      hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
@@ -4493,10 +4958,16 @@ const products={
              ['dashboard','chart-column','业绩看板','查看 PM 和 SM 排名及业绩分布']]}
   ],
   POMS:[
+    {id:'poms-intro',label:'POMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',loop:true,
+     desc:'POMS 识别图纸，PM 按空间快速报价。<br>SM 核对用料，确认后生成 PI 和下单表。',
+     hint:'从一张图纸开始，查看同一个项目如何完成报价、核价和下单。'},
+    {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',loop:true,
+     points:[['import','scan-search','拖入客户图纸，AI 识别户型'],['split','layers','自动划分空间，逐一命名'],['adjust','pencil','手动调整分界线和空间名称']],
+     hint:'拖入示例图纸，查看 AI 分区和命名。拖动分界线或修改名称，调整识别结果。'},
     {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材，',line:'快速报价。',tone:'#2768ef',loop:true,
      points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全屋报价，复杂需求交给 SM 核价']],
      hint:'调整柜长和饰面，查看项目总价。复杂项目可由 SM 继续选填。'},
-    {id:'smquote',label:'SM 选填报价',glyph:'list-filter',title:'复杂定制，',line:'SM 按需选填。',tone:'#1965de',loop:true,
+    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制，',line:'SM 结构化报价。',tone:'#1965de',loop:true,
      points:[['cabinet','box','按柜体选材料，支持公式计价和一口价'],['hardware','check-circle','选配五金，核定数量和档次'],['countertop','layers','选填台面材质和用量，更新报价']],
      hint:'分别选填柜体、五金和台面，观察核价明细与总额的变化。'},
     {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价，',line:'从 PI 到下单表。',tone:'#068572',loop:true,
@@ -4504,6 +4975,9 @@ const products={
      hint:'先生成 PI，再关联 CRM 商机，核对后生成下单表。两份样表均可导出。'}
   ],
   CRM:[
+    {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与商机管理',tone:'#2768ef',loop:true,
+     desc:'用 CRM 分配线索、建立档案、跟进商机。<br>从首次询盘到报价，团队随时掌握项目进展。',
+     hint:'查看一条酒店询盘如何分配给销售、建档、推进商机并生成报价。'},
     {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索，',line:'都有人跟进。',desc:'从询盘分配、客户建档到商机报价，让团队在一处接力，随时看清每笔生意的进展。',tone:'#2c67ff',hint:'选中一条询盘，切换负责人，确认分配。'},
     {id:'client',label:'客户档案',glyph:'contact-round',title:'见客户前，',line:'先看这一页。',desc:'从联系方式到项目需求，关键信息集中呈现。补充最新的跟进记录，下一位同事也能迅速接上。',tone:'#3264da',hint:'点击「记录跟进」，修改内容后保存。'},
     {id:'pipeline',label:'商机推进',glyph:'columns-3',title:'每个项目，',line:'都有下一步。',desc:'从需求确认到方案沟通，再到项目报价。移动一张商机卡，就能让团队看到进展。',tone:'#7652ed',hint:'拖动商机卡片或点击阶段，查看跟进状态变化。'},
@@ -4542,10 +5016,10 @@ function topbar(){
   <a class="logo" href="#${product.toLowerCase()}" data-go="home">${brand()}营销 OS</a>
   <nav class="app-nav" aria-label="切换产品">${apps.map(p=>`<button class="switch-app" data-app="${p}" aria-pressed="${product===p}">${p}</button>`).join('')}</nav>
   <nav id="top-menu" aria-label="官网栏目">
+    <a href="#${product.toLowerCase()}/updates" data-go="updates">迭代历史</a>
     <a href="#${product.toLowerCase()}/team" data-go="team">共创团队</a>
-    <a href="#${product.toLowerCase()}/reviews" data-go="reviews">用户好评</a>
   </nav>
-  <button class="button black nav-down" data-go="download" aria-label="下载应用">${icon('download',16)}<span>下载应用</span></button>
+  ${product==='SCRM'?`<button class="button black nav-down" data-go="download" aria-label="下载应用">${icon('download',16)}<span>下载应用</span></button>`:''}
   <button id="hamburger" aria-label="展开导航" aria-controls="top-menu" aria-expanded="false" data-action="menu">${icon('menu',22)}</button>
   </div>`
 }
@@ -4570,12 +5044,11 @@ function hero(f){
   ${dotscape()}
   <div class="wrap grid-section hero-body">
     <div class="copy intro-copy">
-      <button data-go="updates" class="release-tag"><i></i>${product} ${releases[product][0][0]} <span></span> 版本更新 ${icon('chevron-right',14)}</button>
-      <h1>${f.title}<br><span>${f.line}</span></h1>
+      <h1><span>${f.title}</span><br>${f.line}</h1>
       ${featureCopy(f)}
       <div class="hero-actions">
-        <button class="button black" data-go="download">${icon('download',18)}下载 ${product}</button>
-        <button class="button light" data-go="${current()[1].id}">了解功能 ${icon('arrow-down',16)}</button>
+        ${product==='SCRM'?`<button class="button black" data-go="download">${icon('download',18)}下载 SCRM</button>`:''}
+        <button class="button ${product==='SCRM'?'light':'black'}" data-go="${current()[1].id}">了解功能 ${icon('arrow-down',16)}</button>
       </div>
     </div>
     ${stage(f)}
@@ -4591,20 +5064,20 @@ function chapter(f,i){
    </div></section>`
 }
 function chapters(){
-  const items=current().slice(product==='SCRM'?1:0)
-  items.push({id:'updates',label:'迭代历史',glyph:'history'})
+  const items=current().slice(1)
   const links=items.map(f=>`<a href="#${product.toLowerCase()}/${f.id}" data-go="${f.id}" data-jump="${f.id}">${icon(f.glyph,20)}<span>${f.navLabel||f.label}</span></a>`).join('')
   return `<nav class="jump" aria-label="${product} 功能导航"><div class="wrap jump-wrap">${links}</div></nav>`
 }
 function productTour(){
   const sections=current().slice(1).map((f,i)=>chapter(f,i+1)).join('')
-  return `<div class="tour" data-tour="${product}">${chapters()}${sections}${releaseSection()}</div>`
+  return `<div class="tour" data-tour="${product}">${chapters()}${sections}</div>${releaseSection()}`
 }
 function mountStage(el,inPop=false,callbacks={}){
   const screen=$('.demo-screen',el),fit=$('.demo-fit',el)
   const name=el.dataset.stage
   const feature=findScene(name)
-  const mount=product==='POMS'?mountPOMS:product==='CRM'?mountCRM:name==='data'?mountBoards:name==='rep'?mountRep:mountChat
+  const special={drawing:mountDrawing,'poms-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
+  const mount=special[name]||{POMS:mountPOMS,CRM:mountCRM,SCRM:mountChat}[product]
   const points=inPop?[]:$$('[data-point]',el.closest('[data-chapter]'))
   const marker=name==='pm'&&!inPop?$('.pm-highlight',el.closest('[data-chapter]')):null
   let selectedView,progress,slide
@@ -4658,7 +5131,7 @@ function mountStage(el,inPop=false,callbacks={}){
   }
   const panel=mount(screen,name,{
     autoplay:false,inPop,onView,onSegment,onStep:callbacks.onStep,
-    startDraft:Boolean(marker)&&!motionOff.matches,
+    startDraft:(Boolean(marker)||name==='drawing'&&!inPop)&&!motionOff.matches,
     onFinish(){
       update(false,true);callbacks.onFinish?.()
       if(!inPop&&(feature.loop||name===current()[0].id)&&!hasInteracted&&!motionOff.matches){
@@ -4683,6 +5156,8 @@ function mountStage(el,inPop=false,callbacks={}){
       // Choosing a chapter starts its clip, then continues through the rest.
       hasInteracted=false;seen=true;autoResume=false
       play(key)
+    }else if(name==='drawing'&&!inPop&&!motionOff.matches&&key!=='adjust'){
+      interact();play(key)
     }else if((name==='rep'&&key==='assign')||(name==='copilot'&&['summary','research','value'].includes(key))){
       interact();play(key)
     }else panel.jump?.(key)
@@ -4776,7 +5251,7 @@ function setAnchor(name){
   if(active===name)return
   active=name
   $$('[data-jump]').forEach(b=>{if(name===b.dataset.jump)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
-  $$('#top-menu a').forEach(b=>b.classList.toggle('current',b.dataset.go===name))
+  $$('#top-menu a').forEach(b=>b.classList.toggle('current',b.dataset.go===(name==='reviews'?'team':name)))
 }
 function scrollSpy(){
   const trigger=Math.max(innerHeight*.43,$('#top').offsetHeight+$('.jump').offsetHeight+12)
@@ -4788,16 +5263,17 @@ function scrollSpy(){
 }
 function navigate(id,instant=false,write=true){
   closeMenu()
-  const name=id==='home'?current()[0].id:id
+  const name=id==='home'?current()[0].id:id==='download'&&product!=='SCRM'?'updates':id
   // Existing bookmarks still resolve to the corresponding image in the one board.
-  const el=document.getElementById(isData(name)?'data':name)
+  const target=document.getElementById(isData(name)?'data':name)
+  const el=name==='updates'&&innerWidth>880?target?.closest('.release-zone'):target
   if(!el)return
   if(isData(name)||name==='data')instances.find(c=>c.name==='data')?.jump(isData(name)?name:'projects')
   if(write){
     const loc='#'+product.toLowerCase()+(name===current()[0].id?'':'/'+name)
     if(location.hash!==loc)history.pushState(null,'',loc)
   }
-  const gap=$('#top').offsetHeight+(el.closest('.tour')?$('.jump').offsetHeight:0)+(name==='updates'?22:0)
+  const gap=$('#top').offsetHeight+(el.closest('.tour')?$('.jump').offsetHeight:0)+(name==='updates'&&innerWidth<=880?22:0)
   const dest=name===current()[0].id?0:Math.max(0,scrollY+el.getBoundingClientRect().top-gap+1)
   window.scrollTo({top:dest,behavior:instant||motionOff.matches?'instant':'smooth'})
 }
