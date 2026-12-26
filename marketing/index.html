@@ -90,7 +90,7 @@ svg{display:block;flex-shrink:0}
 .halo div{background:radial-gradient(ellipse 40% 40% at 61% 55%,#89acff69,transparent 99%),radial-gradient(ellipse 42% 45% at 61% 51%,#c6d7ff9c,transparent),radial-gradient(ellipse 38% 34% at 76% 43%,#dbd3ffac,transparent)}
 .halo svg{opacity:.6;mask-image:radial-gradient(ellipse 53% 49% at 56% 52%,#000 19%,#0008 66%,transparent 95%)}
 .grid-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:3.2%;align-items:center;min-height:clamp(570px,46vw,690px);padding-block:68px}
-.hero-body{min-height:clamp(545px,min(49vw,72svh),750px);padding-block:clamp(46px,min(6.3vw,9svh),112px) clamp(46px,min(5.8vw,8svh),106px)}
+.hero-body{min-height:clamp(545px,min(49vw,72svh),750px);padding-block:clamp(34px,min(4.7vw,6.1svh),88px) clamp(36px,min(4.3vw,5.8svh),84px)}
 .copy{position:relative;z-index:2}
 .copy h1{font-weight:650;font-size:min(4.4vw,64px);line-height:1.16;letter-spacing:-.05em;white-space:nowrap;margin:0 0 22px -.04em}
 /* The clipped gradient needs space for the final p beyond the tight tracking. */
@@ -110,8 +110,14 @@ svg{display:block;flex-shrink:0}
 .demo-fit{width:100%;aspect-ratio:680/460;position:relative}
 .demo-screen{width:680px;height:460px;position:absolute;left:0;top:0;transform-origin:0 0;font-size:14px;text-align:left;letter-spacing:normal;line-height:1.5;font-weight:400;user-select:none}
 .demo-screen input,.demo-screen textarea{user-select:text}
+/* The first screen reserves a full row for the clickable status, including in the enlarged demo. */
+.demo-stage:is([data-stage=overview],[data-stage$="-intro"]) .demo-fit{aspect-ratio:680/506}
+.demo-stage:is([data-stage=overview],[data-stage$="-intro"]) .demo-screen{height:506px}
+.demo-screen :is(.journey,.sc-host:has(>.sc-synced)){
+  display:grid;grid-template-rows:minmax(0,1fr) auto;row-gap:18px;padding:6px 12px 4px
+}
 .stage-tools{position:absolute;right:2%;bottom:-21px;justify-content:flex-end;gap:6px;transition:opacity .22s;opacity:0}
-.intro .stage-tools{bottom:-5px}
+.intro .stage-tools{bottom:14px}
 .demo-stage:hover .stage-tools,.demo-stage:focus-within .stage-tools{opacity:1}
 .stage-tools button{width:32px;height:32px;color:#737c91;display:grid;place-items:center;background:#ffffffdf;border:1px solid #e1e6ef;border-radius:50%;box-shadow:0 3px 10px #252b4009}
 .stage-tools button:hover{background:#f2f6ff;color:#295fe9}
@@ -238,7 +244,6 @@ dialog[open]{animation:enter-pop .25s ease}
 .points button[aria-pressed=true],.points button:hover{color:#192947;font-weight:500}
 .points button:is([aria-pressed=true],:hover) .glyph{color:var(--tone,#2864f5);opacity:1}
 .intro-copy:has(.points) .hero-actions{margin-top:26px}
-.intro:has(.sc-host) .stage-tools{bottom:-24px}
 @media(min-width:881px){.scene-rep .points button{letter-spacing:-.015em}.hero-body:has(.points){padding-block:clamp(36px,min(5.4vw,7.7svh),88px)}}
 @media(max-width:880px){.points{margin:0 auto;width:fit-content;gap:2px}.points button{font-size:15px}.intro:has(.sc-host) .stage-tools{bottom:-29px}}
 @media(max-width:600px){.points button{font-size:clamp(12px,3.35vw,15px);gap:7px}.points button span{text-wrap:pretty}.points .glyph:first-child{width:15px}.points .glyph:last-child{margin-left:-4px}.intro-copy:has(.points) .hero-actions{margin-top:19px}.hero-body:has(.points){padding-top:33px;gap:27px}#overview .hero-actions .button{padding-inline:13px}}
@@ -282,10 +287,9 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 
 @media(max-width:600px){
-#overview .demo-fit{aspect-ratio:512/460}
+#overview .demo-fit{aspect-ratio:512/506}
 #overview .demo-screen{width:512px}
 #overview .sc-tour :is(.sc-accounts,.sc-brief-list){display:none}
-#overview .sc-briefnote{left:14px}
 .intro .hero-body{padding-top:33px;gap:26px}
 }
 
@@ -368,7 +372,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-host button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .sc-host input{font:inherit;outline:none;color:inherit}
 .sc-window{position:absolute;inset:14px 12px;background:white;box-shadow:0 24px 44px -19px #213e7438,0 5px 15px -6px #28426018;border-radius:17px;border:1px solid #dce2ec;overflow:hidden}
-.sc-main{inset:6px 12px 42px;box-shadow:0 27px 56px -21px #263f8150,0 2px 12px #2234500c}
+.sc-main{position:relative;inset:auto;min-height:0;box-shadow:0 27px 56px -21px #263f8150,0 2px 12px #2234500c}
 .sc-appbar,.sc-room-title,.sc-side-head,.sc-client,.sc-record,.sc-pair,.sc-sources,.sc-workhead,.sc-askbox,.sc-thread-tabs{display:flex;align-items:center;gap:9px}
 .sc-appbar{height:40px;padding:0 11px 0 13px;font-size:13px;border-bottom:1px solid var(--br);color:#63718a;background:linear-gradient(#fff,#fcfdff)}
 .sc-appbar b{color:#29384d}
@@ -436,7 +440,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-tight .sc-threads{padding:16px 12px;gap:12px}
 .sc-tight .sc-bubble{font-size:13px}
 .sc-tight .sc-message>div{max-width:89%}
-.sc-synced{position:absolute;bottom:0;left:37px;padding:12px 17px;width:292px;box-shadow:0 18px 32px -10px #2034594f,0 3px 9px #182b4e0d;border:1px solid #dce3ed;border-radius:15px;background:white;text-align:left;color:#253452}
+.sc-synced{justify-self:center;padding:12px 17px;width:292px;box-shadow:0 11px 24px -10px #20345938,0 3px 9px #182b4e0d;border:1px solid #dce3ed;border-radius:15px;background:white;text-align:left;color:#253452}
 .sc-host .sc-synced{gap:9px}
 .sc-synced>svg{color:#6c8099}
 .sc-synced>span{flex:1}
@@ -445,7 +449,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-side{width:257px;display:flex;flex-direction:column;border-left:1px solid var(--br);background:#fbfcfe}
 .sc-side-head,.sc-workhead{font-weight:600;font-size:14px;min-height:44px;background:white;border-bottom:1px solid var(--br);padding:0 12px}
 .sc-side-head>svg{color:#7889a1}
-.sc-tabline,.sc-group,.sc-filerow,.sc-dock,.sc-doc-tip{display:flex;align-items:center;gap:7px}
+.sc-tabline,.sc-group,.sc-filerow{display:flex;align-items:center;gap:7px}
 .sc-tabline{background:#fff;border-bottom:1px solid var(--br);justify-content:space-around;height:38px;color:#59687c;font-size:12.5px}
 .sc-tabline b{height:100%;display:flex;align-items:center;border-bottom:2px solid var(--sc);color:var(--sc)}
 .sc-group{margin:12px 9px 0;padding:8px 9px;border:1px solid var(--br);border-radius:8px 8px 0 0;background:#ecf3ff}
@@ -454,13 +458,17 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-filerow.picked{background:#f0fcf7}
 .sc-filerow.picked .sc-senddoc{background:#def7eb;color:#078054}
 .sc-thumb,.sc-attachment{display:flex;align-items:center;text-align:left;gap:7px}
-.sc-thumb{flex:1;justify-content:flex-start!important}
+.sc-docs{width:280px}
+.sc-docs .sc-group{margin-top:18px;padding:11px}
+.sc-docs .sc-group small{margin-left:auto}
+.sc-docs .sc-filerow{min-height:80px;padding:12px 9px}
+.sc-docs .sc-filerow:last-child{border-radius:0 0 8px 8px}
+.sc-thumb{flex:1;gap:10px}
+.sc-docs .sc-thumb img{width:55px;height:48px}
 .sc-thumb img,.sc-attachment img{width:38px;height:34px;flex:none;border-radius:6px;object-fit:cover}
 .sc-thumb span{font-size:12px;font-weight:500}
 .sc-thumb small,.sc-attachment small{margin:3px 0 0;font-size:10.8px}
 .sc-attachment small{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.sc-doc-tip{font-size:11px;color:var(--muted);margin:15px auto}
-.sc-dock{margin-top:auto;border-top:1px solid var(--br);justify-content:space-evenly;background:#fff;min-height:44px;color:#325eaa;font-size:12px}
 .sc-king{width:263px;background:#f6f8fd}
 .sc-tabs{display:flex;gap:7px;padding:10px}
 .sc-tabs button{font-size:12px;border-radius:7px;flex:1;min-height:32px;background:#e5f1ff;color:#264e92;font-weight:540}
@@ -487,7 +495,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-case p{margin:3px 0;color:#73829a;font-size:12px}
 .sc-solid,.sc-host .sc-solid:hover{background:#2159c9;padding:7px 11px;color:white;border-radius:7px;font-size:12.5px}
 .sc-host .sc-solid:hover{background:#1347ae}
-.sc-dim,.sc-overlay{position:absolute;inset:0;z-index:2;background:#192c4b38}
+.sc-dim{position:absolute;inset:0;z-index:2;background:#192c4b38}
 .sc-intake{position:absolute;top:0;right:0;bottom:0;z-index:3;background:#f4f7fb;box-shadow:-6px 0 30px #1b314219;width:322px;display:flex;flex-direction:column}
 .sc-intake-form{margin:10px;background:white;border:1px solid var(--br);border-radius:11px;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}
 .sc-intake-form b{grid-column:1/-1;border-left:3px solid var(--sc);padding-left:7px}
@@ -495,7 +503,6 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-intake-form label>*{display:block;overflow:hidden;white-space:nowrap;border:1px solid var(--br);border-radius:6px;background:#f9fbfd;color:#596b83;padding:6px 7px;margin-top:4px;width:100%;text-overflow:ellipsis}
 .sc-intake label input{background:white;color:#273951;border-color:#8aacf8}
 .sc-submit,.sc-transfoot{display:flex;align-items:center;justify-content:flex-end;border-top:1px solid var(--br);margin-top:auto;gap:12px;padding:10px 15px;background:white}
-.sc-overlay{display:grid;place-items:center}
 /* The cloud chapter is a static picture, switched only by the page outside it. */
 .sc-still{pointer-events:none;user-select:none}
 .sc-still *{animation:none!important;transition:none!important}
@@ -532,15 +539,11 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-code small{color:#61728c}
 .sc-matrix{display:grid;place-items:center;color:#16355c}
 .sc-matrix>svg{grid-area:1/1}
-.sc-photo .sc-x{position:absolute;background:white}
-.sc-photo{position:relative;display:flex;align-items:center;border-radius:17px;background:white;box-shadow:0 16px 33px #0b22462e;width:310px;flex-direction:column;padding:14px;gap:12px}
-.sc-photo .sc-x{right:21px;top:21px}
-.sc-photo img{width:100%;height:160px;border-radius:9px;object-fit:cover}
 .sc-feedback{position:absolute;bottom:57px;left:50%;transform:translateX(-50%);padding:8px 14px;color:white;background:#1d2d47ed;border-radius:22px;z-index:6;font-size:12px}
 .sc-hand{pointer-events:none;position:absolute;z-index:8;opacity:0;transform:translate(-3px,-4px);filter:drop-shadow(1px 2px 2px #192a4126)}
 .sc-hand.sc-show{opacity:1;animation:sc-pre calc(.52s / var(--demo-speed,1)) ease-out}
 .sc-lit{outline:2px solid #5688ffe6;outline-offset:2px}
-.sc-fresh,.sc-report,.sc-synced,.sc-overlay{animation:sc-lift calc(.3s / var(--demo-speed,1)) ease-out}
+.sc-fresh,.sc-report,.sc-synced{animation:sc-lift calc(.3s / var(--demo-speed,1)) ease-out}
 .sc-intake,.sc-read+.sc-king{animation:sc-draw calc(.38s / var(--demo-speed,1)) ease-out}
 @keyframes sc-lift{from{translate:0 6px;opacity:.73}}
 @keyframes sc-pre{from{translate:-22px -14px;opacity:0}}
@@ -598,7 +601,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .ov-rating.graded{border:1px solid #f7dfaf;background:linear-gradient(105deg,#fff2ce,#fff9e9);color:#9d5a07}
 .ov-rating.graded strong{font-size:15px}
 .ov-panel .sc-fadebtn{min-height:34px}
-.sc-host .sc-briefnote{width:258px;left:52px;gap:12px;justify-content:flex-start}
+.sc-host .sc-briefnote{width:276px;gap:12px;justify-content:flex-start}
 .sc-briefnote i{background:#e8efff;color:var(--sc)}
 .sc-briefnote span{text-align:left}
 .sc-briefnote span,.sc-briefnote i{animation:sc-lift calc(.28s / var(--demo-speed,1)) ease-out both}
@@ -645,7 +648,6 @@ dialog[open]{animation:enter-pop .25s ease}
 .tx-settings small,.tx-settings label{font-size:11.5px;color:#637692;display:block;margin:7px 0 4px}
 .tx-chips span{color:#2f578a;background:#eef5fe;padding:4px 7px;font-size:11.5px;border-radius:5px}
 .tx-settings select{display:block;width:100%;padding:5px;margin:4px 0 9px;border-radius:6px;border:1px solid #dce3ef;color:#273957;background:white;font:inherit}
-.tx-settings>.sc-fadebtn{background:#fff;margin:0 10px;width:calc(100% - 20px);padding-block:8px}
 @keyframes sc-reveal{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .sc-follow section,.sc-track{border:1px solid #ffe3ad;background:#fff8ea;border-radius:9px;color:#98611b;padding:12px;margin:0 12px}
 .sc-follow section svg{display:inline;vertical-align:middle;margin-right:5px}
@@ -1672,7 +1674,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .dr-host[data-play=manual] *{animation:none!important}
 
 .journey{position:relative;width:100%;height:100%;color:#1d2c44;font-size:14px;font-variant-numeric:tabular-nums;--jr-muted:#76859b;--jr-border:#e5ebf3}
-.jr-window{position:absolute;inset:8px 13px 42px;background:#fff;border-radius:18px;border:1px solid #dbe3f1;box-shadow:0 24px 58px -18px #1e428228,0 3px 12px #304c7810}
+.jr-window{min-height:0;background:#fff;border-radius:18px;border:1px solid #dbe3f1;box-shadow:0 24px 58px -18px #1e428228,0 3px 12px #304c7810}
 .jr-bar,.jr-top,.jr-steps,.jr-steps button,.jr-note,.jr-line,.jr-event,.jr-room,.jr-person,.jr-bar small,.jr-summary strong{display:flex;align-items:center}
 .jr-bar{height:51px;gap:10px;color:#64748b;padding:0 17px;background:linear-gradient(180deg,#fff,#fbfcff);border-bottom:1px solid var(--jr-border);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .jr-bar b{font-size:15px;color:#233048}
@@ -1714,7 +1716,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .jr-summary .jr-line{min-height:39px;font-size:14px;animation:jr-up calc(.38s / var(--demo-speed,1)) ease-out}
 .jr-summary .jr-line:last-child{margin-top:7px;min-height:47px;border-top:1px solid #dce5f1}
 .jr-summary .jr-line:last-child b{color:#1c63ec;font-size:17px}
-.jr-note{position:absolute;bottom:4px;left:45px;min-width:342px;gap:13px;text-align:left;padding:14px 18px;background:#fffffff7;border:1px solid #e3e9f1;border-radius:16px;box-shadow:0 16px 40px -10px #22386830,0 2px 7px #1c32600c}
+.jr-note{justify-self:center;min-width:342px;gap:13px;text-align:left;padding:14px 18px;background:#fffffff7;border:1px solid #e3e9f1;border-radius:16px;box-shadow:0 16px 40px -10px #22386830,0 2px 7px #1c32600c}
 .jr-note i{border-radius:12px;background:#edf4ff;animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
 .jr-note b{font-weight:610;font-size:15px}
 .jr-note span{animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
@@ -1958,7 +1960,7 @@ function mountChat(host,scene,options={}){
   const person=(c,size=27)=>`<span class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
   const cover=(item)=>`<img src="${photos[item.img]}" alt="${item.name}">`
   const close=(key='back')=>glyph(key,'返回会话','x','sc-x')
-  let view,who,acct,hasNew,showCn,sent,preview,filter,feedback,group,draft,customer,project,reply,provider,phase
+  let view,who,acct,hasNew,showCn,sent,filter,feedback,group,draft,customer,project,reply,provider,phase
   let overviewStep,lang,receiveOn,translateOn,confirming,trayClosed,followed,translated,aiState,typed,answers,drawer,linked,finished,backup
   let timer,playing=false,cursor,remaining,until,again=false
   if(scene==='cloud')return cloudImages()
@@ -2063,6 +2065,7 @@ function mountChat(host,scene,options={}){
       </div>`
   }
   function tools(){
+    if(scene==='pm'||['translate','materials','follow','customer','project','archive'].includes(view))return ''
     return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['review','会话管理','messages-square'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','value','advice'].includes(view)))?'selected':'')).join('')}</div>`
   }
   function message(copy,out=false,stamp='',cls=''){
@@ -2070,29 +2073,27 @@ function mountChat(host,scene,options={}){
   }
   function conversation(compact=false){
     const c=contacts[who],king=['summary','advice','research','value'].includes(view)
-    const file=sent>=0&&brochures[sent]
-    const text=group?'Please share the floor plan in this group.':c[3]
+    const file=view==='materials'&&sent>=0&&brochures[sent]
+    const follow=view==='follow'
+    const text=follow?'We have the final floor plan ready.':group?'Please share the floor plan in this group.':c[3]
     return `<div class="sc-room ${compact?'sc-tight':''}">
      <div class="sc-room-title">${person(c,30)}<div><b>${group?'酒店项目群':c[0]}</b><small>${c[1]} · ${c[2]}</small></div><span class="sc-push"></span>
-     ${button('agent','AI 托管 <i></i>','查看 AI 员工','sc-toggle')}${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
+     ${scene==='pm'?'':button('agent','AI 托管 <i></i>','查看 AI 员工','sc-toggle')}${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
      <div class="sc-threads">
        ${message(text+(showCn&&!group?`<div class="sc-translation">${c[4]}</div>`:''),false,compact?'':'今天 09:12')}
-       ${file?message(`<div class="sc-attachment">${cover(file)}<span>${file.name}<small>PDF · ${file.size} ${icon('check-check',12)}</small></span></div>`,true):message(reply?safeText(reply):c[5],true,'',reply?'sc-fresh':'')}
-       ${(hasNew||king)&&!file&&!showCn?message(king?planThumbnail():c[6],false,'','sc-fresh'):''}
+       ${follow?message('Thanks. What time works for a call to go over the details?',true):file?message(`<div class="sc-attachment">${cover(file)}<span>${file.name}<small>PDF · ${file.size} ${icon('check-check',12)}</small></span></div>`,true):message(reply?safeText(reply):c[5],true,'',reply?'sc-fresh':'')}
+       ${!follow&&(hasNew||king)&&!file&&!showCn?message(king?planThumbnail():c[6],false,'','sc-fresh'):''}
      </div>
-     <div class="sc-input">${glyph('materials','打开营销资料','plus')}${button('summary',star(15),'会话总结','sc-magic')}<input maxlength="100" aria-label="输入模拟消息" placeholder="输入消息" value="${safeText(draft)}">${glyph('reply','模拟发送','send-horizontal')}</div>
+     <div class="sc-input">${scene==='pm'||follow?`${icon('smile',16)}<small>输入消息</small>`:`${glyph('materials','打开营销资料','plus')}${button('summary',star(15),'会话总结','sc-magic')}<input maxlength="100" aria-label="输入模拟消息" placeholder="输入消息" value="${safeText(draft)}">${glyph('reply','模拟发送','send-horizontal')}`}</div>
     </div>`
   }
   function library(){
     return `<aside class="sc-side sc-docs">
       <div class="sc-side-head">${icon('panel-left',15)} 营销资料 <span class="sc-push"></span>${close()}</div>
-      <div class="sc-tabline"><b>营销资料</b>${button('quick','快捷回复')}</div>
       <div class="sc-group">${icon('folder-open',15)} 家具部 <small>3 条资料</small></div>
       ${brochures.map((f,i)=>`<div class="sc-filerow ${i===sent?'picked':''}">
-        ${button('preview-'+i,cover(f)+`<span>${f.name}<small>PDF · ${f.size}</small></span>`,'预览'+f.name,'sc-thumb')}
+        <div class="sc-thumb">${cover(f)}<span>${f.name}<small>PDF · ${f.size}</small></span></div>
         ${button('doc-'+i,sent===i?'已发':'发送','发送'+f.name,'sc-senddoc')}</div>`).join('')}
-      <div class="sc-doc-tip">${icon('eye',14)} 点击封面预览</div>
-      <div class="sc-dock">${button('translate',icon('languages',15)+' 翻译')}${button('customer',icon('user-plus',15)+' 建客户')}${button('project',icon('folder-plus',15)+' 建项目')}</div>
     </aside>`
   }
   function archive(){
@@ -2102,7 +2103,6 @@ function mountChat(host,scene,options={}){
       <div class="sc-tabline"><b>概览</b>${button('project','项目')}<span>动态</span><span>文件</span></div>
       <div class="sc-record">${customer?'已关联 CRM':'尚未关联 CRM'}${button(customer?'project':'customer',customer?'新建项目':'新建客户','','sc-solid')}</div>
       ${project?`<div class="sc-case">${icon('folder-open',16)} ${safeText(project)}<p>已立项 · PM 陈••</p></div>`:''}
-      <div class="sc-record">AI 销冠${button('research',icon('compass',14)+' 项目背调','','sc-fadebtn')}</div>
     </aside>`
   }
   function intake(){
@@ -2110,12 +2110,12 @@ function mountChat(host,scene,options={}){
     function field(title,val,edit=false){
       return `<label>${title}${edit?`<input aria-label="${title}" maxlength="24" value="${safeText(val)}">`:`<span>${safeText(val)}</span>`}</label>`
     }
-    return `<aside class="sc-intake"><div class="sc-side-head">${icon(pr?'folder-plus':'user-plus',16)} ${pr?'创建项目':'新建客户'}<span class="sc-push"></span>${close('archive')}</div>
+    return `<aside class="sc-intake"><div class="sc-side-head">${icon(pr?'folder-plus':'user-plus',16)} ${pr?'新建项目':'新建客户'}<span class="sc-push"></span>${close('archive')}</div>
      <div class="sc-intake-form"><b>基础信息</b>
      ${pr?field('客户',customer||c[0])+field('项目名称',project||c[1]+' · 酒店家具',true):field('客户名称',customer||c[0],true)+field('负责人','陈••')}
      ${field('国家 / 地区',c[1])}${pr?field('项目经理（PM）','陈••'):field('线索渠道','WhatsApp')}
      ${pr?'<b>项目信息</b>'+field('项目类型','商业空间')+field('交付周期','3 至 6 个月'):field('客户属性',c[2])+field('电话','+••• •• ••38')}
-     </div><div class="sc-submit">${button('archive','取消')}${pr?'':button('save','保存并关闭','','sc-fadebtn')}${button(pr?'create':'next',pr?'创建项目':'下一步','','sc-solid')}</div></aside>`
+     </div><div class="sc-submit">${button(pr?'create':'next',pr?'创建项目':'下一步','','sc-solid')}</div></aside>`
   }
 
   // The opening message already establishes product, region and drawing availability.
@@ -2198,7 +2198,7 @@ function mountChat(host,scene,options={}){
         ${contacts.map((item,n)=>button(['go-rep','go-pm','go-copilot','go-projects'][n],person(item,26)+`<span><b>${item[0]}</b><small>${[state.assigned?'已分配':'AI 接待中','已发图册','待跟进','图纸已更新'][n]}</small></span>`,'',!n?'selected':'')).join('')}</div>
         <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b><small>迪拜 · WhatsApp</small></div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
         <div class="ov-feed"><div class="ov-stream">${thread.map(inquiryMessage).join('')}</div></div>
-        <div class="sc-input">${glyph('go-pm','选发资料','plus')}${button('go-copilot',star(15),'AI 销冠','sc-magic')}<small>输入消息</small><span class="sc-push"></span>${glyph('go-pm','打开翻译确认','languages')}</div></div>
+        <div class="sc-input">${glyph('go-materials','打开营销资料','plus')}${button('go-copilot',star(15),'AI 销冠','sc-magic')}<small>输入消息</small><span class="sc-push"></span>${glyph('go-translate','打开翻译确认','languages')}</div></div>
         <aside class="sc-summarybar"><div class="sc-side-head"><i class="sc-chip">${star(14)}</i>AI 员工<span class="sc-push"></span><small>六要素</small></div>
         <div class="ov-panel">${leadPanel(state)}</div></aside>
       </div>
@@ -2235,7 +2235,7 @@ function mountChat(host,scene,options={}){
     const on=(key,title,enabled)=>button(key,title+'<i></i>',title,'tx-toggle '+(enabled?'is-on':''),enabled)
     const panel=confirming&&translateOn&&!translated&&!trayClosed
     return `<div class="tx-room sc-room">
-      <div class="sc-room-title">${person(c,30)}<b>${c[0]}</b><span class="sc-push"></span>${icon('phone',15)}${glyph('materials','选发营销资料','folder-open')}</div>
+      <div class="sc-room-title">${person(c,30)}<b>${c[0]}</b><span class="sc-push"></span>${icon('phone',15)}</div>
       <div class="tx-chat">
         <div class="tx-msg">Could you send me a room catalog?${receiveOn?'<small>能发一份客房图册吗？</small>':''}</div>
         <div class="tx-msg tx-out tx-paper">${cover(brochures[0])}<span>${icon('file-text',19)} Hotel rooms.pdf <small>8.6 MB</small></span></div>
@@ -2246,24 +2246,23 @@ function mountChat(host,scene,options={}){
         <div class="tx-label">${icon('languages',16)} 翻译确认<span class="sc-push"></span>${glyph('dismiss','关闭翻译确认','x')}</div>
         <div class="tx-choices">${['DeepSeek','GPT'].map((x,n)=>button('provider-'+n,`<b>${x}${n===provider?icon('check-circle',14):''}</b><span><i aria-hidden="true">译</i>${row[n+1]}</span><small>回译　${n?'这个项目由您负责吗？':'您是项目负责人吗？'}</small>`,x+' 译文',provider===n?'selected':'',provider===n)).join('')}</div>
       </div>`:''}
-      <div class="tx-write">${glyph('materials','查看营销资料','paperclip')}${icon('smile',16)}${button('retranslate',`<span>${translated?'再试一次翻译':'你是项目负责人吗？'}</span>`,'查看翻译确认','tx-draft')}
+      <div class="tx-write">${icon('smile',16)}${button('retranslate',`<span>${translated?'再试一次翻译':'你是项目负责人吗？'}</span>`,'查看翻译确认','tx-draft')}
       ${glyph('sendtext',panel?'发送选中译文':translated?'重新翻译':'发送消息','send-horizontal','tx-send')}</div>
     </div><aside class="tx-settings"><div class="sc-side-head">${icon('languages',16)} 翻译<span class="sc-push"></span>${close()}</div>
       <div>${on('receive','接收翻译',receiveOn)}<small>自动检测　→　中文</small></div>
       <div>${on('outgoing','发送翻译',translateOn)}<small>翻译线路</small><div class="tx-chips"><span>DeepSeek</span><span>GPT</span></div>
       <label>目标语言<select aria-label="翻译目标语言" ${translateOn?'':'disabled'}>${translations.map(([n],i)=>`<option value="${i}" ${lang===i?'selected':''}>${n}</option>`).join('')}</select></label>
       ${on('confirm','翻译确认',confirming)}</div>
-      ${button('materials',icon('folder-open',15)+' 选发资料','','sc-fadebtn')}
     </aside>`
   }
   function followup(){
     return `<aside class="sc-side sc-follow"><div class="sc-side-head">${icon('bell',16)} 客户跟进<span class="sc-push"></span>${close()}</div>
       <div class="sc-client">${person(contacts[who],32)} <b>${contacts[who][0]}</b><small>PM 陈••</small></div>
       <section class="${followed?'is-done':''}">${icon(followed?'check-circle':'clock',16)}<b>${followed?'已记录跟进':'公海预警'}</b>
-       <p>${followed?'已发送选型资料，等待客户确认。':'客户即将转入公海，请及时联系并记录进展。'}</p></section>
+       <p>${followed?'已更新跟进记录，下一步确认样板房方案。':'客户即将转入公海，请及时联系并记录进展。'}</p></section>
       <div class="sc-track"><b>跟进记录</b>
-      ${followed?'<p>今天　已联系客户<br><small>下一步 · 确认样板房方案</small></p>':''}
-      <p>上次　收到项目平面图</p></div>${button(followed?'materials':'contact',followed?'选发更多资料':'发送资料并记录跟进','','sc-solid')}
+      ${followed?'<p>今天　跟进样板房方案</p>':''}
+      <p>上次　收到项目平面图</p></div>${followed?'':button('contact','跟进','','sc-solid')}
     </aside>`
   }
   function reviewChat(){
@@ -2356,7 +2355,6 @@ function mountChat(host,scene,options={}){
     }
     if(view==='customer'||view==='project')main+=`<div class="sc-dim"></div>${intake()}`
     if(drawer)main+=association()
-    if(preview>=0)main+=`<div class="sc-overlay"><div class="sc-photo">${close('unpreview')}${cover(brochures[preview])}<b>${brochures[preview].name}</b>${button('doc-'+preview,'发送给 '+contacts[who][0],'','sc-solid')}</div></div>`
     root.innerHTML=`<div class="sc-window ${active==='sync'?'sc-main':''}">${nav}<div class="sc-workspace">${main}</div></div>
       ${view==='sync'?synced():''}<div class="sc-hand">${pointer}</div>`
     // Selecting a translation or another thread keeps the same overlay in place.
@@ -2368,7 +2366,7 @@ function mountChat(host,scene,options={}){
     options.onView?.(['archive','project'].includes(view)?'customer':view)
   }
   function reset(draw=true){
-    pause();clearTimeout(phase);again=false;view=initial;who=acct=filter=provider=0;preview=sent=-1
+    pause();clearTimeout(phase);again=false;view=initial;who=acct=filter=provider=0;sent=-1
     hasNew=showCn=group=false;feedback=customer=project=reply=draft=''
     overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=!!options.startDraft;followed=drawer=finished=false
     translated=typed='';aiState='summary';answers=['','',''];linked=[true,true,true,false]
@@ -2380,6 +2378,7 @@ function mountChat(host,scene,options={}){
     const n=Number(number)
     if(command==='expand'){options.onExpand?.();return}
     if(command==='go'){
+      if(number==='materials'||number==='translate'){options.onNav?.('pm',number);return}
       const lead=number==='rep'&&scene==='overview'?leadState():null
       options.onNav?.(number,lead?.assigned?'receive':lead?.graded?'assign':undefined)
       return
@@ -2389,18 +2388,15 @@ function mountChat(host,scene,options={}){
       if(command==='account'){acct=n;who=[0,2,1][acct]}else who=n
       sent=-1;draft=reply=customer=project='';group=filter===2;hasNew=true;showCn=followed=false
     }else if(command==='filter'){filter=n;who=[0,1,0][n];group=n===2;sent=-1;reply=draft=customer=project=''}
-    else if(command==='quick'){draft='I’ll send the catalog and confirm delivery.';feedback='已填入快捷回复'}
     else if(command==='reply'){
       if(!draft.trim()){q('.sc-input input')?.focus({preventScroll:true});return}
       reply=draft.trim();draft='';hasNew=false;sent=-1
-    }else if(command==='doc'){sent=n;preview=-1;hasNew=false;feedback='图册已发送 · 模拟会话'}
-    else if(command==='preview')preview=n
-    else if(command==='unpreview')preview=-1
+    }else if(command==='doc'){sent=n;hasNew=false;feedback='图册已发送 · 模拟会话'}
     else if(command==='cn')showCn=!showCn
     else if(command==='single'||command==='group')group=command==='group'
     else if(command==='provider')provider=n
     else if(command==='translate'||command==='retranslate'){
-      translated='';trayClosed=false;confirming=translateOn=true;view='translate';preview=-1
+      translated='';trayClosed=false;confirming=translateOn=true;view='translate'
     }else if(command==='dismiss')trayClosed=true
     else if(command==='confirm'){
       confirming=!confirming;trayClosed=false
@@ -2411,20 +2407,21 @@ function mountChat(host,scene,options={}){
       if(trayClosed&&translateOn&&confirming)trayClosed=false
       else if(translated){translated='';trayClosed=false;translateOn=confirming=true}
       else translated=translateOn?translations[lang][provider+1]:'你是项目负责人吗？'
-    }else if(command==='contact'){followed=true;sent=0;hasNew=false}
+    }else if(command==='contact'&&view==='follow'){followed=true;hasNew=false}
     else if(command==='associate'){backup=linked.slice();drawer=true;view='summary';aiState='summary'}
     else if(command==='link'){if(n)linked[n]=!linked[n]}
     else if(command==='cancelLink'){drawer=false;linked=backup.slice();aiState='summary'}
     else if(command==='summarize'){drawer=false;view='summary';aiState='summary'}
-    else if(['next','save','create'].includes(command)){
+    else if(['next','create'].includes(command)){
       const val=q('.sc-intake input').value.trim()
       if(!val){q('.sc-intake input').focus();return}
       if(command==='create'){project=val;customer=customer||contacts[who][0]}else customer=val
       view=command==='next'?'project':'archive'
-      feedback=command==='create'?'项目已创建':command==='save'?'客户已建档':''
+      feedback=command==='create'?'项目已创建':''
     }else{
-      preview=-1;group=showCn=drawer=false
+      group=showCn=drawer=false
       view=command==='back'?'sync':key
+      if(view==='follow'){sent=-1;followed=false}
       if(view==='summary')aiState='summary'
     }
     render()
@@ -2509,9 +2506,9 @@ function mountChat(host,scene,options={}){
         [4450,'项目已创建，关联客户档案',()=>handle('create')]
       ]],
       ['follow',5100,[
-        [0,'收到公海预警，查看跟进记录',()=>{sent=-1;handle('follow')}],
+        [0,'收到公海预警，查看跟进记录',()=>handle('follow')],
         [1650,'提醒 PM 及时联系客户',()=>highlight('[data-cmd="contact"]')],
-        [2850,'发送资料并记录下一步跟进安排',()=>handle('contact')]
+        [2850,'点击「跟进」，更新客户跟进记录',()=>handle('contact')]
       ]]
     ]
     let offset=0,previous=0
@@ -2591,7 +2588,7 @@ function mountChat(host,scene,options={}){
       reset(false)
     }else if(from){
       pause();clearTimeout(phase);again=false;cursor=remaining=0
-      preview=-1;sent=-1;hasNew=false;feedback=''
+      sent=-1;hasNew=false;feedback=''
     }else if(again)reset()
     if(!cursor)steps=makeSteps(from)
     playing=true;schedule()
@@ -5032,7 +5029,7 @@ const sharedChoice={creator:0,review:0}
 const creators=[
   ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
   ['销售','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
-  ['研发','Winston 创客','AI 机器人','Winston 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
+  ['研发','Wisdom 创客','AI 机器人','Wisdom 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
   ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
 ]
 const reviews=[
@@ -5098,16 +5095,16 @@ function extraSections(){
 }
 // Group the directory by the task someone needs help with.
 const supportTopics=[
-  ['headset','使用疑问',[
-    ['实施顾问',['覃家宝','邓智仁','林家杰']]
+  ['users-round','项目协调',[
+    ['项目负责人',['范高奎']]
   ]],
   ['lightbulb','产品建议',[
     ['SCRM 产品经理',['张奥']],
-    ['SCM 产品经理',['覃文康']],
+    ['CRM 产品经理',['谭文康']],
     ['POMS 产品经理',['陈志良','李顺鹏']]
   ]],
-  ['users-round','项目协调',[
-    ['产品项目负责人',['范高奎']]
+  ['headset','使用疑问',[
+    ['实施顾问',['覃家宝','邓智仁','林家杰']]
   ]]
 ]
 function supportRole([role,names]){
@@ -5251,7 +5248,8 @@ function wireSections(){
   drawReviews()
 }
 
-const demoSpeed=1.3
+// Adjust the common timeline, progress lines and CSS motion together.
+const demoSpeed=1.3 * 0.85
 const products={
   SCRM:[
     {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',
@@ -5261,7 +5259,7 @@ const products={
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端查看，仅占用 WhatsApp 官方一个登录席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
     {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',
      points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
-     hint:'在输入框上方选一条译文，再点发送。也可以切换语言、选发资料或查看公海预警。'},
+     hint:'在输入框上方对照译文与回译，确认后再发送。'},
     {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
      hint:'设置客户未回复时的激活计划，查看线索分配、接收和后续沟通。'},
