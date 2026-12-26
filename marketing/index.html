@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>营销 OS · SCRM、CRM 与 POMS</title>
-<meta name="description" content="George Group 一站式营销工具。SCRM 管理客户会话，CRM 跟进商机，POMS 从 AI 识图、快速报价到生成 PI 与下单表。">
+<title>营销 OS · SCRM、CRM 与 PIMS</title>
+<meta name="description" content="George Group 一站式营销工具。SCRM 管理客户会话，CRM 跟进商机，PIMS 从 AI 识图、快速报价到生成 PI 与下单表。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='24' fill='%233065ff'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32ZM33 67V41l17-10 17 10v26M46 66V49l4-2 4 2v17' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <!-- ISC License
@@ -282,14 +282,14 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump a:after{left:7%;right:7%}
 .scene-rep h2,.scene-smquote h2,.scene-documents h2{font-size:clamp(28px,7.55vw,38px)}
 .scene-cloud .copy h2{font-size:min(7.87vw,35px)}
-[data-tour=POMS] .jump a{font-size:clamp(10.5px,2.9vw,12px)}
+[data-tour=PIMS] .jump a{font-size:clamp(10.5px,2.9vw,12px)}
 .intro .copy p{font-size:clamp(13px,3.7vw,15px)}
 }
 
 @media(max-width:600px){
 #overview .demo-fit{aspect-ratio:512/506}
 #overview .demo-screen{width:512px}
-#overview .sc-tour :is(.sc-accounts,.sc-brief-list){display:none}
+#overview .sc-accounts{width:62px;padding-inline:4px}
 .intro .hero-body{padding-top:33px;gap:26px}
 }
 
@@ -385,35 +385,20 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-x:hover{background:#eaf0fc}
 .sc-x svg{width:14px;height:14px}
 .sc-workspace{display:flex;height:calc(100% - 40px);position:relative}
-.sc-accounts,.sc-tools,.sc-list{display:flex;flex-direction:column;align-items:center;flex:none}
-.sc-accounts{width:45px;padding:12px 0 11px;gap:12px;background:#f8fbfe;border-right:1px solid var(--br)}
-.sc-accounts small{font-size:11px}
-.sc-accounts button{position:relative;width:32px;height:32px;flex:none;border-radius:10px}
-.sc-accounts i,.sc-initial{display:grid;place-items:center;border-radius:50%;font-size:11px;font-style:normal;font-weight:550;color:white;flex:none}
-.sc-accounts i{width:28px;height:28px}
-.sc-accounts .sc-new{border:1px dashed #b9c8de;background:white;color:var(--sc);border-radius:9px;width:28px;height:28px}
-.sc-accounts .selected{box-shadow:0 0 0 2px #adc7fc;background:#e2ecff}
-.sc-accounts .selected:after{content:'';width:7px;height:7px;border:1.5px solid white;background:#14b68f;border-radius:50%;position:absolute;bottom:0;right:0}
-.sc-accounts>svg:first-of-type{color:#6a7890}
+.sc-accounts,.sc-tools{display:flex;flex-direction:column;align-items:center;flex:none}
+.sc-accounts{width:78px;padding:15px 7px;gap:8px;background:#f8fafe;border-right:1px solid #e3e9f1;color:#586981}
+.sc-signin{font-size:12px;line-height:18px;font-weight:550;margin-bottom:3px}
+.sc-accounts .sc-account{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;padding:9px 0 7px;border-radius:11px;font-size:11.5px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-accounts button.sc-account:hover{background:#f0f4fb}
+.sc-accounts .sc-account.selected{background:#e8f0ff;box-shadow:inset 0 0 0 1px #d4e3fd;color:#2456b2;font-weight:550}
+.sc-account i,.sc-initial{display:grid;place-items:center;border-radius:50%;font-size:11px;font-style:normal;font-weight:550;color:white;flex:none}
+.sc-account i{position:relative;width:31px;height:31px;font-size:12px}
+.sc-account i:after{content:'';width:8px;height:8px;border:1.5px solid white;background:#13ba86;border-radius:50%;position:absolute;bottom:-1px;right:-1px}
 .sc-tools{width:39px;border-left:1px solid var(--br);padding:12px 0;gap:9px;background:white}
 .sc-tools button{border-radius:8px;width:29px;height:29px;color:#5f6e86}
 .sc-tools button:is(.selected,:hover){background:#e9f1ff;color:var(--sc)}
-.sc-list{width:158px;border-right:1px solid var(--br);padding:12px 7px;gap:5px}
-.sc-search,.sc-filters{display:flex;align-items:center;gap:5px;width:100%}
-.sc-search{padding:7px 8px;font-size:11.5px;border-radius:7px;color:#8690a2;background:#f4f6f9}
-.sc-filters{padding-block:3px 6px;justify-content:space-between}
-.sc-filters button,.sc-thread-tabs button,.sc-sources button{font-size:12px;border-radius:6px;color:#606e84;padding:4px 8px;background:#f5f7fa}
-.sc-filters .selected,.sc-thread-tabs .selected,.sc-sources .selected{color:#285cd7;background:#e7f0ff}
-.sc-list>button{gap:8px;justify-content:flex-start;width:100%;padding:11px 6px;text-align:left;position:relative;border:1px solid transparent;border-radius:9px;min-height:56px}
-.sc-list>button:hover{background:#f4f7fc}
-.sc-list>button.selected{background:#eaf2ff;border-color:#d8e6fe}
-.sc-list>button>span:last-of-type{min-width:0;flex:1}
-.sc-list b,.sc-list small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc-list small{font-size:11px;margin-top:3px}
-.sc-list em{font-style:normal;color:#3368cf}
-.sc-list>button i{position:absolute;right:8px;top:17px;background:#ff705e;border-radius:50%;width:6px;height:6px}
-.sc-mini{width:43px;padding:9px 3px}
-.sc-mini>button{justify-content:center;min-height:36px;padding:3px}
+.sc-thread-tabs button,.sc-sources button{font-size:12px;border-radius:6px;color:#606e84;padding:4px 8px;background:#f5f7fa}
+.sc-thread-tabs .selected,.sc-sources .selected{color:#285cd7;background:#e7f0ff}
 .sc-room,.sc-read{flex:1;min-width:0;background:#f2f6fc;display:flex;flex-direction:column;position:relative}
 .sc-room-title{height:55px;padding:0 13px;background:white;flex:none;border-bottom:1px solid var(--br);gap:7px}
 .sc-room-title b{font-size:14px}
@@ -508,15 +493,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-still *{animation:none!important;transition:none!important}
 .sc-still .sc-online,.sc-devices,.sc-device-note{display:flex;align-items:center;gap:8px}
 .sc-still .sc-online{margin-right:6px;color:#367365}
-.sc-still .sc-accounts>span:not(.sc-push){display:grid;place-items:center;position:relative;width:32px;height:32px;border-radius:10px}
-.sc-still .sc-list{width:193px;gap:3px;padding:10px 9px}
-.sc-still .sc-filters,.sc-still .sc-thread-tabs{font-size:11.5px;color:#586980}
-.sc-still .sc-filters span,.sc-still .sc-thread-tabs span{padding:4px 9px;border-radius:6px;color:#285cd7;background:#e7f0ff}
-.sc-contact{width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:1px 7px;padding:5px 8px;border:1px solid transparent;border-radius:9px}
-.sc-contact.selected{background:#edf4ff;border-color:#d8e6fe}
-.sc-contact time{font-size:10px;color:#7b8ba0;align-self:start;padding-top:2px}
-.sc-contact>small{grid-column:1/-1}
-.sc-contact:nth-child(4)>small{color:#316bdf}
+.sc-still .sc-thread-tabs{font-size:11.5px;color:#586980}
+.sc-still .sc-thread-tabs span{padding:4px 9px;border-radius:6px;color:#285cd7;background:#e7f0ff}
 .sc-devices{color:#3567b5;font-size:12px}
 .sc-still .sc-threads{overflow:hidden;padding:12px 14px;gap:10px;justify-content:space-evenly}
 .sc-still .sc-attachment{min-width:175px;gap:11px;font-weight:500}
@@ -550,9 +528,6 @@ dialog[open]{animation:enter-pop .25s ease}
 @keyframes sc-draw{from{transform:translateX(28px);opacity:.5}}
 /* The conversation stays mounted while messages and the six fields arrive. */
 .sc-tour{height:100%}
-.sc-brief-list{width:123px;padding-inline:5px}
-.sc-brief-list>button{gap:5px;padding:8px 5px}
-.sc-brief-list>button b{font-size:12px}
 .sc-tour .sc-room-title,.sc-summarybar .sc-side-head{min-height:49px;height:49px}
 .sc-tour .sc-input{height:39px;margin:0 9px 10px}
 .sc-tour .sc-room-title{padding-inline:10px}
@@ -728,16 +703,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-toggle[aria-checked=true] i:after{transform:translateX(14px)}
 
 /* SCRM account rail and conversation. */
-.rp-inbox,.rp-rail{display:flex;height:100%}
-.rp-users{width:48px;display:flex;flex-direction:column;align-items:center;gap:16px;background:#f8fafe;padding:16px 0;border-right:1px solid var(--rp-edge);font-size:12px;color:var(--rp-mute)}
-.rp-users i,.rp-out i,.rp-rule-tabs i{display:grid;place-items:center;font-style:normal;width:31px;height:31px;color:#fff;border-radius:50%;background:#285792;font-weight:500}
-.rp-users .rp-current{background:#087d72;box-shadow:0 0 0 5px #e1ebfa;position:relative}
-.rp-current:after{content:"";position:absolute;left:-8px;top:1px;width:3px;height:29px;border-radius:4px;background:var(--rp-blue)}
-.rp-users i:last-of-type:not(.rp-contacts i){background:#a0aaba}
-.rp-contacts{width:58px;padding:10px 0;gap:17px}
-.rp-contacts i{width:34px;height:34px;font-size:13px}
-.rp-chosen{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#e2edff;box-shadow:inset 0 0 0 1px #c4d8fc;position:relative}
-.rp-chosen:after{content:"";position:absolute;right:3px;bottom:4px;width:8px;height:8px;border-radius:50%;background:#1cb383;border:1.5px solid white}
+.rp-inbox{display:flex;height:100%}
+.rp-out i,.rp-rule-tabs i{display:grid;place-items:center;font-style:normal;width:31px;height:31px;color:#fff;border-radius:50%;background:#285792;font-weight:500}
 .rp-room{flex:1;min-width:0;background:#f2f6fc}
 .rp-room .rp-bar{padding:0 14px;gap:10px}
 .rp-room .rp-bar>b{font-size:15px}
@@ -1621,7 +1588,7 @@ dialog[open]{animation:enter-pop .25s ease}
 @keyframes po-pulse{25%,65%{box-shadow:0 0 0 4px #296bff29,0 0 0 1px #336bfe9c}}
 @keyframes po-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .intro:has(.po-host) .stage-tools{bottom:-19px}
-@media (max-width:600px){.intro:has(.po-host) .stage-tools{bottom:-26px}.hero-actions:has([data-id=POMS]) .button{padding-inline:13px}}
+@media (max-width:600px){.intro:has(.po-host) .stage-tools{bottom:-26px}.hero-actions:has([data-id=PIMS]) .button{padding-inline:13px}}
 
 .dr-editor{display:grid;grid-template-columns:424px 1fr;flex:1;min-height:0}
 .dr-left{background:#f6f9fe}
@@ -1941,6 +1908,24 @@ const brochures=[
   {name:'大堂选型手册',label:'Hotel lobby',size:'6.2 MB',img:'lounge'},
   {name:'餐厅配置清单',label:'Dining room',size:'4.5 MB',img:'dining'}
 ]
+// One rail for signed-in WhatsApp accounts. The active customer lives in the chat header.
+const chatAccounts=[
+  {id:'GT',color:'#3269d8',contact:0},
+  {id:'NA',color:'#0b927f',contact:2},
+  {id:'EU',color:'#7b71c1',contact:1}
+]
+function accountRail(active=0,action){
+  const items=chatAccounts.map(({id,color},i)=>{
+    const name='账号 '+String(i+1).padStart(2,'0')
+    const content=`<i style="background:${color}" aria-hidden="true">${id}</i><span>${name}</span>`
+    const style='sc-account'+(active===i?' selected':'')
+    if(action)return action(i,content,name,style,active===i)
+    return `<div class="${style}"${active===i?' aria-current="true"':''}>${content}</div>`
+  })
+  return `<aside class="sc-accounts" aria-label="已登录的 WhatsApp 账号">
+    <span class="sc-signin">已登录</span>${items.join('')}
+  </aside>`
+}
 function mountChat(host,scene,options={}){
   const speed=options.speed||1
   const root=document.createElement('div')
@@ -1950,17 +1935,15 @@ function mountChat(host,scene,options={}){
   const contacts=[
     ['Alex M•••','迪拜','酒店采购','We need furniture for 120 hotel rooms in Dubai. Could you send a catalog?', '迪拜的酒店有 120 间客房需要家具，可以发份图册吗？','Sure, I’ll send our hotel collection.','The floor plans are ready.','AM','#3874d7'],
     ['Ella K•••','伦敦','设计师','Could you share some options for a hotel lobby?','能分享几款酒店大堂的家具吗？','Of course. I’ll send our lounge collection.','We prefer warm, natural colors.','EK','#05947e'],
-    ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb'],
-    ['Mia G•••','米兰','采购经理','Can we customize the hotel headboards?','酒店床头板可以定制吗？','Yes. Please send the dimensions.','I will send you a drawing.','MG','#ce8654']
+    ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb']
   ]
-  const accounts=[['GT','#2057bd'],['NA','#0c927f'],['EU','#7381a6']]
   const q=s=>root.querySelector(s)
   const button=(key,content,label='',cl='',pressed)=>`<button type="button" data-cmd="${key}" class="${cl}" ${pressed===undefined?'':`aria-pressed="${pressed}" `}${label?`aria-label="${label}" title="${label}"`:''}>${content}</button>`
   const glyph=(key,name,ic,cl='')=>button(key,icon(ic,17),name,cl)
   const person=(c,size=27)=>`<span class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
   const cover=(item)=>`<img src="${photos[item.img]}" alt="${item.name}">`
   const close=(key='back')=>glyph(key,'返回会话','x','sc-x')
-  let view,who,acct,hasNew,showCn,sent,filter,feedback,group,draft,customer,project,reply,provider,phase
+  let view,who,acct,hasNew,showCn,sent,feedback,group,draft,customer,project,reply,provider,phase
   let overviewStep,lang,receiveOn,translateOn,confirming,trayClosed,followed,translated,aiState,typed,answers,drawer,linked,finished,backup
   let timer,playing=false,cursor,remaining,until,again=false
   if(scene==='cloud')return cloudImages()
@@ -1970,22 +1953,11 @@ function mountChat(host,scene,options={}){
     who=0
     const c=contacts[0]
     const labels={
-      sync:'销售工作台，WhatsApp 云端在线，Alex 的酒店家具询盘和图册已同步至多端。',
+      sync:'销售工作台，3 个 WhatsApp 账号已登录，Alex 的酒店家具询盘和图册已同步至多端。',
       login:'WhatsApp 云端登录示意，仅占用一个官方登录席位，展示码不可扫码。',
       review:'PM 会话及 AI 总结，客户为迪拜酒店采购 120 间客房家具，已收到图册，待确认房型和交付时间。'
     }
-    const desk=`<div class="sc-accounts"><small>账号</small>
-      ${accounts.map(([id,color],i)=>`<span class="${!i?'selected':''}"><i style="background:${color}">${id}</i></span>`).join('')}
-      <span class="sc-push"></span>${icon('bell',16)}${avatar('女',25)}</div>
-      <div class="sc-list">
-        <div class="sc-search">${icon('search',14)} 搜索客户或群聊</div>
-        <div class="sc-filters"><span>所有</span>未读　特别关注　群组</div>
-        ${contacts.map((item,i)=>`<div class="sc-contact ${i?'':'selected'}">
-          ${person(item,30)}<span><b>${item[0]}</b><small>${item[1]} · ${item[2]}</small></span>
-          <time>${['09:42','09:31','09:20','08:58'][i]}</time>
-          <small>${['The floor plans are ready.','AI 接待中','Can we see the oak finish?','I will send you a drawing.'][i]}</small>
-        </div>`).join('')}
-      </div>
+    const desk=`${accountRail()}
       <div class="sc-room">
         <div class="sc-room-title">${person(c,30)}<div><b>${c[0]}</b><small>迪拜 · 酒店采购</small></div>
           <span class="sc-push"></span><div class="sc-devices">${icon('monitor',15)}${icon('smartphone',15)}${icon('globe',15)} 多端同步</div>
@@ -2051,19 +2023,6 @@ function mountChat(host,scene,options={}){
     return {jump:show,reset(){show('sync')},play(){},pause(){},destroy(){destroyed=true;root.remove()}}
   }
 
-  function leftSide(compact){
-    return `<aside class="sc-accounts"><small>账号</small>${glyph('go-cloud','查看云端托管','cloud','sc-new')}
-      ${accounts.map(([id,color],i)=>button('account-'+i,`<i style="background:${color}">${id}</i>`,'切换至 '+id+' 账号',acct===i?'selected':'')).join('')}
-      <span class="sc-push"></span>${icon('bell',16)}${avatar('女',25)}</aside>
-      <div class="sc-list ${compact?'sc-mini':''}">
-       ${compact?'':`<div class="sc-search">${icon('search',14)} 搜索客户或群聊</div><div class="sc-filters">${['所有','未读','群组'].map((t,i)=>button('filter-'+i,t,'',filter===i?'selected':'')).join('')}</div>`}
-       ${contacts.map((c,i)=>{
-         if(!compact&&((filter===1&&![1,3].includes(i))||(filter===2&&i!==0)))return ''
-         return button('person-'+i,person(c,compact?28:30)+(compact?'':`<span><b>${filter===2?'酒店项目群':c[0]}</b><small>${i===1?'<em>AI 接待中</em>':i===who&&hasNew?'收到一条新消息':c[1]+' · '+c[2]}</small></span>${[1,3].includes(i)?'<i></i>':''}`),c[0]+' 的会话',i===who?'selected':'')
-       }).join('')}
-       ${filter===2&&!compact?'<small>1 个关联群组</small>':''}
-      </div>`
-  }
   function tools(){
     if(scene==='pm'||['translate','materials','follow','customer','project','archive'].includes(view))return ''
     return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['review','会话管理','messages-square'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','value','advice'].includes(view)))?'selected':'')).join('')}</div>`
@@ -2191,11 +2150,9 @@ function mountChat(host,scene,options={}){
     const c=contacts[0],state=leadState()
     const thread=intakeFlow.slice(0,overviewStep+1).filter((item,i)=>item.from&&(item.from!=='typing'||i===overviewStep))
     return `<div class="sc-tour">
-      <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>${button('go-cloud','<i></i> 3 个账号在线','查看云端托管','sc-online')} ${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>
+      <div class="sc-appbar">${brand(23)}<b>销售工作台</b><span>/</span>SCRM<span class="sc-push"></span>${button('go-cloud',`<i></i> ${chatAccounts.length} 个账号在线`,'查看云端托管','sc-online')} ${glyph('expand',options.inPop?'收起演示':'放大演示',options.inPop?'minimize-2':'maximize-2','sc-x')}</div>
       <div class="sc-workspace">
-        <aside class="sc-accounts"><small>账号</small>${accounts.map(([id,color],i)=>button('go-cloud',`<i style="background:${color}">${id}</i>`,id+' · 云端托管',i===0?'selected':'')).join('')}<span class="sc-push"></span>${avatar('女',26)}</aside>
-        <div class="sc-list sc-brief-list"><div class="sc-search">${icon('search',14)} 搜索会话</div>
-        ${contacts.map((item,n)=>button(['go-rep','go-pm','go-copilot','go-projects'][n],person(item,26)+`<span><b>${item[0]}</b><small>${[state.assigned?'已分配':'AI 接待中','已发图册','待跟进','图纸已更新'][n]}</small></span>`,'',!n?'selected':'')).join('')}</div>
+        ${accountRail(0,(i,content,name,style)=>button('go-cloud',content,name+' · 查看云端托管',style))}
         <div class="sc-room"><div class="sc-room-title">${person(c,28)}<div><b>${c[0]}</b><small>迪拜 · WhatsApp</small></div><span class="sc-push"></span>${button('go-rep',state.assigned?'已分配':'AI 接待','','sc-fadebtn')}</div>
         <div class="ov-feed"><div class="ov-stream">${thread.map(inquiryMessage).join('')}</div></div>
         <div class="sc-input">${glyph('go-materials','打开营销资料','plus')}${button('go-copilot',star(15),'AI 销冠','sc-magic')}<small>输入消息</small><span class="sc-push"></span>${glyph('go-translate','打开翻译确认','languages')}</div></div>
@@ -2219,10 +2176,7 @@ function mountChat(host,scene,options={}){
       const note=q('.sc-briefnote')
       note.innerHTML=leadNotice(state)
       note.classList.toggle('assigned',state.assigned)
-      if(state.assigned){
-        q('.sc-brief-list .selected small').textContent='已分配'
-        q('.sc-tour .sc-room-title button').textContent='已分配'
-      }
+      if(state.assigned)q('.sc-tour .sc-room-title button').textContent='已分配'
     }
   }
   const translations=[
@@ -2351,7 +2305,8 @@ function mountChat(host,scene,options={}){
     else if(active==='review')main=reviewChat()+assistant()
     else{
       const side=['archive','customer','project'].includes(active)?archive():active==='materials'?library():active==='follow'?followup():compact?kingPanel():''
-      main=leftSide(compact)+conversation(compact)+side+tools()
+      const rail=accountRail(acct,(i,content,name,style,selected)=>button('account-'+i,content,'切换至'+name,style,selected))
+      main=rail+conversation(compact)+side+tools()
     }
     if(view==='customer'||view==='project')main+=`<div class="sc-dim"></div>${intake()}`
     if(drawer)main+=association()
@@ -2366,7 +2321,7 @@ function mountChat(host,scene,options={}){
     options.onView?.(['archive','project'].includes(view)?'customer':view)
   }
   function reset(draw=true){
-    pause();clearTimeout(phase);again=false;view=initial;who=acct=filter=provider=0;sent=-1
+    pause();clearTimeout(phase);again=false;view=initial;who=acct=provider=0;sent=-1
     hasNew=showCn=group=false;feedback=customer=project=reply=draft=''
     overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=!!options.startDraft;followed=drawer=finished=false
     translated=typed='';aiState='summary';answers=['','',''];linked=[true,true,true,false]
@@ -2384,11 +2339,11 @@ function mountChat(host,scene,options={}){
       return
     }
     if(command==='agent'||command==='transfer'){options.onNav?.('rep',command==='transfer'?'assign':'intake');return}
-    if(command==='account'||command==='person'){
-      if(command==='account'){acct=n;who=[0,2,1][acct]}else who=n
-      sent=-1;draft=reply=customer=project='';group=filter===2;hasNew=true;showCn=followed=false
-    }else if(command==='filter'){filter=n;who=[0,1,0][n];group=n===2;sent=-1;reply=draft=customer=project=''}
-    else if(command==='reply'){
+    if(command==='account'){
+      if(!chatAccounts[n]||acct===n)return
+      acct=n;who=chatAccounts[acct].contact
+      sent=-1;draft=reply=customer=project='';group=false;hasNew=true;showCn=followed=false
+    }else if(command==='reply'){
       if(!draft.trim()){q('.sc-input input')?.focus({preventScroll:true});return}
       reply=draft.trim();draft='';hasNew=false;sent=-1
     }else if(command==='doc'){sent=n;hasNew=false;feedback='图册已发送 · 模拟会话'}
@@ -2648,19 +2603,10 @@ function mountRep(host, scene, options = {}) {
   let view, count, managed, owner, progress, ruleIndex, rules, quiet, advice, ownText
   let timer, until, remaining, frame, playing = false, destroyed = false
 
-  function rail() {
-    return `<div class="rp-rail" aria-hidden="true">
-      <div class="rp-users"><span>账号</span><i>GT</i><i class="rp-current">ZS</i><i>SA</i>${fill}${avatar('女', 30)}</div>
-      <div class="rp-users rp-contacts">
-        <div class="rp-chosen">${avatar('男', 34)}</div>
-        ${['AK', 'KR', 'B', 'SW', 'TG', 'LP', 'MC'].map((name, i) =>
-          `<i style="background:${['#447ace', '#35578a', '#10a075', '#166965', '#986244', '#4671b8', '#039776'][i]}">${name}</i>`).join('')}
-      </div></div>`
-  }
   function intake(fresh) {
     const ready = count === fields.length
     const [, , incoming, reply] = fields[count - 1]
-    return `<div class="rp-inbox">${rail()}
+    return `<div class="rp-inbox">${accountRail()}
       <div class="rp-room">
         <div class="rp-bar">${avatar('男', 30)}<b>${customer}</b>${tag('迪拜', 'rp-mint')}${fill}
           ${tool('wake', '自动化任务', 'clock')}${toggle('manage', 'AI 托管', managed)}
@@ -3816,8 +3762,8 @@ function mountCRM(host, scene, options = {}) {
   return { play, pause, reset, jump, destroy() { pause(); destroyed = true; root.remove() } }
 }
 
-function pomsDrawing(space, length, finish, mode = 'render') {
-  const id = 'pomsArt' + (pomsDrawing.sequence = (pomsDrawing.sequence || 0) + 1) + '-'
+function pimsDrawing(space, length, finish, mode = 'render') {
+  const id = 'pimsArt' + (pimsDrawing.sequence = (pimsDrawing.sequence || 0) + 1) + '-'
   const plan = mode === 'plan'
   const wardrobe = space === '衣帽间'
   const meters = Math.min(6, Math.max(1.2, Number(length) || 3.2))
@@ -4030,7 +3976,7 @@ function pomsDrawing(space, length, finish, mode = 'render') {
 }
 
 // A single-sheet workbook, packaged in memory for the offline HTML demo.
-function pomsWorkbook(kind, data) {
+function pimsWorkbook(kind, data) {
   if (!['pi','order'].includes(kind)) throw new TypeError('不支持的样表类型')
   const pi = kind === 'pi', {rooms, currency, deposit} = data
   const xml = value => String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')
@@ -4167,24 +4113,24 @@ function pomsWorkbook(kind, data) {
 
 // One illustrative project drives the quotation, the customer PI and the factory sheet.
 // Sample unit rates and currency conversion are for the demo only.
-const pomsFinishes=[
+const pimsFinishes=[
   ['原木','Natural wood','#cfaa7d',980],['胡桃木','Walnut','#84614c',1250],['暖白','Warm white','#e9e4d6',860]
 ]
-const pomsCards=[
+const pimsCards=[
   ['W-01','浅橡木','#e2bf8d'],['W-02','烟熏木','#8b6954'],['W-03','象牙白','#fff6e3'],['W-04','雾灰','#b0b8bc']
 ]
-const pomsParts={
+const pimsParts={
   cabinet:[['颗粒板',0],['多层板',180]],
   hardware:[['标准铰链',25],['阻尼铰链',45]],
   countertop:[['石英石',520],['岩板',880]]
 }
-const pomsDeals=['别墅衣柜 · Emily W.','公寓橱柜 · Sofia R.','迪拜酒店客房 · Alex M.']
-const pomsScenes={
+const pimsDeals=['别墅衣柜 · Emily W.','公寓橱柜 · Sofia R.','迪拜酒店客房 · Alex M.']
+const pimsScenes={
   pricing:['room','reprice','overview'],
   smquote:['cabinet','hardware','countertop'],
   documents:['invoice','detail','sheet']
 }
-function pomsProject(){
+function pimsProject(){
   const common={depth:.6,fixed:null,cabinet:0,hardware:0,countertop:0,
     hingeQty:null,stoneQty:null,withCabinet:true,withHardware:true}
   return {currency:'CNY',deposit:30,index:0,mode:'render',deal:'',rooms:[
@@ -4192,41 +4138,41 @@ function pomsProject(){
     {...common,name:'衣帽间',en:'Wardrobe',length:2.4,height:2.4,material:1,color:'W-02',withCountertop:false}
   ]}
 }
-const pomsShared={data:pomsProject(),listeners:new Set(),edited:false}
-const pomsRound=n=>Math.round((n+Number.EPSILON)*100)/100
-function pomsCalculate(project){
+const pimsShared={data:pimsProject(),listeners:new Set(),edited:false}
+const pimsRound=n=>Math.round((n+Number.EPSILON)*100)/100
+function pimsCalculate(project){
   const {currency,deposit}=project
   const rate=currency==='CNY'?1:7.2
   const rooms=project.rooms.map(r=>{
-    const [finish,description,,unit]=pomsFinishes[r.material]
+    const [finish,description,,unit]=pimsFinishes[r.material]
     const kitchen=r.name==='厨房'
-    const [board,extra]=pomsParts.cabinet[r.cabinet]
-    const [fitting,hingeRate]=pomsParts.hardware[r.hardware]
-    const [slab,stoneRate]=pomsParts.countertop[r.countertop]
+    const [board,extra]=pimsParts.cabinet[r.cabinet]
+    const [fitting,hingeRate]=pimsParts.hardware[r.hardware]
+    const [slab,stoneRate]=pimsParts.countertop[r.countertop]
     const hingeDefault=Math.ceil(r.length/.55)*(kitchen?2:4)
     const stone=r.withCountertop?(r.stoneQty??r.length):0
     const hinges=r.withHardware?(r.hingeQty??hingeDefault):0
     const formula=Math.round(r.length*(unit+extra)*(kitchen?1:1.9)*r.height/(kitchen ? .8 : 2.4)*r.depth/.6)
     const base=r.withCabinet?(r.fixed??formula):0
-    const amount=pomsRound((base+hinges*hingeRate+stone*stoneRate)/rate)
+    const amount=pimsRound((base+hinges*hingeRate+stone*stoneRate)/rate)
     // Allocate any exchange rounding cent to the first included component.
-    const countertopCost=pomsRound(stone*stoneRate/rate)
-    const hardwareCost=base?pomsRound(hinges*hingeRate/rate):pomsRound(amount-countertopCost)
-    const cabinetCost=pomsRound(amount-hardwareCost-countertopCost)
+    const countertopCost=pimsRound(stone*stoneRate/rate)
+    const hardwareCost=base?pimsRound(hinges*hingeRate/rate):pimsRound(amount-countertopCost)
+    const cabinetCost=pimsRound(amount-hardwareCost-countertopCost)
     return {...r,finish,description,stone,hinges,amount,formula,board,fitting,slab,
       cabinetCost,hardwareCost,countertopCost,hingeDefault}
   })
-  const total=pomsRound(rooms.reduce((n,r)=>n+r.amount,0))
+  const total=pimsRound(rooms.reduce((n,r)=>n+r.amount,0))
   const down=Math.round(Math.round(total*100)*deposit/100)/100
-  return {currency,deposit,rooms,total,down,balance:pomsRound(total-down),deal:project.deal}
+  return {currency,deposit,rooms,total,down,balance:pimsRound(total-down),deal:project.deal}
 }
-function mountPOMS(host,scene,options={}){
+function mountPIMS(host,scene,options={}){
   const root=document.createElement('div')
   root.className='po-host'
   host.replaceChildren(root)
   const speed=options.speed||1
-  const start=pomsScenes[scene][0]
-  let project=pomsShared.data,view=start,mode=project.mode,chosen=-1,flash='',folded=false,ready=false
+  const start=pimsScenes[scene][0]
+  let project=pimsShared.data,view=start,mode=project.mode,chosen=-1,flash='',folded=false,ready=false
   let playing=false,destroyed=false,timer,frame=-1,due=0,left=0
   const button=(key,label,cls='',attrs='')=>`<button type="button" data-po="${key}" class="${cls}" ${attrs}>${label}</button>`
   const press=(active,label)=>`aria-pressed="${active}" aria-label="${label}"`
@@ -4268,7 +4214,7 @@ function mountPOMS(host,scene,options={}){
           <div class="po-row"><b>图片参考</b><em></em>
             <div class="po-toggle${flag('plan')}">${button('render','效果图','',press(mode==='render','效果图'))}${button('plan','图纸','',press(mode==='plan','图纸'))}</div>
           </div>
-          <div class="po-draw">${pomsDrawing(r.name,r.length,r.finish,mode)}</div>
+          <div class="po-draw">${pimsDrawing(r.name,r.length,r.finish,mode)}</div>
           <div class="po-refname">${icon('layers',14)} ${r.name} · ${mode==='render'?'选材效果':'立面尺寸'} <em></em>${mode==='render'?'1':'2'} / 2</div>
         </div>
         <div class="po-editor">
@@ -4277,7 +4223,7 @@ function mountPOMS(host,scene,options={}){
           ${fixed&&r.withCabinet?`<label><small>柜体一口价 · ¥</small>${input('fixed',r.fixed)}</label>`:
             `<label><small>高 · m</small>${input('height',r.height)}</label><label><small>深 · m</small>${input('depth',r.depth)}</label>`}</div>
           <small>柜门材料</small>
-          <div class="po-options${flag('finish')}">${pomsFinishes.map(([name,,color],i)=>button('finish'+i,swatch(color,name),'',press(r.material===i,name))).join('')}</div>
+          <div class="po-options${flag('finish')}">${pimsFinishes.map(([name,,color],i)=>button('finish'+i,swatch(color,name),'',press(r.material===i,name))).join('')}</div>
           <div class="po-row po-parts${flag('parts')}">${icon('workflow',15)} <span>${r.stone?(r.stoneQty===null?'关联台面':'核定台面')+' <b>'+r.stone.toFixed(1)+' m</b>':'不含台面'}</span><em></em>${r.hingeQty===null?'':'核定'}铰链 <b>${r.hinges} 个</b></div>
           <div class="po-row po-calc"><div><small>当前空间</small><strong class="${flag('price')}">${money(r.amount)}</strong></div><em></em>${button('cabinet','SM 结构化报价','po-line')}${button('overview','汇总 '+icon('arrow-right',14),'po-main')}</div>
         </div>
@@ -4287,7 +4233,7 @@ function mountPOMS(host,scene,options={}){
     return bar('报价汇总','layers',currency())+`<div class="po-summary">
       <div class="po-row po-terms"><span>定金比例</span>${deposit()}<em></em><small>演示汇率　1 USD = 7.20 RMB</small></div>
       <div class="po-totals">${[['项目总价',data.total],['定金',data.down],['尾款',data.balance]].map(([label,n])=>`<div><small>${label}</small><strong>${money(n)}</strong></div>`).join('')}</div>
-      <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row${i===1?flag('wardrobe'):''}"><i>0${i+1}</i><b>${r.name}</b>${swatch(pomsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
+      <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row${i===1?flag('wardrobe'):''}"><i>0${i+1}</i><b>${r.name}</b>${swatch(pimsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
       <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('cabinet',icon('layers',15)+' SM 结构化报价','po-line'+flag('sm'))}${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
     </div>`
   }
@@ -4303,8 +4249,8 @@ function mountPOMS(host,scene,options={}){
     const automatic=r[quantity]===null
     return `<div class="po-controls">
       <div class="po-row"><small>${cabinet?'柜体材料':hardware?'五金类型':'台面材料'}</small>
-        <div class="po-toggle${flag('spec')}">${pomsParts[key].map(([name],i)=>button('spec'+i,name,'',press(r[key]===i,name))).join('')}</div>
-        <em></em><small>${cabinet?(fixed?'一口价':r.cabinet?'加 ¥180/m':'标准板材'):'¥'+pomsParts[key][r[key]][1]+'/'+unit}</small>
+        <div class="po-toggle${flag('spec')}">${pimsParts[key].map(([name],i)=>button('spec'+i,name,'',press(r[key]===i,name))).join('')}</div>
+        <em></em><small>${cabinet?(fixed?'一口价':r.cabinet?'加 ¥180/m':'标准板材'):'¥'+pimsParts[key][r[key]][1]+'/'+unit}</small>
       </div>
       ${cabinet?`<div class="po-row"><small>计价方式</small>${method(r)}<em></em>
         ${fixed?`<label class="po-row">¥ ${input('fixed',r.fixed)}</label>`:`<span>${r.length.toFixed(1)} m · ${r.finish}</span>`}</div>`:
@@ -4325,7 +4271,7 @@ function mountPOMS(host,scene,options={}){
     return bar('SM 结构化报价','layers',`<span class="po-tag">定制二部</span>`+currency())+spaces(data)+
       `<div class="po-sm">
         <div class="po-snapshot"><div class="po-row"><b>${r.name} · ${r.finish}</b><em></em>${button('room',icon('pencil',13)+' 尺寸','po-back')}</div>
-          <div class="po-draw">${pomsDrawing(r.name,r.length,r.finish,'render')}</div>
+          <div class="po-draw">${pimsDrawing(r.name,r.length,r.finish,'render')}</div>
           <div class="po-row"><small>${size(r)} mm</small></div>
         </div>
         <div class="po-items">${Object.entries(categories).map(([key,name])=>{
@@ -4345,8 +4291,8 @@ function mountPOMS(host,scene,options={}){
   }
 
   function docBar(){
-    const stage=pomsScenes.documents.indexOf(view)
-    const tabs=pomsScenes.documents.map((key,i)=>{
+    const stage=pimsScenes.documents.indexOf(view)
+    const tabs=pimsScenes.documents.map((key,i)=>{
       const text=['生成 PI','核对 Detail','下单表'][i]
       return `${i?icon('chevron-right',13):''}<span class="${stage===i?'po-current':stage>i?'po-done':''}"><i>${stage>i?icon('check',11):i+1}</i>${text}</span>`
     }).join('')
@@ -4371,14 +4317,14 @@ function mountPOMS(host,scene,options={}){
   function detail(data){
     return docBar()+`<div class="po-detail">
       <div class="po-row po-checkhead"><b>Detail · 核对明细</b><em></em><small>2 个空间 · ${money(data.total)}</small></div>
-      ${data.rooms.map((r,i)=>`<div class="po-row po-check"><div class="po-mini">${pomsDrawing(r.name,r.length,r.finish,'render')}</div>
+      ${data.rooms.map((r,i)=>`<div class="po-row po-check"><div class="po-mini">${pimsDrawing(r.name,r.length,r.finish,'render')}</div>
       <div><b>${r.name} · ${i?'衣柜':'地柜'}</b><p>${size(r)} mm</p><div class="po-row">${[
-        r.withCabinet?swatch(pomsFinishes[r.material][2],r.finish+' · '+r.board):'',
+        r.withCabinet?swatch(pimsFinishes[r.material][2],r.finish+' · '+r.board):'',
         r.hinges?r.fitting+' '+r.hinges+' 个':'',r.stone?r.slab+' '+r.stone+' m':''
       ].filter(Boolean).join('　')||'未选填项目'}</div></div>
       <em></em>${button('edit'+i,icon('pencil',14)+' 修改','po-line')}</div>`).join('')}
       <div class="po-row po-bind${flag('deal')}"><b>CRM 商机</b>
-        ${pomsDeals.map((deal,i)=>button('deal'+i,deal.split(' · ')[0],'',press(deal===data.deal,deal)+` title="${deal}"`)).join('')}
+        ${pimsDeals.map((deal,i)=>button('deal'+i,deal.split(' · ')[0],'',press(deal===data.deal,deal)+` title="${deal}"`)).join('')}
         <em></em>${data.deal?`<span>${icon('check-circle',14)} 已关联 ${data.deal.split(' · ')[1]}</span>`:'<small>点击商机即可关联</small>'}</div>
       <div class="po-row po-foot">${back('invoice','返回 PI')}<em></em><small>仅生成演示表格</small>${button('sheet','生成下单表 '+icon('arrow-right',15),'po-main'+flag('confirm'))}</div></div>`
   }
@@ -4389,16 +4335,16 @@ function mountPOMS(host,scene,options={}){
           ${button('detail',icon('git-fork',14)+(data.deal?'CRM 商机　'+data.deal:'关联 CRM 商机')+icon('chevron-right',13),'po-deal'+flag('link'))}</div>
         <table><thead><tr><th>空间</th><th>部位</th><th>尺寸 (mm)</th><th>材料</th><th>色卡 ▾</th><th>配件</th></tr></thead>
         <tbody>${data.rooms.map((r,i)=>{
-          const card=pomsCards.find(c=>c[0]===r.color)
+          const card=pimsCards.find(c=>c[0]===r.color)
           return `<tr><th rowspan="2">${r.name}</th><td>柜体</td><td>${size(r)}</td><td>${r.withCabinet?r.board:'—'}</td><td>${r.withCabinet?'随柜体':'—'}</td><td>${r.stone?r.slab+' '+Math.round(r.stone*1000):'—'}</td></tr>
             <tr><td>门板</td><td>${r.withCabinet?'按柜体配套':'—'}</td><td>${r.withCabinet?r.finish:'—'}</td><td class="po-cell">${r.withCabinet?button('card'+i,swatch(card[2],card[0])+icon('chevron-down',11),'',press(chosen===i,r.name+'色卡')):'—'}</td><td>${r.hinges?r.fitting+' × '+r.hinges:'—'}</td></tr>`
         }).join('')}</tbody></table>
-        <div class="po-row po-palette${flag('swatch')}">${room?`<b>${room.name}色卡</b><em></em>${pomsCards.map(([code,name,color],i)=>button('pick'+i,swatch(color,name),'',press(room.color===code,name))).join('')}`:icon('palette',16)+(data.rooms.some(r=>r.withCabinet)?' 点击蓝色单元格，选择各空间的门板色卡':' 未计入柜体，无需选色卡')}</div>
+        <div class="po-row po-palette${flag('swatch')}">${room?`<b>${room.name}色卡</b><em></em>${pimsCards.map(([code,name,color],i)=>button('pick'+i,swatch(color,name),'',press(room.color===code,name))).join('')}`:icon('palette',16)+(data.rooms.some(r=>r.withCabinet)?' 点击蓝色单元格，选择各空间的门板色卡':' 未计入柜体，无需选色卡')}</div>
         <div class="po-row po-foot">${back('detail','核对明细')}<em></em>${button('download-order',icon('download',16)+' 导出下单表 · Excel','po-main'+flag('export'))}</div></div>`
   }
 
   function render(){
-    const data=pomsCalculate(project)
+    const data=pimsCalculate(project)
     const layout=({room:quote,reprice:quote,overview:summary,cabinet:smQuote,hardware:smQuote,
       countertop:smQuote,invoice,detail,sheet:orderSheet})[view]
     const last=root.contains(document.activeElement)&&document.activeElement.dataset.po
@@ -4407,13 +4353,13 @@ function mountPOMS(host,scene,options={}){
     options.onView?.(view)
   }
   function refresh(){
-    project=pomsShared.data
+    project=pimsShared.data
     ready=!!project.issued
     if(!root.contains(document.activeElement))render()
   }
-  pomsShared.listeners.add(refresh)
+  pimsShared.listeners.add(refresh)
   function broadcast(){
-    for(const listener of pomsShared.listeners)if(listener!==refresh)listener()
+    for(const listener of pimsShared.listeners)if(listener!==refresh)listener()
   }
 
   // Scene playback runs on a private quote. Once a person has edited the project,
@@ -4446,7 +4392,7 @@ function mountPOMS(host,scene,options={}){
       [1400,'invoice','invoice','生成 PI，供客户核对。'],
       [1100,'invoice','export','可点击导出英文 PI。'],
       [1250,'detail','check','从 Detail 核对空间、尺寸和配置。'],
-      [1300,'detail','deal','关联对应的 CRM 商机。',()=>{project.deal=pomsDeals[0]}],
+      [1300,'detail','deal','关联对应的 CRM 商机。',()=>{project.deal=pimsDeals[0]}],
       [1250,'sheet','link','从明细生成下单表，沿用商机关联。'],
       [1200,'sheet','swatch','选择门板色卡。'],
       [1550,'sheet','export','导出含色卡与配件的下单表。',r=>{r.color='W-03'}]
@@ -4455,7 +4401,7 @@ function mountPOMS(host,scene,options={}){
   function showStep(){
     const [delay,key,focus,note,change]=story[frame]
     view=key;flash=focus;left=delay/speed
-    if(!pomsShared.edited)change?.(project.rooms[0])
+    if(!pimsShared.edited)change?.(project.rooms[0])
     if(scene==='pricing')mode=focus==='plan'||focus==='length'?'plan':'render'
     if(scene==='documents'){
       ready=frame>=2
@@ -4474,7 +4420,7 @@ function mountPOMS(host,scene,options={}){
     timer=setTimeout(()=>{
       if(!playing||destroyed)return
       if(++frame===story.length){
-        if(!pomsShared.edited)pomsShared[scene]=project
+        if(!pimsShared.edited)pimsShared[scene]=project
         playing=false;frame=-1;options.onFinish?.()
         return
       }
@@ -4484,18 +4430,18 @@ function mountPOMS(host,scene,options={}){
   function play(from){
     if(destroyed)return
     if(from){
-      if(!pomsScenes[scene].includes(from))return
+      if(!pimsScenes[scene].includes(from))return
       pause();frame=-1
     }
     if(playing)return
     playing=true
     if(frame<0){
-      const previous=scene==='smquote'?pomsShared.pricing:scene==='documents'?(pomsShared.smquote||pomsShared.pricing):null
-      const base=previous||pomsShared.data
-      project=pomsShared.edited?pomsShared.data:{...base,index:0,rooms:base.rooms.map(r=>({...r}))}
+      const previous=scene==='smquote'?pimsShared.pricing:scene==='documents'?(pimsShared.smquote||pimsShared.pricing):null
+      const base=previous||pimsShared.data
+      project=pimsShared.edited?pimsShared.data:{...base,index:0,rooms:base.rooms.map(r=>({...r}))}
       folded=false;frame=from?story.findIndex(([,key])=>key===from):0
       // Seek directly to this clip with the preceding sample selections in place.
-      if(!pomsShared.edited)for(let i=0;i<frame;i++)story[i][4]?.(project.rooms[0])
+      if(!pimsShared.edited)for(let i=0;i<frame;i++)story[i][4]?.(project.rooms[0])
       showStep()
     }
     schedule()
@@ -4507,21 +4453,21 @@ function mountPOMS(host,scene,options={}){
   function reset(){
     if(destroyed)return
     pause();frame=-1;chosen=-1;view=start;flash='';folded=false
-    project=pomsShared.data;mode=project.mode;ready=!!project.issued
+    project=pimsShared.data;mode=project.mode;ready=!!project.issued
     render()
   }
   function manual(usePreview=true){
     pause();frame=-1;flash=''
-    if(usePreview&&project!==pomsShared.data&&!pomsShared.edited){
-      Object.assign(pomsShared.data,project,{mode,issued:ready})
-      pomsShared.edited=true
+    if(usePreview&&project!==pimsShared.data&&!pimsShared.edited){
+      Object.assign(pimsShared.data,project,{mode,issued:ready})
+      pimsShared.edited=true
       broadcast()
     }
-    project=pomsShared.data
+    project=pimsShared.data
     options.onManual?.()
   }
   function jump(key){
-    if(destroyed||!pomsScenes[scene].includes(key))return
+    if(destroyed||!pimsScenes[scene].includes(key))return
     manual(false);view=key;chosen=-1;folded=false
     if(key==='room')mode='render'
     if(key==='reprice'){mode='plan';flash='length'}
@@ -4530,20 +4476,20 @@ function mountPOMS(host,scene,options={}){
   }
 
   function saveFile(kind){
-    const bytes=pomsWorkbook(kind,pomsCalculate(project))
+    const bytes=pimsWorkbook(kind,pimsCalculate(project))
     const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))
     const link=document.createElement('a')
-    link.href=url;link.download=`POMS-DEMO-026-${kind==='pi'?'PI':'下单表'}.xlsx`
+    link.href=url;link.download=`PIMS-DEMO-026-${kind==='pi'?'PI':'下单表'}.xlsx`
     link.click()
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   }
   function invalidate(){
     project.checked=project.issued=ready=false
-    pomsShared.edited=true
+    pimsShared.edited=true
   }
   function edit(r,field,value,live=false){
     const [,min,max,step]=ranges[field]
-    r[field]=pomsRound(Math.round(Math.min(max,Math.max(min,value))/step)*step)
+    r[field]=pimsRound(Math.round(Math.min(max,Math.max(min,value))/step)*step)
     if(field==='hingeQty')r.withHardware=true
     if(field==='stoneQty')r.withCountertop=true
     if(field==='fixed')r.withCabinet=true
@@ -4556,7 +4502,7 @@ function mountPOMS(host,scene,options={}){
     if(live){
       // Retain focus, cursor position and the next click target during partial numbers.
       const preview=document.createElement('div')
-      const data=pomsCalculate(project)
+      const data=pimsCalculate(project)
       preview.innerHTML=scene==='pricing'?quote(data):smQuote(data)
       for(const selector of ['.po-spaces strong','.po-tab[aria-pressed=true]','.po-draw','.po-parts',
         '.po-calc strong','.po-open .po-expand','.po-open .po-rule','.po-open .po-auto','.po-smfoot']){
@@ -4581,13 +4527,13 @@ function mountPOMS(host,scene,options={}){
   root.addEventListener('focusout',e=>{
     const field=e.target.dataset.field
     if(!field)return
-    const r=pomsCalculate(project).rooms[project.index]
+    const r=pimsCalculate(project).rooms[project.index]
     const value=r[field]??(field==='hingeQty'?r.hingeDefault:r.length)
     e.target.value=value.toFixed(ranges[field][3]===1?0:1)
   })
   root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.field)e.target.blur()})
   function go(key){
-    const target=Object.keys(pomsScenes).find(id=>pomsScenes[id].includes(key))
+    const target=Object.keys(pimsScenes).find(id=>pimsScenes[id].includes(key))
     if(target!==scene){options.onNav?.(target,key);return}
     view=key;chosen=-1;folded=false
     if(scene==='documents'&&view!=='invoice')ready=true
@@ -4598,13 +4544,13 @@ function mountPOMS(host,scene,options={}){
     const r=project.rooms[project.index]
     if(key.startsWith('download-')){saveFile(key.slice(9));return}
     if(key==='generate'){
-      project.issued=ready=true;pomsShared.edited=true;broadcast()
+      project.issued=ready=true;pimsShared.edited=true;broadcast()
       flash='invoice';go('invoice');return
     }
     if(/^edit\d$/.test(key)){
       project.index=Number(key.at(-1));broadcast();go('cabinet');return
     }
-    if(Object.values(pomsScenes).some(keys=>keys.includes(key))){go(key);return}
+    if(Object.values(pimsScenes).some(keys=>keys.includes(key))){go(key);return}
     if(key==='render'||key==='plan'){
       mode=project.mode=key;view=key==='render'?'room':'reprice'
     }else if(/^room\d$/.test(key)){
@@ -4622,24 +4568,24 @@ function mountPOMS(host,scene,options={}){
       if(project.deposit!==ratio)project.issued=ready=false
       project.deposit=ratio
     }else if(/^deal\d$/.test(key)){
-      const deal=pomsDeals[Number(key.at(-1))]
+      const deal=pimsDeals[Number(key.at(-1))]
       project.deal=project.deal===deal?'':deal;flash='deal'
     }else if(/^card\d$/.test(key)){
       const index=Number(key.at(-1))
       chosen=chosen===index?-1:index
     }else if(/^pick\d$/.test(key)){
-      project.rooms[chosen].color=pomsCards[Number(key.at(-1))][0];chosen=-1
+      project.rooms[chosen].color=pimsCards[Number(key.at(-1))][0];chosen=-1
     }else if(/^(minus|plus)/.test(key)){
       const field=key.split('-')[1]||'length'
-      const current=pomsCalculate(project).rooms[project.index]
+      const current=pimsCalculate(project).rooms[project.index]
       const value=r[field]??(field==='hingeQty'?current.hingeDefault:r.length)
       edit(r,field,value+(key.startsWith('minus')?-1:1)*(field==='hingeQty'?1:.2));return
     }else{
       if(key==='fixed'||key==='formula'){
-        r.fixed=key==='fixed'?r.fixed??pomsCalculate(project).rooms[project.index].formula:null
+        r.fixed=key==='fixed'?r.fixed??pimsCalculate(project).rooms[project.index].formula:null
         r.withCabinet=true
       }else if(/^finish\d$/.test(key)){
-        r.material=Number(key.at(-1));r.color=pomsCards[r.material][0]
+        r.material=Number(key.at(-1));r.color=pimsCards[r.material][0]
         r.withCabinet=true;view='room'
       }else if(key.startsWith('include-')){
         const part=key.slice(8),field=enabled[part]
@@ -4652,7 +4598,7 @@ function mountPOMS(host,scene,options={}){
       }else return
       invalidate();flash=scene==='pricing'?'price':'line'
     }
-    pomsShared.edited=true
+    pimsShared.edited=true
     render();broadcast()
   }
   root.addEventListener('click',e=>{
@@ -4661,7 +4607,7 @@ function mountPOMS(host,scene,options={}){
   })
   render()
   if(options.autoplay)play()
-  return {play,pause,jump,reset,destroy(){pause();destroyed=true;pomsShared.listeners.delete(refresh);root.remove()}}
+  return {play,pause,jump,reset,destroy(){pause();destroyed=true;pimsShared.listeners.delete(refresh);root.remove()}}
 }
 
 const drawingRooms=['厨房','衣帽间','主卧','餐厅','客厅']
@@ -4896,9 +4842,9 @@ function mountDrawing(host,scene,options={}){
 // A single example moves through the four stages of each web product.
 // The introduction is independent from edits in the detailed demos below it.
 function mountJourney(host,scene,options={}){
-  const quote=scene==='poms-intro'
-  const features=quote?products.POMS.slice(1):products.CRM.slice(1)
-  const sample=quote?pomsCalculate(pomsProject()):null
+  const quote=scene==='pims-intro'
+  const features=quote?products.PIMS.slice(1):products.CRM.slice(1)
+  const sample=quote?pimsCalculate(pimsProject()):null
   const price=n=>'¥'+n.toLocaleString('en-US')
   const steps=quote?[
     ['图纸已识别','已识别 5 个空间，选取厨房和衣帽间报价'],
@@ -4915,7 +4861,7 @@ function mountJourney(host,scene,options={}){
   root.className='journey'
   host.replaceChildren(root)
   root.innerHTML=`<div class="jr-window">
-    <div class="jr-bar">${brand(24)}<b>${quote?'POMS':'CRM'}</b><i>/</i>${quote?'报价工作台':'销售工作台'}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
+    <div class="jr-bar">${brand(24)}<b>${quote?'PIMS':'CRM'}</b><i>/</i>${quote?'报价工作台':'销售工作台'}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
     <div class="jr-top"><strong>${quote?'Aurora Villa':'迪拜酒店项目'}</strong><span>·</span>${quote?'全屋定制':'客房家具'} <em>示例项目</em></div>
     <div class="jr-steps">${features.map((f,i)=>`<button data-step="${i}" type="button">${icon(f.glyph,16)}${f.label}<i aria-hidden="true"></i></button>`).join('')}</div>
     <div class="jr-content"></div>
@@ -4945,7 +4891,7 @@ function mountJourney(host,scene,options={}){
       [['形式发票 PI','已生成'],['下单表','已生成'],['订单金额',price(sample.total)]]
     ]
     const art=i===0?drawingPlan(drawingSpaces(208),drawingColors,208,drawingRooms,3)
-      :`${pomsDrawing(room.name,room.length,room.finish)}<span>${room.name} · ${room.finish}</span>`
+      :`${pimsDrawing(room.name,room.length,room.finish)}<span>${room.name} · ${room.finish}</span>`
     return `<div class="jr-art">${art}</div>
       <div class="jr-summary"><strong>${icon(features[i].glyph,18)}${labels[i]}</strong>
       ${rows[i].map(([label,value])=>line(label,value)).join('')}</div>`
@@ -5011,7 +4957,7 @@ const releases={
     ['1.1','9 月 11 日','PM 工具进入会话侧栏','发送前比对译文与回译，选发资料、建档立项并查看公海预警。'],
     ['1.0','8 月 15 日','WhatsApp 云端托管','支持一次登录、多端同步，运营可以查看关联会话。']
   ],
-  POMS:[
+  PIMS:[
     ['1.3','12 月 24 日','AI 识图与空间拆分','拖入图纸后自动识别并命名空间，支持手动调整分界线和空间名称。'],
     ['1.2','12 月 18 日','从 PI 到下单表','先生成 PI，再关联 CRM 商机、核对明细，生成下单表。'],
     ['1.1','11 月 20 日','SM 结构化报价','按需核定柜体、五金和台面用量，更新项目总价。'],
@@ -5027,16 +4973,16 @@ const releases={
 // The same people, reviews and current selections stay in place across products.
 const sharedChoice={creator:0,review:0}
 const creators=[
-  ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
+  ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','PIMS','pricing','reprice'],
   ['销售','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
   ['研发','Wisdom 创客','AI 机器人','Wisdom 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
-  ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
+  ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','PIMS','documents','sheet']
 ]
 const reviews=[
   ['女','海外销售顾问','SCRM','客户刚问有没有英文图册，我就在对话旁边找到了。点开确认封面，直接发给他。'],
   ['老板','渠道运营经理','SCRM','这周询盘最多的渠道，立项却不多。有了这张看板，开会时我们就知道该从哪里查起。'],
   ['研发','项目销售经理','CRM','同事休假，我接手他的项目。打开客户档案就能看到上次谈到哪儿，接着跟客户确认交期就行。'],
-  ['设计','订单专员','POMS','厨房和衣帽间选了两种颜色。现在下单表里按空间列好色号，我和工厂核对起来方便多了。']
+  ['设计','订单专员','PIMS','厨房和衣帽间选了两种颜色。现在下单表里按空间列好色号，我和工厂核对起来方便多了。']
 ]
 function sectionLabel(prod,scene){
   const field=prod==='SCRM'&&boardViews.find(([id])=>id===scene)
@@ -5101,7 +5047,7 @@ const supportTopics=[
   ['lightbulb','产品建议',[
     ['SCRM 产品经理',['张奥']],
     ['CRM 产品经理',['谭文康']],
-    ['POMS 产品经理',['陈志良','李顺鹏']]
+    ['PIMS 产品经理',['陈志良','李顺鹏']]
   ]],
   ['headset','使用疑问',[
     ['实施顾问',['覃家宝','邓智仁','林家杰']]
@@ -5271,9 +5217,9 @@ const products={
              ['operations','chart-spline','运营看板','对比各渠道投放和转化'],
              ['dashboard','chart-column','业绩看板','查看 PM 和 SM 排名及业绩分布']]}
   ],
-  POMS:[
-    {id:'poms-intro',label:'POMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',
-     desc:'POMS 识别图纸，PM 按空间快速报价。<br>SM 核对用料，确认后生成 PI 和下单表。',
+  PIMS:[
+    {id:'pims-intro',label:'PIMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',
+     desc:'PIMS 识别图纸，PM 按空间快速报价。<br>SM 核对用料，确认后生成 PI 和下单表。',
      hint:'从一张图纸开始，查看同一个项目如何完成报价、核价和下单。'},
     {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',
      points:[['import','scan-search','拖入客户图纸，AI 识别户型'],['split','layers','自动划分空间，逐一命名'],['adjust','pencil','手动调整分界线和空间名称']],
@@ -5306,11 +5252,10 @@ const products={
      tone:'#008672',hint:'调整客房数量，生成一份模拟报价。'}
   ]
 }
-const apps=['SCRM','CRM','POMS']
+const apps=['SCRM','CRM','PIMS']
 const boardViews=products.SCRM.find(f=>f.id==='data').points
 const isData=id=>product==='SCRM'&&boardViews.some(([key])=>key===id)
-const parseApp=()=>location.hash.slice(1).split('/')[0].toUpperCase()
-let product=apps.includes(parseApp())?parseApp():'SCRM'
+let product
 const current=()=>products[product]
 const findScene=id=>current().find(f=>f.id===id)
 const pop=$('#pop')
@@ -5439,8 +5384,8 @@ function mountStage(el,inPop=false,callbacks={}){
   const screen=$('.demo-screen',el),fit=$('.demo-fit',el)
   const name=el.dataset.stage
   const feature=findScene(name)
-  const special={drawing:mountDrawing,'poms-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
-  const mount=special[name]||{POMS:mountPOMS,CRM:mountCRM,SCRM:mountChat}[product]
+  const special={drawing:mountDrawing,'pims-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
+  const mount=special[name]||{PIMS:mountPIMS,CRM:mountCRM,SCRM:mountChat}[product]
   const points=inPop?[]:$$('[data-point]',el.closest('[data-chapter]'))
   const marker=points.length?$('.clip-highlight',el.closest('[data-chapter]')):null
   let selectedView,progress,slide
@@ -5666,13 +5611,16 @@ function render(){
   scrollSpy()
 }
 function route(){
-  const [prod,id]=location.hash.replace('#','').split('/')
+  // Keep shared quotation bookmarks on the same chapter without adding a history entry.
+  const hash=location.hash.replace(/^#poms(?:\/poms-intro)?(?=\/|$)/i,'#pims')
+  if(hash!==location.hash)history.replaceState(history.state,'',hash)
+  const [prod,id]=hash.slice(1).split('/')
   const target=apps.includes(prod.toUpperCase())?prod.toUpperCase():'SCRM'
   if(target!==product){product=target;render()}
   const legacy={chat:'cloud',materials:'pm',sales:'dashboard'}
-  const dest=target==='POMS'&&['pi','order'].includes(id)?'documents':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
+  const dest=target==='PIMS'&&['pi','order'].includes(id)?'documents':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
   navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
-  if(target==='POMS'&&id==='order')instances.find(c=>c.name==='documents')?.jump('detail')
+  if(target==='PIMS'&&id==='order')instances.find(c=>c.name==='documents')?.jump('detail')
   scrollSpy()
 }
 document.addEventListener('click',e=>{
@@ -5722,7 +5670,6 @@ document.addEventListener('visibilitychange',()=>instances.forEach(p=>document.h
 window.addEventListener('scroll',()=>{if(!navigationLock){navigationLock=true;requestAnimationFrame(()=>{scrollSpy();navigationLock=false})}},{passive:true})
 window.addEventListener('popstate',()=>{closePop();route()})
 if('scrollRestoration'in history)history.scrollRestoration='manual'
-render()
 route()
 
 
