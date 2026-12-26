@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>营销 OS · SCRM、CRM 与 POMS</title>
-<meta name="description" content="敬城集团一站式营销工具，包含 SCRM 云端托管、PM 工具、AI 员工、AI 销冠和数据看板，以及 CRM 商机管理与 POMS 快速报价。">
+<meta name="description" content="敬城集团 George Group 一站式营销工具，包含 SCRM 云端托管、PM 工具箱、AI 员工、AI 销冠和数据看板，以及 CRM 商机管理与 POMS 快速报价。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='24' fill='%233065ff'/%3E%3Cpath d='M50 14 81 32v36L50 86 19 68V32ZM33 67V41l17-10 17 10v26M46 66V49l4-2 4 2v17' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <!-- ISC License
@@ -247,17 +247,24 @@ dialog[open]{animation:enter-pop .25s ease}
 .tour .copy,.tour .points{min-width:0}
 .tour [data-point] span{text-wrap:pretty}
 .tour [data-point]{scroll-margin-top:calc(var(--nav) + var(--bar) + 12px)}
-#overview h1{font-size:clamp(45px,4.76vw,70px);line-height:1.12;letter-spacing:-.055em}
-#overview h1 span{display:inline-block;font-size:.647em;line-height:1.34;letter-spacing:-.045em}
+#overview h1{font-size:min(3.32vw,48px);line-height:1.18;letter-spacing:-.045em}
+[data-tour=SCRM] .chapter .eyebrow{font-size:clamp(18px,1.5vw,22px);font-weight:620;gap:.48em}
+[data-tour=SCRM] .chapter .eyebrow svg{width:1.26em;height:1.26em;stroke-width:1.95}
+#overview h1 span{display:inline-block;font-size:1.31em;line-height:1.23;margin-top:.18em;letter-spacing:-.048em}
 #overview .copy p{max-width:27em;font-size:clamp(15px,1.28vw,18.5px);letter-spacing:0;text-wrap:balance}
 @media(min-width:881px){
 [data-tour=SCRM] .chapter>.grid-section{padding-block:70px;column-gap:4%;grid-template-columns:39% 57%;min-height:clamp(530px,44vw,680px)}
 [data-tour=SCRM] .left-ui>.grid-section{grid-template-columns:57% 39%}
 .scene-rep h2,.scene-pricing h1{letter-spacing:-.055em}
-.scene-pm h2{white-space:nowrap}.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(33px,3.4vw,54px)}
+[data-tour=SCRM] .jump a{font-size:clamp(16px,1.32vw,18px)}
+[data-tour=SCRM] .jump a svg{width:1.31em;height:1.31em}
+.scene-cloud .copy h2{font-size:clamp(32px,3.48vw,52px)}
+.scene-data .copy h2{font-size:clamp(32px,3.54vw,55px)}
+.scene-pm h2{white-space:nowrap}
+.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(33px,3.4vw,54px)}
 }
 @media(max-width:880px){
-#overview h1{font-size:clamp(38px,8vw,58px)}
+#overview h1{font-size:min(8.35vw,50px)}
 #overview .copy p{margin-inline:auto}
 .jump-wrap{width:97%}
 .jump a{flex-direction:column;gap:4px;font-size:13px}
@@ -268,8 +275,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump a{font-size:clamp(10.5px,2.9vw,12px);gap:5px}.jump a svg{width:17px;height:17px}
 .jump a:after{left:7%;right:7%}
 .scene-rep h2,.scene-documents h2{font-size:clamp(30px,8.2vw,41px)}
-#overview h1{font-size:clamp(34px,10.8vw,52px)}
-#overview h1 span{font-size:.668em}
+.scene-cloud .copy h2{font-size:min(8.55vw,38px)}
 #overview .copy p{font-size:clamp(13px,3.7vw,15px)}
 }
 
@@ -315,6 +321,36 @@ dialog[open]{animation:enter-pop .25s ease}
 .nav-down{font-size:12px;width:auto;padding-inline:9px}
 .nav-down span{display:inline}
 .nav-down svg{display:none}
+}
+
+/* A single highlight travels with the PM clip. All four rows share a height. */
+.scene-pm .points{
+  position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;
+  --row-height:clamp(42px,3.45vw,52px)
+}
+.scene-pm .points button{
+  width:100%;height:var(--row-height);padding:0 10px 0 0;
+  transition:color .28s,transform .48s cubic-bezier(.2,.72,.22,1)
+}
+.scene-pm .points button .glyph:last-child{margin-left:auto}
+.scene-pm .points button span{padding-right:12px}
+.scene-pm .points button[aria-pressed=true]{color:#1954c5;font-weight:570;transform:translateX(4px)}
+.pm-highlight{
+  position:absolute;z-index:-1;inset:0 -8px auto -12px;pointer-events:none;
+  height:var(--row-height);overflow:hidden;border-radius:10px;
+  background:linear-gradient(97deg,#eaf2ff,#f4f8ff);
+  transform:translateY(calc(var(--index,0) * (var(--row-height) + 4px)));
+  transition:transform .48s cubic-bezier(.2,.72,.22,1)
+}
+.pm-highlight i{
+  position:absolute;bottom:0;left:7px;right:7px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#2b6cf3,#80afff);transform:scaleX(0);transform-origin:left
+}
+@media(max-width:600px){
+  .scene-pm .points{--row-height:40px}
+  .scene-pm .points button span{padding-right:4px}
+  .scene-pm .points button{font-size:clamp(12px,3.53vw,15px)}
+  .pm-highlight{left:-9px;right:-6px}
 }
 
 /* Shared shell for the simplified SCRM client, always drawn at 680 × 460. */
@@ -2133,12 +2169,12 @@ function mountChat(host,scene,options={}){
     if(feedback){let toast=document.createElement('div');toast.className='sc-feedback';toast.role='status';toast.textContent=feedback;root.appendChild(toast)}
     options.onView?.(['archive','project'].includes(view)?'customer':view)
   }
-  function reset(){
+  function reset(draw=true){
     pause();clearTimeout(phase);again=false;view=initial;who=acct=filter=provider=0;preview=sent=-1
     hasNew=showCn=group=false;feedback=customer=project=reply=draft=''
-    overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=followed=drawer=finished=false
+    overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=!!options.startDraft;followed=drawer=finished=false
     translated=typed='';aiState='summary';answers=['','',''];linked=[true,true,true,false]
-    cursor=0;remaining=0;render()
+    cursor=0;remaining=0;if(draw)render()
   }
   function handle(key){
     clearTimeout(phase);feedback=''
@@ -2194,7 +2230,7 @@ function mountChat(host,scene,options={}){
       if(view==='summary')aiState='summary'
     }
     render()
-    if(feedback)phase=setTimeout(()=>{feedback='';q('.sc-feedback')?.remove()},1700)
+    if(feedback&&!(playing&&scene==='pm'))phase=setTimeout(()=>{feedback='';q('.sc-feedback')?.remove()},1700)
   }
   function highlight(sel){
     const target=q(sel), hand=q('.sc-hand')
@@ -2242,24 +2278,50 @@ function mountChat(host,scene,options={}){
     sequence.push([350,'对照周边成交示例，安排样板间方案',()=>{finished=true;const tail=q('.ak-answer small');if(tail)tail.hidden=false}])
     return sequence
   }
-  function makeSteps(from){
-    const stories={
-      overview:intakeFlow.map(({delay,note},i)=>[delay,note,()=>{if(i)advanceLead(i)}]),
-      pm:[
-        [0,'先在当前会话输入中文',()=>{trayClosed=confirming=translateOn=true;provider=0;translated='';view='translate';render();highlight('.tx-send')}],
-        [950,'发送前弹出两路译文与回译',()=>handle('sendtext')],
-        [3150,'对照语气和回译，选择要发送的版本',()=>{handle('provider-1');highlight('[data-cmd="provider-1"]')}],
-        [2650,'确认译文后再发给客户',()=>{handle('sendtext');highlight('.tx-send')}],
-        [2000,'从营销资料中选择图册',()=>{handle('materials');highlight('.sc-senddoc')}],
-        [1650,'把图册发送到当前会话',()=>handle('doc-0')],
-        [1800,'从会话快速创建客户',()=>handle('customer')],
-        [1900,'沿用客户信息，继续立项',()=>handle('next')],
-        [1900,'公海预警提醒 PM 及时跟进',()=>handle('follow')],
-        [1850,'联系客户并记录后续安排',()=>handle('contact')],
-        [2000,'发送前对照两种译文',()=>handle('translate')]
-      ]
+  // The active row, its progress line and the demo share the same clip boundaries.
+  function toolboxSteps(from){
+    const clips=[
+      ['translate',7500,[
+        [0,'先在当前会话输入中文',()=>{
+          trayClosed=true;view='translate';render();highlight('.tx-send')
+        }],
+        [1100,'发送前对照多路译文和回译',()=>handle('sendtext')],
+        [3600,'按语气和回译选择译文',()=>{handle('provider-1');highlight('[data-cmd="provider-1"]')}],
+        [5250,'确认后发送给客户',()=>{handle('sendtext');highlight('.tx-send')}]
+      ]],
+      ['materials',5000,[
+        [0,'从营销资料中选择图册',()=>handle('materials')],
+        [1250,'选中酒店客房家具图册',()=>highlight('.sc-senddoc')],
+        [2600,'一键发送到当前会话',()=>handle('doc-0')]
+      ]],
+      ['customer',6500,[
+        [0,'从当前会话新建客户',()=>handle('customer')],
+        [1400,'确认客户信息，进入下一步',()=>highlight('[data-cmd="next"]')],
+        [2250,'沿用客户资料新建项目',()=>handle('next')],
+        [3650,'确认项目名称和交付周期',()=>highlight('[data-cmd="create"]')],
+        [4450,'项目已创建，关联客户档案',()=>handle('create')]
+      ]],
+      ['follow',5100,[
+        [0,'收到公海预警，查看跟进记录',()=>{sent=-1;handle('follow')}],
+        [1650,'提醒 PM 及时联系客户',()=>highlight('[data-cmd="contact"]')],
+        [2850,'发送资料并记录下一步跟进安排',()=>handle('contact')]
+      ]]
+    ]
+    let offset=0,previous=0
+    const rows=[]
+    for(const [,duration,frames] of clips.slice(Math.max(0,clips.findIndex(([key])=>key===from)))){
+      for(const [at,note,draw] of frames){
+        rows.push([offset+at-previous,note,at?draw:()=>{draw();options.onSegment?.(duration)}])
+        previous=offset+at
+      }
+      offset+=duration
     }
-    let rows=stories[scene]
+    return [...rows,[offset-previous,'',null]]
+  }
+  function makeSteps(from){
+    if(scene==='pm'&&!['summary','research','value','selected'].includes(from))return toolboxSteps(from)
+    let rows
+    if(scene==='overview')rows=intakeFlow.map(({delay,note},i)=>[delay,note,()=>{if(i)advanceLead(i)}])
     if(from==='research'||from==='value')rows=investigation()
     else if(from==='summary')rows=linkSteps()
     else if(from==='selected')rows=[
@@ -2298,7 +2360,10 @@ function mountChat(host,scene,options={}){
   }
   function play(from){
     if(playing&&!from)return
-    if(from){
+    if(scene==='pm'&&(again||from)&&!['summary','research','value','selected'].includes(from)){
+      // Avoid flashing the translation overlay when restarting at a later clip.
+      reset(false)
+    }else if(from){
       pause();clearTimeout(phase);again=false;cursor=remaining=0
       preview=-1;sent=-1;hasNew=false;feedback=''
     }else if(again)reset()
@@ -4408,15 +4473,15 @@ function wireSections(){
 
 const products={
   SCRM:[
-    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'从询盘到成交',line:'敬城集团一站式营销工具',tone:'#2768ef',loop:true,
+    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'敬城集团 George Group',line:'一站式营销工具',tone:'#2768ef',loop:true,
      desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
      hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
-    {id:'cloud',label:'云端托管',glyph:'cloud',title:'一次登录，',line:'长效托管',tone:'#2768ef',still:true,
+    {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端查看，仅占用 WhatsApp 官方一个登录席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
-    {id:'pm',label:'PM 工具',glyph:'panels-top-left',title:'多语种',line:'无缝翻译',tone:'#266ae4',loop:true,
-     points:[['translate','languages','对照两路译文和回译，确认后再发'],['materials','folder-open','预览营销资料，选好直接发给客户'],['customer','user-round-plus','新建客户，沿用客户信息创建项目'],['follow','bell','公海预警提醒跟进，客户不掉公海']],
+    {id:'pm',label:'PM 工具箱',navLabel:'PM 工具',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',loop:true,
+     points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方选一条译文，再点发送。也可以切换语言、选发资料或查看公海预警。'},
-    {id:'rep',label:'AI 员工',glyph:'bot',title:'7×24 小时接待，',line:'挖掘 6 要素',tone:'#2568e2',loop:true,
+    {id:'rep',label:'AI 员工',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',loop:true,
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
      hint:'设置客户未回复时的激活计划，查看线索分配、接收和后续沟通。'},
     {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'读懂会话，',line:'看清项目价值。',tone:'#764ae7',loop:true,
@@ -4498,7 +4563,7 @@ function stage(f,isPop=false){
 }
 function featureCopy(f){
   if(!f.points)return `<p>${f.desc}</p>`
-  return `<div class="points" aria-label="${f.label}功能">${f.points.map(([key,glyph,caption,detail])=>`<button data-action="feature" data-id="${f.id}" data-point="${key}" aria-pressed="false" ${detail?`aria-label="${caption}"`:''}>${icon(glyph,17)}<span>${detail?`<b>${caption}</b><small>${detail}</small>`:caption}</span>${icon('chevron-right',14)}</button>`).join('')}</div>`
+  return `<div class="points" aria-label="${f.label}功能">${f.id==='pm'?'<div class="pm-highlight" aria-hidden="true"><i></i></div>':''}${f.points.map(([key,glyph,caption,detail])=>`<button data-action="feature" data-id="${f.id}" data-point="${key}" aria-pressed="false" ${detail?`aria-label="${caption}"`:''}>${icon(glyph,17)}<span>${detail?`<b>${caption}</b><small>${detail}</small>`:caption}</span>${icon('chevron-right',14)}</button>`).join('')}</div>`
 }
 function hero(f){
   return `<section class="intro" id="${f.id}" data-chapter="${f.id}">
@@ -4520,7 +4585,7 @@ function chapter(f,i){
   return `<section class="chapter scene-${f.id} ${i%2?'left-ui':''}" id="${f.id}" data-chapter="${f.id}" aria-labelledby="title-${f.id}" style="--tone:${f.tone}">
    <div class="wrap grid-section">
    <div class="copy"><div class="eyebrow">${icon(f.glyph,19)} ${f.label}</div>
-     <h2 id="title-${f.id}">${f.id==='pm'?f.title+f.line:f.title+'<br>'+f.line}</h2>${featureCopy(f)}
+     <h2 id="title-${f.id}">${f.title}<br>${f.line}</h2>${featureCopy(f)}
    </div>
    ${stage(f)}
    </div></section>`
@@ -4528,7 +4593,7 @@ function chapter(f,i){
 function chapters(){
   const items=current().slice(product==='SCRM'?1:0)
   items.push({id:'updates',label:'迭代历史',glyph:'history'})
-  const links=items.map(f=>`<a href="#${product.toLowerCase()}/${f.id}" data-go="${f.id}" data-jump="${f.id}">${icon(f.glyph,20)}<span>${f.label}</span></a>`).join('')
+  const links=items.map(f=>`<a href="#${product.toLowerCase()}/${f.id}" data-go="${f.id}" data-jump="${f.id}">${icon(f.glyph,20)}<span>${f.navLabel||f.label}</span></a>`).join('')
   return `<nav class="jump" aria-label="${product} 功能导航"><div class="wrap jump-wrap">${links}</div></nav>`
 }
 function productTour(){
@@ -4540,12 +4605,30 @@ function mountStage(el,inPop=false,callbacks={}){
   const name=el.dataset.stage
   const feature=findScene(name)
   const mount=product==='POMS'?mountPOMS:product==='CRM'?mountCRM:name==='data'?mountBoards:name==='rep'?mountRep:mountChat
-  let selectedView
+  const points=inPop?[]:$$('[data-point]',el.closest('[data-chapter]'))
+  const marker=name==='pm'&&!inPop?$('.pm-highlight',el.closest('[data-chapter]')):null
+  let selectedView,progress,slide
+  function onSegment(duration){
+    if(!marker||motionOff.matches)return
+    progress?.cancel()
+    progress=$('i',marker).animate({transform:['scaleX(0)','scaleX(1)']},{duration,fill:'forwards'})
+  }
   const onView=key=>{
+    const changed=selectedView&&key!==selectedView
     selectedView=key
-    if(!inPop)$$('[data-point]',el.closest('[data-chapter]')).forEach(btn=>{
-      btn.setAttribute('aria-pressed',String(btn.dataset.point===key))
-    })
+    points.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.point===key)))
+    if(marker){
+      const index=points.findIndex(btn=>btn.dataset.point===key)
+      marker.hidden=index<0
+      if(index>=0)marker.style.setProperty('--index',index)
+      if(changed&&!motionOff.matches){
+        slide?.cancel()
+        slide=screen.firstElementChild.animate(
+          [{opacity:.12,transform:'translateY(46px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:480,easing:'cubic-bezier(.2,.72,.22,1)'}
+        )
+      }
+    }
     callbacks.onView?.(key)
   }
   let isPlaying=false,complete=false,hasInteracted=false,seen=false,autoTimer,autoResume=false
@@ -4557,6 +4640,8 @@ function mountStage(el,inPop=false,callbacks={}){
   ro.observe(fit);resize()
   function update(state,finished=false){
     isPlaying=state;complete=finished
+    if(progress&&progress.playState==='paused'&&state)progress.play()
+    if(progress&&progress.playState==='running'&&!state)progress.pause()
     el.classList.toggle('is-playing',state)
     const control=$('.play-small',el)
     if(control){
@@ -4568,13 +4653,16 @@ function mountStage(el,inPop=false,callbacks={}){
   }
   function interact(){
     clearTimeout(autoTimer);hasInteracted=true;autoResume=false
+    progress?.cancel();progress=null
     update(false)
   }
   const panel=mount(screen,name,{
-    autoplay:false,inPop,onView,onStep:callbacks.onStep,
+    autoplay:false,inPop,onView,onSegment,onStep:callbacks.onStep,
+    startDraft:Boolean(marker)&&!motionOff.matches,
     onFinish(){
       update(false,true);callbacks.onFinish?.()
       if(!inPop&&(feature.loop||name===current()[0].id)&&!hasInteracted&&!motionOff.matches){
+        if(marker){play();return}
         autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted&&fit.clientWidth)play()},product==='SCRM'?2300:4300)
       }
     },
@@ -4589,14 +4677,23 @@ function mountStage(el,inPop=false,callbacks={}){
       }
     }
   })
-  function play(from){clearTimeout(autoTimer);if(complete)panel.reset();update(true);panel.play(from)}
+  function play(from){clearTimeout(autoTimer);if(complete&&name!=='pm')panel.reset();update(true);panel.play(from)}
   function cue(key){
-    if((name==='rep'&&key==='assign')||(name==='copilot'&&['summary','research','value'].includes(key))){
+    if(marker&&!motionOff.matches){
+      // Choosing a chapter starts its clip, then continues through the rest.
+      hasInteracted=false;seen=true;autoResume=false
+      play(key)
+    }else if((name==='rep'&&key==='assign')||(name==='copilot'&&['summary','research','value'].includes(key))){
       interact();play(key)
     }else panel.jump?.(key)
   }
   function suspend(){clearTimeout(autoTimer);if(isPlaying){autoResume=!hasInteracted;panel.pause();update(false)}}
-  function toggle(){hasInteracted=true;autoResume=false;if(isPlaying)suspend();else play()}
+  function toggle(){
+    hasInteracted=true;autoResume=false
+    if(isPlaying){suspend();return}
+    if(marker)hasInteracted=false
+    play(marker&&!progress&&!motionOff.matches?selectedView:undefined)
+  }
   function reset(){suspend();panel.reset();update(false)}
   let observer
   if(!inPop&&!feature.still){
@@ -4615,7 +4712,7 @@ function mountStage(el,inPop=false,callbacks={}){
     observer.observe(fit)
   }
   function refresh(){if(observer){observer.unobserve(fit);observer.observe(fit)}}
-  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){panel.jump?.(key)},destroy(){clearTimeout(autoTimer);observer?.disconnect();ro.disconnect();panel.destroy()}}
+  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
   return api
 }
 function theater(id,autoplay=true,view){
