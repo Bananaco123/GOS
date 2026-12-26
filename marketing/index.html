@@ -1162,25 +1162,56 @@ svg{display:block;flex-shrink:0}
   box-shadow: 0 1px 4px #112c5f22;
 }
 .an-heading { gap: 10px; font-size: 15px; }
-.an-ops-rank { padding: 20px 22px; }
-.an-ops-rank .an-heading { font-size: 17px; height: 24px; margin-bottom: 16px; }
-.an-ops-rank .an-heading small { margin-left: auto; font-size: 13px; }
-.an-operators { display: grid; gap: 14px; }
-.an-operators button {
-  display: grid; grid-template-columns: 42px 1fr 85px 180px 20px; align-items: center; gap: 20px;
-  padding: 0 22px; height: 90px; border: 1px solid var(--an-line); border-radius: 13px; text-align: left;
-  box-shadow: 0 2px 5px #19265b05;
+.an-operations {
+  display: grid;
+  gap: 14px;
+  padding: 12px 16px 14px;
 }
-.an-operators button:first-child { background: linear-gradient(100deg,#f1f6ff,#fff); border-color:#d6e4ff; }
-.an-operators button:hover { border-color:#729cf0; background: #f5f9ff; }
-.an-operators .an-place { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; font-size:19px; }
-.an-operators strong { font-size:17px; }
-.an-operators button > span { display: grid; gap: 4px; font-size: 18px; }
-.an-operators small { font-size:13px; }
-.an-operators .an-op-score { position:relative; }
-.an-operators .an-op-score i { height:4px; position:absolute; top:calc(100% + 4px); width:100%; }
-.an-operators .an-op-score em { background: #6796ed; }
-.an-operators svg { color: var(--an-blue); }
+.an-operations .an-heading { margin-bottom: 7px; }
+.an-operations .an-heading small { margin-left: auto; }
+.an-operations .an-heading small b { color: #225bc6; margin-left: 3px; font-size: 13px; }
+.an-operations .an-tiles > div { padding: 8px 11px; }
+.an-operations .an-tiles strong { margin-top: 3px; }
+.an-operators { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.an-window .an-op-card {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  height: 86px;
+  border: 1px solid var(--an-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.an-window button.an-op-card { border-color: #cadbfd; background: linear-gradient(105deg,#f4f8ff,#fff); }
+.an-window button.an-op-card:hover { border-color: #82aaf7; background: #f1f6ff; }
+.an-op-card .an-person svg { margin-left: auto; color: var(--an-blue); }
+.an-op-values { display: grid; grid-template-columns: 37% auto; }
+.an-op-values b { display: block; font-size: 16px; }
+.an-funnel {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 3px;
+  padding: 9px 12px 12px;
+  border: 1px solid var(--an-line);
+  border-radius: 10px;
+  text-align: center;
+}
+.an-funnel span { color: #576884; font-size: 13px; }
+.an-funnel b { margin-left: 4px; font-size: 16px; color: #1c2e4c; }
+.an-flow {
+  height: 46px;
+  margin-top: 6px;
+  transform-origin: left center;
+  background: linear-gradient(105deg,var(--from),var(--to));
+  clip-path: polygon(0 var(--in),100% var(--out),100% calc(100% - var(--out)),0 calc(100% - var(--in)));
+}
+.an-funnel > :nth-child(1) { --in: 0%; --out: 7%; --from: #295be0; --to: #3575ef; }
+.an-funnel > :nth-child(2) { --in: 7%; --out: 14%; --from: #3575ef; --to: #4896f7; }
+.an-funnel > :nth-child(3) { --in: 14%; --out: 21%; --from: #4896f7; --to: #3aaff1; }
+.an-funnel > :nth-child(4) { --in: 21%; --out: 27%; --from: #3aaff1; --to: #24b5ca; }
+.an-funnel > :nth-child(5) { --in: 27%; --out: 31%; --from: #24b5ca; --to: #14ae97; }
+.an-funnel > :first-child .an-flow { border-radius: 5px 0 0 5px; }
 .an-drawer.an-operator-drawer { width: 450px; padding: 0 16px; }
 .an-operator-drawer .an-drawer-head { margin-inline: -16px; }
 .an-operator-drawer .an-profile { padding: 0 16px; height: 63px; margin-block: 14px; font-size:16px; }
@@ -1284,10 +1315,36 @@ svg{display:block;flex-shrink:0}
   box-shadow: 0 2px 5px #35578706;
   text-align: left;
 }
-.an-pm-1 { --accent: #0ea589; }
-.an-pm-2 { --accent: #8267d8; }
-.an-pm-3 { --accent: #df9a36; }
-.an-window .an-pm-card:hover { background: #f6faff; box-shadow: 0 2px 7px #1547b811; }
+.an-window .an-masked {
+  --accent: #d9e2f1;
+  user-select: none;
+  pointer-events: none;
+  background: #fcfdff;
+  overflow: hidden;
+}
+/* Blur only the placeholder strokes so the dashboard grid stays sharp. */
+.an-masked > span {
+  display: block;
+  height: 18px;
+  filter: blur(4px);
+  opacity: .8;
+  background:
+    linear-gradient(#a7b6cd 0 0) left center / 19% 10px,
+    linear-gradient(#cfdae9 0 0) 34% center / 22% 9px,
+    linear-gradient(#c2d2e9 0 0) right center / 15% 14px;
+  background-repeat: no-repeat;
+}
+.an-masked > span + span {
+  height: 38px;
+  background:
+    linear-gradient(#c8d3e3 0 0) 0% 2px / 22% 8px,
+    linear-gradient(#a1b2c9 0 0) 0% 24px / 32% 12px,
+    linear-gradient(#c8d3e3 0 0) 66% 2px / 25% 8px,
+    linear-gradient(#a4b6cf 0 0) 72% 24px / 31% 12px;
+  background-repeat: no-repeat;
+}
+.an-masked:nth-child(odd) > span { width: 92%; }
+.an-window button.an-pm-card:hover { background: #f6faff; box-shadow: 0 2px 7px #1547b811; }
 .an-pm-card .an-badge { margin-left: auto; }
 .an-pm-values { display: grid; grid-template-columns: 1fr 1fr 22px; align-items: center; }
 .an-pm-values small { display: block; margin-bottom: 2px; font-size: 12px; }
@@ -3277,28 +3334,57 @@ function mountAnalytics(host, scene, options = {}) {
     return `<div class="an-tiles">${values.map(([title, value, glyph]) =>
       `<div><span>${title}${glyph ? icon(glyph, 14) : ''}</span><strong>${value}</strong></div>`).join('')}</div>`
   }
-  // Keep the ranking and the opened person's distribution on the same small fixture.
-  const operators = [
-    ['林**',242338,['观澜公寓','金湾酒店','云海别墅','枫林展厅','临港办公中心','星河酒店','松林住宅','南湾公寓'],[1,2,0,0,1,0,2,0]],
-    ['陈**',196192,['西岸公寓','格林花园','银湾度假村','松山别墅','湖畔酒店','环港会所','竹林小院'],[0,2,1,2,0,0,1]],
-    ['杨**',171860,['滨河酒店','青山花园','海岸会所','星光公寓','山麓展厅','林间别院'],[2,1,0,0,1,0]]
-  ].map(([name,sales,names,states])=>({name,sales,items:names.map((project,i)=>({project,stage:states[i]}))}))
+  // Retain the card layout without rendering anyone else's name, metrics or controls.
+  function maskedCard(kind,id) {
+    const rank=kind==='pm'?' data-rank="pm-'+id+'"':''
+    return `<div class="an-${kind}-card an-masked"${rank} aria-hidden="true" inert>
+      <span></span><span></span>
+    </div>`
+  }
+  const operator = {
+    name:'林**', sales:242338,
+    items:['观澜公寓','金湾酒店','云海别墅','枫林展厅','临港办公中心','星河酒店','松林住宅','南湾公寓']
+      .map((project,i)=>({project,stage:[1,2,0,0,1,0,2,0][i]}))
+  }
+  // Other operators contribute only to the team totals. Partial wins count as deals.
+  const opsTotals = {
+    spend:46826, incoming:535, inquiries:379, connected:246,
+    sales:operator.sales+196192+171860,
+    projects:operator.items.length+7+6,
+    deals:operator.items.filter(r=>r.stage>0).length+4+3
+  }
   function operations(){
-    return `<section class="an-ops-rank" aria-label="运营排名">
-      ${heading('团队总览','<small>本月业绩排名</small>')}
-      <div class="an-operators">${operators.map((m,i)=>`
-        <button type="button" data-an="operator-${i}" aria-haspopup="dialog" aria-label="查看${m.name}的运营详情">
-          <b class="an-place an-top-${i+1}">${i+1}</b>
-          <strong>${m.name}</strong>
-          <span><small>立项数</small><b>${m.items.length}</b></span>
-          <span class="an-op-score"><small>业绩金额</small><b>${money(m.sales)}</b>
-            <i><em data-meter="operator-${i}" style="width:${percent(m.sales/operators[0].sales)}"></em></i></span>
-          ${icon('chevron-right',18)}
-        </button>`).join('')}</div>
-    </section>`
+    const t=opsTotals
+    const funnel=[['进线',t.incoming],['询盘',t.inquiries],['建联',t.connected],['立项',t.projects],['成交',t.deals]]
+    return `<div class="an-operations">
+      <section aria-label="数据概览">
+        ${heading('数据概览','<small>本月</small>')}
+        ${tiles([['投放消耗',money(t.spend),'chart-column'],['广告进线',t.incoming,'message-square'],
+          ['有效线索',t.inquiries,'user-check'],['业绩金额',money(t.sales),'hand-coins']])}
+      </section>
+      <section aria-label="运营排名">
+        ${heading('团队总览','<small>按业绩金额排名</small>')}
+        <div class="an-operators">
+          <button type="button" class="an-op-card" data-an="operator-0" aria-haspopup="dialog" aria-label="查看${operator.name}的运营详情">
+            <span class="an-person"><strong>${operator.name}</strong><b class="an-badge an-top-1">第 1 名</b>${icon('chevron-right',16)}</span>
+            <span class="an-op-values">
+              <span><small>立项数</small><b>${operator.items.length}</b></span>
+              <span><small>业绩金额</small><b>${money(operator.sales)}</b></span>
+            </span>
+          </button>
+          ${maskedCard('op',1)}${maskedCard('op',2)}
+        </div>
+      </section>
+      <section aria-label="阶段漏斗">
+        ${heading('阶段漏斗',`<small>进线成交率 <b>${percent(t.deals/t.incoming)}</b></small>`)}
+        <div class="an-funnel">${funnel.map(([name,count])=>`<div>
+          <span>${name} <b>${count}</b></span><div class="an-flow" aria-hidden="true"></div>
+        </div>`).join('')}</div>
+      </section>
+    </div>`
   }
   function operatorDrawer(){
-    const {name,sales,items}=operators[detail]
+    const {name,sales,items}=operator
     const labels=['待成交','部分成交','全部成交']
     return `<button type="button" class="an-shade" data-an="dismiss" tabindex="-1" aria-label="返回运营看板"></button>
       <div class="an-drawer an-operator-drawer" role="dialog" aria-label="运营详情">
@@ -3306,7 +3392,7 @@ function mountAnalytics(host, scene, options = {}) {
           <button type="button" data-an="close" aria-label="关闭运营详情">${icon('x',17)}</button>
         </div>
         <div class="an-profile">
-          <strong>${name}</strong><span class="an-badge an-top-${detail+1}">第 ${detail+1} 名</span>
+          <strong>${name}</strong><span class="an-badge an-top-1">第 1 名</span>
           <small>本月业绩</small><strong>${money(sales)}</strong>
         </div>
         ${heading('项目分布',`<span>共 ${items.length} 个项目</span>`)}
@@ -3335,7 +3421,7 @@ function mountAnalytics(host, scene, options = {}) {
       ${heading('业绩概览','<small>PM · 海外创客中心</small>')}
       ${tiles(totals)}
       ${heading('团队总览',tabs('个人排名口径',[['amount','按业绩额'],['rate','按达成率']],sort))}
-      <div class="an-pm-grid">${list.map((m,i)=>`<button type="button" class="an-pm-card an-pm-${m.id}" data-rank="pm-${m.id}" data-an="member-pm-${m.id}" aria-haspopup="dialog" aria-label="查看 ${m.name} 的业绩详情">
+      <div class="an-pm-grid">${list.map((m,i)=>m.id!==0?maskedCard('pm',m.id):`<button type="button" class="an-pm-card an-pm-${m.id}" data-rank="pm-${m.id}" data-an="member-pm-${m.id}" aria-haspopup="dialog" aria-label="查看 ${m.name} 的业绩详情">
         <span class="an-person">${identity(m)}<b class="an-badge an-top-${i+1}">TOP ${i+1}</b></span>
         <span class="an-pm-values">
           <span><small>${label()}业绩</small><strong>${money(m.amount)}</strong></span>
@@ -3360,12 +3446,7 @@ function mountAnalytics(host, scene, options = {}) {
     const list = members()
     const m = list.find(member => member.id === detail)
     const rank = field => list.filter(member => member[field] > m[field]).length + 1
-    const names = [
-      ['港湾办公中心',projects[5],'湖畔样板间','南岸联排住宅','绿洲公寓'],
-      ['滨江展示中心',projects[3],'西区会所','港湾办公楼','长滩度假村'],
-      ['绿洲商务酒店','中央公馆','城市会客厅','北岸写字楼','城南民宿'],
-      [projects[4],'新城购物中心','红杉公寓','蓝湾精品酒店','柏林艺术馆']
-    ][m.id]
+    const names = ['港湾办公中心',projects[5],'湖畔样板间','南岸联排住宅','绿洲公寓']
     const amounts = projectSplit(m.amount,[7,6,5,4,3])
     const payments = projectSplit(m.received,[7,7,5,5,3])
     const totals = [[comparisonLabel(),money(comparisonAmount(m))],[label()+'业绩',money(m.amount)],
@@ -3535,11 +3616,10 @@ function mountAnalytics(host, scene, options = {}) {
     animate(el,[{transform:from,opacity:0},{transform:to,opacity:1,offset:.8},{transform:to+' scale(.82)'}],640)
   }
   function select(key) {
-    const [action,id,index] = key.split('-')
+    const [action,id] = key.split('-')
     if (action==='current'||action==='previous') month=Number(action==='previous')
-    else if (action==='operator') detail=+id
+    else if (key==='operator-0'||key==='member-pm-0') detail=0
     else if (action==='amount'||action==='rate') sort=key
-    else if (action==='member') detail=+index
     else if (action==='dismiss'||action==='close') detail=null
     else if (action==='team') {role=id;field='count';ascending=false}
     else if (action==='field') {ascending=field===id&&!ascending;field=id}
@@ -3572,7 +3652,7 @@ function mountAnalytics(host, scene, options = {}) {
   }
   const itinerary = {
     projects:[[1900,'phase-1'],[4500,'phase-2'],[8350,'phase-3'],[11000]],
-    operations:[[2250,'operator-0'],[4200,pan],[8050,'close'],[9350]],
+    operations:[[5300,'operator-0'],[7250,pan],[11100,'close'],[12400]],
     dashboard:[[2600,'member-pm-0'],[5100,pan],[11000,'close'],[12400]]
   }[scene]
   const frames=itinerary.flatMap(([time,action])=>typeof action==='string'
@@ -3614,6 +3694,17 @@ function mountAnalytics(host, scene, options = {}) {
     if (!running||manual) {
       running=true;manual=false;frame=elapsed=0;scrollTarget=null
       initial();render()
+      if(scene==='operations'&&!reduced) {
+        // Stagger only the opening tour. Closing a detail returns to the finished funnel.
+        elements('.an-operations > section').forEach((el,i)=>el.animate(
+          [{opacity:.15,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+          {delay:i*850/speed,duration:520/speed,fill:'backwards',easing:'ease-out'}
+        ))
+        elements('.an-flow').forEach((el,i)=>el.animate(
+          [{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+          {delay:(1900+220*i)/speed,duration:290/speed,fill:'backwards',easing:'ease-out'}
+        ))
+      }
       options.onSegment?.(frames.at(-1)[0])
     }
     root.getAnimations?.({subtree:true}).forEach(a=>{if(a.playState==='paused')a.play()})
@@ -5527,7 +5618,7 @@ const products={
      hint:'切换项目阶段查看商机，点击运营或 PM 的排名卡片查看个人项目明细。',
      points:[['projects','square-chart-gantt','工作台','按成交阶段跟踪项目和商机'],
              ['operations','chart-spline','运营看板','查看运营排名和项目分布'],
-             ['dashboard','chart-column','业绩看板','查看 PM 排名和本月业绩来源']]}
+             ['dashboard','chart-column','业绩看板','查看部门 PM、SM 业绩情况']]}
   ],
   PIMS:[
     {id:'pims-intro',label:'PIMS 简介',glyph:'layers',title:'George Group',line:'智能报价',tone:'#2768ef',
