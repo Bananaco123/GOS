@@ -163,6 +163,14 @@ dialog[open]{animation:enter-pop .25s ease}
 .view-count{font-size:14px;min-width:36px;text-align:center;color:#6e7786;font-variant-numeric:tabular-nums}
 .view-bottom .view-play{color:white;background:#1c202e}
 .view-bottom .view-play:hover{background:var(--blue)}
+.board-shortcuts{display:flex;align-items:center;justify-content:center;gap:4px}
+.board-shortcuts button{width:auto;white-space:nowrap;padding:0 12px;background:none;border-radius:8px}
+.board-shortcuts button[aria-pressed=true]{color:var(--blue);background:#eef4ff;font-weight:600}
+@media(max-width:520px){
+  .pop-stage .view-bottom:has(.board-shortcuts){flex-wrap:wrap;justify-content:center}
+  .view-guidance:has(.board-shortcuts){flex:0 0 100%;order:-1}
+  .board-shortcuts button{padding-inline:9px}
+}
 @media(max-width:1100px){
 :root{--gutter:4vw;--nav:67px;--bar:68px}
 .headrow{gap:2vw}.app-nav{margin-left:1.5vw;gap:3.6vw}#top-menu{gap:2vw;font-size:14px}.nav-down{padding-inline:14px}
@@ -295,7 +303,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .intro .hero-body{padding-top:33px;gap:26px}
 }
 
-/* Static images use the same two-column section as the other capabilities. */
+/* Cloud previews and board chapters have longer descriptions. */
 .scene-cloud .points button,.scene-data .points button{gap:8px;min-height:39px}
 .scene-cloud .points button span{line-height:1.7}
 .scene-data .points button{min-height:44px}
@@ -304,8 +312,6 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-data .points small{font-size:.94em;font-weight:400;color:#747e8f}
 .scene-data .points button[aria-pressed=true] b{color:var(--blue)}
 .scene-data .points button[aria-pressed=true] small{color:#39485e}
-.scene-data .an-window{pointer-events:none}
-.scene-data .an-window *{animation:none;transition:none}
 @media(min-width:881px){
 [data-tour=SCRM] .scene-cloud>.grid-section{grid-template-columns:54% 42%}
 .scene-cloud .points button{font-size:clamp(13px,1.17vw,17px)}
@@ -784,7 +790,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-chat{height:386px;display:grid;grid-template-rows:72px 222px 40px;gap:11px;padding:14px 15px 16px}
 .rp-bubbles{display:flex;flex-direction:column;justify-content:space-between}
 .rp-bubbles>div{display:flex;align-items:center;gap:9px}
-.rp-bubbles span{max-width:475px;padding:7px 12px;background:white;box-shadow:0 1px 3px #1e395b12;border-radius:3px 11px 11px 11px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-bubbles span:where(:not(.sc-initial)){max-width:475px;padding:7px 12px;background:white;box-shadow:0 1px 3px #1e395b12;border-radius:3px 11px 11px 11px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-bubbles span>svg{display:inline-block;vertical-align:middle;color:#dc5c4f;margin-right:6px}
 .rp-bubbles .rp-out{justify-content:flex-end}
 .rp-out span{background:#dbe9ff;border-radius:11px 3px 11px 11px}
 .rp-out i{width:26px;height:26px;background:var(--rp-blue)}
@@ -1211,6 +1218,45 @@ dialog[open]{animation:enter-pop .25s ease}
   row-gap: 8px;
 }
 .an-heading { gap: 10px; font-size: 15px; }
+.an-overall { grid-template-rows: 64px 113px 30px 121px; }
+.an-overall .an-table thead th { height: 23px; }
+.an-overall .an-table tbody button { height: 22px; }
+.an-overall .an-table td small { display: none; }
+.an-overall .an-levels span { line-height: 16px; }
+.an-ops-rank > .an-heading { height: 28px; }
+.an-ops-rank > .an-heading small { margin-left: auto; }
+.an-operators { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 3px; }
+.an-operators button {
+  display: grid; gap: 3px; padding: 9px 10px; height: 82px;
+  background: linear-gradient(115deg,#fffbf1,white 76%);
+  border: 1px solid #ebe1c9; border-radius: 9px;
+  text-align: left; box-shadow: 0 2px 4px #20487706;
+}
+.an-operators button:nth-child(2) { background: linear-gradient(115deg,#f4f8ff,white 76%); border-color: #dae4f3; }
+.an-operators button:nth-child(3) { background: linear-gradient(115deg,#fff7f1,white 76%); border-color: #f1e3d5; }
+.an-operators button:hover { border-color: #6793f2; transform: translateY(-1px); }
+.an-operators button > span { display: flex; gap: 7px; align-items: center; font-weight: 600; }
+.an-operators button > span + span { color: var(--an-muted); font-size: 12px; font-weight: 400; }
+.an-operators button > span + span b { font-size: 15px; color: #182c46; letter-spacing: -.2px; }
+.an-operators svg { margin-left: auto; color: var(--an-blue); }
+.an-operators small { font-size: 11px; }
+.an-return { display: flex; align-items: center; gap: 4px; color: var(--an-blue); font-size: 12px; padding: 4px 6px; }
+.an-return:hover { background: #edf4ff; }
+.an-analysis .an-ratios, .an-analysis .an-table, .an-ops-rank { animation: an-rise .36s ease-out; }
+@keyframes an-rise { from { opacity:.4; transform:translateY(12px); } }
+.an-drawer.an-operator-drawer { width: 510px; }
+.an-distribution { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.an-distribution span { flex:1; text-align:center; padding: 6px 0; font-size: 12px; border-radius: 6px; }
+.an-distribution b { margin-left: 5px; }
+.an-distribution span:first-child, .op-stage-0 { background: #fef2df; color: #a36413; }
+.an-distribution span:nth-child(2), .op-stage-1 { background: #e8efff; color: #295bc0; }
+.an-distribution span:nth-child(3), .op-stage-2 { background: #ddf6ee; color: #117963; }
+.an-distribution span:last-child, .op-stage-3 { background: #e9edf4; color: #5a6a85; }
+.an-op-records { height: 170px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color:#bacbe3 transparent; border-radius: 9px; background:white; border:1px solid var(--an-line); }
+.an-op-records > div { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; align-items: center; height: 42px; padding: 0 14px; border-bottom: 1px solid #edf1f8; }
+.an-op-records span:not(:last-child) { color: var(--an-muted); font-size:12px; }
+.an-op-records [class^="op-stage-"] { padding: 3px 6px; font-size:11px; border-radius: 5px; min-width: 56px; text-align: center; }
+
 .an-heading strong {
   display: flex;
   gap: 8px;
@@ -1303,43 +1349,50 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-window i em { height: 100%; display: block; background: #4783f9; border-radius: inherit; }
 .an-ratios > div:nth-child(2) em { background: #19ae97; }
 .an-ratios > div:nth-child(3) em { background: #8676ef; }
-.an-comparison { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 16px; height: 378px; gap: 12px; }
-.an-squad { border: 1px solid var(--an-line); border-radius: 11px; padding: 0 10px; }
-.an-squad .an-heading { height: 41px; padding: 0 4px; }
-.an-squad .an-heading small { margin-left: auto; }
-.an-summary {
+.an-performance {
   display: grid;
-  grid-template-columns: 1fr auto;
-  border-radius: 8px;
-  padding: 9px 11px;
-  background: linear-gradient(105deg,#eef4ff,#f5f8ff);
-  font-size: 12px;
-  color: #526b92;
+  grid-template-rows: 20px 58px 30px minmax(0,1fr);
+  gap: 8px;
+  height: 378px;
+  padding: 12px 16px 14px;
 }
-.an-summary > div + div { text-align: right; }
-.an-summary strong { font-size: 17px; color: #194db7; display: block; margin-top: 2px; }
-.an-sm .an-summary { background: linear-gradient(105deg,#e9f8f6,#f2fbfa); color: #42756f; }
-.an-sm .an-summary strong, .an-rankings .an-above { color: #07836e; }
-.an-sm .an-heading strong::before, .an-sm .an-score em { background: #15ae95; }
-.an-rankings button, .an-score-labels {
+.an-performance .an-heading small { margin-left: auto; }
+.an-performance > .an-tiles { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 7px; }
+.an-performance > .an-tiles > div { padding: 7px 9px; }
+.an-performance > .an-tiles strong { font-size: 16px; margin-top: 3px; }
+:is(.an-performance,.an-pm-detail) .an-tiles > div:first-child { background: #fff; border-color: var(--an-line); color: inherit; }
+:is(.an-performance,.an-pm-detail) .an-tiles > div:nth-child(2) { background: #eff5ff; border-color: #cddfff; color: #174dae; }
+.an-pm-grid {
   display: grid;
-  grid-template-columns: 68px 1fr 65px 14px;
-  align-items: center;
-  gap: 4px;
-  padding: 0 6px;
-  width: 100%;
-  text-align: right;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: 8px;
 }
-.an-score-labels { height: 36px; color: var(--an-muted); font-size: 12px; }
-.an-score-labels span:first-child { text-align: left; }
-.an-sorted { color: var(--an-blue); font-weight: 600; }
-.an-sorted::after { content: " ↓"; }
-.an-rankings button { height: 51px; border-top: 1px solid #edf1f6; border-radius: 0; }
-.an-rankings button:hover { border-radius: 6px; background: #f3f7ff; color: var(--an-blue); }
-.an-rankings button svg { color: #8c9fbd; }
-.an-identity { display: flex; align-items: center; gap: 7px; font-weight: 500; }
-.an-score { letter-spacing: -.1px; font-weight: 600; }
-.an-score i { margin-top: 4px; height: 4px; }
+.an-window .an-pm-card {
+  display: grid;
+  grid-template-rows: 18px 38px 22px;
+  gap: 5px;
+  align-content: center;
+  padding: 7px 11px;
+  border: 1px solid var(--an-line);
+  border-left: 3px solid var(--accent,var(--an-blue));
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 5px #35578706;
+  text-align: left;
+}
+.an-pm-1 { --accent: #0ea589; }
+.an-pm-2 { --accent: #8267d8; }
+.an-pm-3 { --accent: #df9a36; }
+.an-window .an-pm-card:hover { background: #f6faff; box-shadow: 0 2px 7px #1547b811; }
+.an-pm-card .an-badge { margin-left: auto; }
+.an-pm-values { display: grid; grid-template-columns: 1fr 1fr 22px; align-items: center; }
+.an-pm-values small { display: block; font-size: 11px; }
+.an-pm-values strong { display: block; font-size: 16px; letter-spacing: -.25px; }
+.an-pm-values .achieved { color: #088061; }
+.an-pm-values svg { width: 22px; height: 22px; border-radius: 50%; padding: 4px; color: var(--an-blue); background: #ebf3ff; }
+.an-pm-advice { display: flex; gap: 4px; align-items: center; padding: 0 7px; border-radius: 5px; background: #f4f7fe; font-size: 11px; color: #526585; }
+.an-pm-advice svg, .an-pm-advice b { color: #295ab7; }
 .an-person { gap: 6px; height: 19px; font-size: 14px; }
 .an-person small { font-size: 11px; }
 .an-level { border-radius: 4px; font-size: 10px; line-height: 14px; font-weight: 500; padding: 0 4px; color: #2663cb; background: #edf4ff; }
@@ -1386,7 +1439,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-expanded .an-stages { flex-direction: column; width: 80px; padding: 0; gap: 0; border-radius: 0; flex: none; }
 .an-expanded .an-stages button { flex-direction: column; border-radius: 0; background: #f8fafe; border-bottom: 1px solid var(--an-line); }
 .an-expanded .an-stages button[aria-pressed=true] { background: #ebf3ff; box-shadow: inset -3px 0 var(--an-blue); }
-.an-progress { display: grid; grid-template-columns: 158px 1fr; flex: 1; gap: 11px; padding: 9px 11px; }
+.an-progress { display: grid; grid-template-columns: 158px minmax(0,1fr); flex: 1; min-width: 0; gap: 11px; padding: 9px 11px; }
 .an-projects { display: flex; flex-direction: column; gap: 6px; }
 .an-progress .an-heading { font-size: 13px; height: 27px; padding: 0 3px; }
 .an-progress .an-heading strong::before { display: none; }
@@ -1409,15 +1462,25 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-offers { border-left: 1px solid var(--an-line); padding-left: 10px; }
 .an-coverage { display: flex; align-items: center; gap: 10px; font-size: 11px; line-height: 25px; color: #426097; }
 .an-coverage i { flex: 1; }
-.an-lanes { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 7px; }
-.an-lanes button { height: 138px; border: 1px solid var(--an-line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-align: left; align-items: stretch; gap: 4px; }
-.an-lanes button > span { color: #28528e; background: #e4efff; line-height: 26px; font-size: 12px; text-align: center; }
-.an-lanes button:nth-child(2) span { background: #eeeafc; color: #69529a; }
-.an-lanes button:nth-child(3) span { background: #fff1dc; color: #935a11; }
+.an-lanes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 7px; }
+.an-lanes button { height: 138px; border: 1px solid var(--an-line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-align: left; align-items: stretch; gap: 3px; }
+.an-workbench [data-stage-tone="open"] { --step-bg:#e4efff; --step-color:#28528e; }
+.an-workbench [data-stage-tone="quote"] { --step-bg:#eeeafc; --step-color:#69529a; }
+.an-workbench [data-stage-tone="deposit"] { --step-bg:#fff1dc; --step-color:#935a11; }
+.an-workbench [data-stage-tone="order"] { --step-bg:#e3efff; --step-color:#285cc5; }
+.an-workbench [data-stage-tone="delivery"] { --step-bg:#dff5f5; --step-color:#0a746e; }
+.an-workbench [data-stage-tone="done"] { --step-bg:#e2f6e8; --step-color:#157045; }
+.an-workbench [data-stage-tone="lost"] { --step-bg:#f3f4f7; --step-color:#65738a; }
+.an-lanes button > span, .an-focus .an-tag { color: var(--step-color); background: var(--step-bg); }
+.an-lanes button > span { line-height: 25px; font-size: 12px; text-align: center; }
 .an-lanes strong, .an-lanes b, .an-lanes small { padding: 0 7px; }
-.an-lanes strong { margin: 5px 0 3px; }
-.an-lanes small { font-size: 11px; }
-.an-lanes b { font-size: 14px; }
+.an-lanes strong { margin: 4px 0 1px; line-height: 17px; }
+.an-lanes small { font-size: 11px; line-height: 15px; }
+.an-lanes b { font-size: 14px; line-height: 18px; }
+.an-lanes .an-share { display:flex; justify-content:space-between; }
+.an-share em { font-style:normal; font-variant-numeric:tabular-nums; }
+.an-lanes .an-result { display:flex; align-items:center; gap:4px; margin-top:2px; }
+.an-lanes .an-won { font-weight:550; color:#088061; }
 .an-focus { background: #f6f9fd; border-radius: 8px; padding: 9px 11px; font-size: 12px; margin-top: 10px; }
 .an-focus > div { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 7px; }
 .an-focus small { font-size: 11px; }
@@ -1472,27 +1535,38 @@ dialog[open]{animation:enter-pop .25s ease}
 .an-drawer .an-tiles strong { font-size: 14px; }
 .an-drawer .an-heading { margin: 10px 0 6px; font-size: 14px; }
 .an-drawer .an-heading span { margin-left: auto; font-size: 12px; color: var(--an-muted); }
-.an-records { display: grid; gap: 6px; }
+.an-pm-detail { display: flex; flex-direction: column; }
+.an-pm-detail > :not(.an-records) { flex: none; }
+.an-pm-detail .an-records {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  margin-bottom: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d1e4 transparent;
+}
 .an-record {
   display: grid;
-  grid-template-columns: auto 1fr 50%;
-  grid-template-rows: 18px 17px 7px;
-  gap: 3px 0;
-  align-items: center;
-  height: 65px;
-  padding: 7px 11px;
+  grid-template-rows: 18px 41px 4px;
+  gap: 6px;
+  height: 97px;
+  padding: 10px 11px;
   border: 1px solid var(--an-line);
   background: white;
   border-radius: 8px;
 }
+.an-record + .an-record { margin-top: 8px; }
+.an-record .an-color-0 { background: #fff0f0; color: #bb4246; }
+.an-record header { display: flex; align-items: center; }
+.an-record header b { margin-left: auto; color: #285fc1; font-size: 11px; }
+.an-record > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+.an-record small { padding: 4px 8px; border-radius: 5px; color: var(--an-muted); background: #f6f9fd; font-size: 11px; }
+.an-record small strong { display: block; font-size: 13px; color: #293750; }
+.an-record i { height: 4px; background: #edf2fa; }
 .an-tag { justify-self: start; font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #e5f9f3; color: #08765a; margin-left: 8px; }
 .an-color-1 { background: #fff3da; color: #aa6a0d; }
 .an-color-2 { background: #e7f0ff; color: #245dbe; }
-.an-record b { margin-left: auto; color: #285fc1; }
-.an-record small:first-of-type { grid-column: 1 / 3; }
-.an-record small strong { margin-left: 4px; color: #293750; }
-.an-record i { grid-column: 1 / -1; height: 4px; width: 100%; background: #edf2fa; border-radius: 6px; margin-top: 3px; }
-.an-record em { display: block; height: 100%; background: #427df0; border-radius: inherit; }
 .an-window button.an-cue { position: relative; z-index: 1; box-shadow: 0 0 0 2px #316bfa78, 0 0 0 5px #316bfa12; background: #f2f6ff; color: var(--an-blue); border-radius: 6px; }
 .an-pointer { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 3px #14295044); opacity: 0; }
 .an-tiles strong, .an-focus, .an-lanes, .an-overview { animation: an-update .32s ease-out; }
@@ -1774,7 +1848,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .platform-download:disabled{cursor:default;opacity:1;min-height:52px;-webkit-text-fill-color:currentColor}
 .platform-download[data-platform=windows]{color:#1a293e;background:#ffffffef;border-color:#d4dfef}
 .platform-download[data-platform=windows] svg{color:#2871d9}
-.version-head,.maker-detail a,.byline,.legal{display:flex;align-items:center}
+.version-head,.maker-detail a,.legal{display:flex;align-items:center}
 .version-head{gap:8px 15px;flex-wrap:wrap;margin-bottom:12px}
 .version-head>span{font-size:12px;color:#68738a;background:#eceff5;border-radius:16px;padding:4px 9px}
 #updates{min-width:0}
@@ -1805,43 +1879,51 @@ dialog[open]{animation:enter-pop .25s ease}
 .maker-detail a:hover{color:#122e8c}
 .maker-detail>*{animation:community-enter .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes community-enter{from{opacity:0;transform:translateY(8px)}}
-/* Keep each testimonial and its speaker together in the right column. */
+/* Each sliding figure carries its own speaker at left and quote at right. */
 .reviews{
-  padding:clamp(64px,6.6vw,96px) 0;color:white;overflow:clip;
+  padding:clamp(48px,5.2vw,76px) 0;color:white;overflow:clip;
   background:radial-gradient(ellipse 48% 118% at -3% 100%,#354c93,transparent),linear-gradient(135deg,#141f3f,#101426)
 }
-.review-grid{display:grid;grid-template-columns:40% 52%;gap:8%;align-items:center;text-align:left}
-#review-num{display:flex;gap:6px;margin-top:23px;width:152px}
+.review-grid{display:grid;gap:clamp(28px,3vw,44px);text-align:left}
+.review-heading{display:flex;align-items:center;gap:18px}
+#review-num{display:flex;gap:6px;margin-left:auto;width:152px}
 #review-num i{height:4px;border-radius:6px;background:#ffffff30;flex:1;overflow:hidden}
 #review-num .read{background:#a5c2ff}
 #review-num .reading:after{content:'';display:block;height:100%;background:#a5c2ff;border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
 @keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reviews blockquote{font-size:clamp(20px,1.7vw,27px);line-height:1.75;font-weight:475;letter-spacing:.1px;text-wrap:pretty;text-indent:-.5em}
-#review-text{min-height:calc(5.25em + 62px);display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
+#review-text{min-height:5.25em;display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
+#review-text figure{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%;align-items:center}
 #review-text .review-exit,#review-text .review-enter{grid-area:1/1;align-self:center}
 .review-exit{animation:review-leave .66s cubic-bezier(.4,0,.6,1) both}
 .review-enter{animation:review-arrive .82s .4s cubic-bezier(.22,.65,.3,1) both}
-@keyframes review-leave{to{opacity:0;transform:translateX(-16%)}}
-@keyframes review-arrive{from{opacity:0;transform:translateX(18%)}}
-.byline{margin-top:20px;gap:12px;color:#f2f6ff;font-size:15px;font-weight:520}
-.byline .person{width:42px;height:42px}
-.byline span{border-left:1px solid #ffffff35;padding-left:12px;font-size:13px;color:#bcccf1;letter-spacing:.025em}
-.community-note{display:block;font-size:12px;color:#b5c4e2;margin-top:17px}
+@keyframes review-leave{to{opacity:0;transform:translateX(-9%)}}
+@keyframes review-arrive{from{opacity:0;transform:translateX(10%)}}
+.byline{display:grid;align-items:center;grid-template-columns:auto auto 1fr;gap:5px 13px;color:#f2f6ff}
+.byline .person{grid-row:1/3;margin-right:4px}
+.byline strong{font-size:20px;font-weight:600}
+.byline span{border-left:1px solid #ffffff47;padding-left:13px;font-size:15px;color:#d8e5ff;line-height:1.1}
+.byline small{grid-column:2/-1;font-size:15px;color:#bdcdeb}
+.community-note{font-size:12px;color:#b5c4e2}
 @media(max-width:1000px){
-  .review-grid{grid-template-columns:34% 60%;gap:6%}
+  #review-text figure{grid-template-columns:35% minmax(0,1fr);gap:5%}
+  .byline{column-gap:10px}.byline .person{width:48px;height:48px;margin-right:0}
+  .byline strong{font-size:17px}.byline span,.byline small{font-size:14px}
+  .byline span{padding-left:10px}
   .reviews blockquote,#review-text{font-size:18px}
 }
 @media(max-width:700px){
   .reviews{padding:42px 0}
-  .review-grid{grid-template-columns:1fr;gap:24px}
-  .review-heading{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .review-grid{gap:26px}
+  .review-heading{display:grid;grid-template-columns:1fr auto;row-gap:9px}
   .reviews h2{font-size:26px}
-  #review-num{width:min(108px,30vw);margin-top:0}
-  .community-note{grid-column:1/-1;font-size:11px;margin-top:9px}
+  #review-num{width:min(108px,30vw);grid-area:1/2}
+  .community-note{grid-column:1/-1;font-size:11px}
   .reviews blockquote{font-size:17px;text-indent:0}
-  #review-text{font-size:17px;min-height:calc(5.25em + 48px)}
-  .byline{margin-top:14px;font-size:13px}
-  .byline .person{width:34px;height:34px}
+  #review-text{font-size:17px;min-height:calc(5.25em + 66px);align-content:start}
+  #review-text figure{grid-template-columns:1fr;gap:18px}
+  #review-text .review-exit,#review-text .review-enter{align-self:start}
+  .byline small,.byline span{font-size:13px}
 }
 @media(max-width:600px){
   .people{grid-template-columns:1fr 1fr 1.2fr 1fr;margin:26px 0 22px}
@@ -1851,7 +1933,7 @@ dialog[open]{animation:enter-pop .25s ease}
   .maker-detail p{font-size:14px;line-height:1.75}
 }
 @media(max-width:360px){
-  #review-text{min-height:calc(7em + 48px)}
+  #review-text{min-height:calc(7em + 66px)}
 }
 @media(prefers-reduced-motion:reduce){
   .review-grid{align-items:start}
@@ -1860,10 +1942,9 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 /* A task-based help directory shared by all products. */
 .support{display:grid;align-content:center;min-height:min(740px,100svh - var(--nav) - 93px);grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(44px,min(6vw,50svh - 276px),94px)}
-.support-intro{padding-top:16px}
-.support-intro h2{font-size:clamp(32px,3vw,44px);line-height:1.26;letter-spacing:-.04em;font-weight:620}
-.support-intro p,.support-topic,.support-names,.support-names button{display:flex;align-items:center}
-.support-intro p{gap:9px;color:var(--steel);font-size:clamp(14px,1.16vw,17px);line-height:1.6;margin-top:18px}
+.support h2{padding-top:16px;font-size:clamp(32px,3vw,44px);line-height:1.26;letter-spacing:-.04em;font-weight:620}
+.support-hint,.support-topic,.support-names,.support-names button{display:flex;align-items:center}
+.support-hint{justify-content:flex-end;gap:6px;color:#69748a;font-size:12px;line-height:1.6;margin-top:8px}
 .support-list{padding:0;margin:0;list-style:none}
 .support-list li{display:grid;grid-template-columns:clamp(118px,12vw,190px) 1fr;gap:14px;padding:23px 0}
 .support-list li+li{border-top:1px solid var(--divider)}
@@ -1896,8 +1977,7 @@ dialog[open]{animation:enter-pop .25s ease}
 }
 @media(max-width:880px){
   .support{grid-template-columns:1fr;gap:20px;padding-block:54px}
-  .support-intro{padding:0}
-  .support-intro p{margin-top:12px}
+  .support h2{padding:0}
 }
 @media(max-width:600px){
   .support{min-height:min(740px,100svh - var(--nav) - 83px);padding-block:42px 32px;gap:14px}
@@ -2055,19 +2135,19 @@ const brochures=[
 const chatContacts=[
   ['Alex M•••','迪拜','酒店采购','We need furniture for 120 hotel rooms in Dubai. Could you send a catalog?', '迪拜的酒店有 120 间客房需要家具，可以发份图册吗？','Sure, I’ll send our hotel collection.','The floor plans are ready.','AM','#3874d7',
     {product:'定制家具',type:'酒店 · 120 间',role:'业主方采购',stage:'方案确认',plan:'酒店',team:'中东项目组',
-     intro:'I need custom furniture in Dubai. I have the plans.',kind:'A hotel with 120 rooms.',kindCN:'一家有 120 间客房的酒店。',
+     intro:'I need custom furniture for a 120-room hotel in Dubai.',introCN:'迪拜一家有 120 间客房的酒店需要定制家具。',kind:'A hotel with 120 rooms.',
      roleEN:'I handle purchasing for the owner.',roleCN:'我负责业主方的采购。',stageEN:'We’re finalizing the design.',stageCN:'我们正在确认设计方案。'}],
   ['Ella K•••','伦敦','设计师','Could you share some options for a hotel lobby?','能分享几款酒店大堂的家具吗？','Of course. I’ll send our lounge collection.','We prefer warm, natural colors.','EK','#05947e',
     {product:'休闲沙发',type:'酒店大堂',role:'室内设计师',stage:'选材中',plan:'大堂',team:'欧洲项目组',
-     intro:'We need sofas in London. I have a floor plan.',kind:'It’s a hotel lobby.',kindCN:'是一个酒店大堂。',
+     intro:'We need lounge sofas for a hotel lobby in London.',introCN:'伦敦的酒店大堂需要休闲沙发。',kind:'It’s a hotel lobby.',
      roleEN:'I’m the interior designer.',roleCN:'我是室内设计师。',stageEN:'We’re selecting fabrics.',stageCN:'我们正在挑选面料。'}],
   ['Noah B•••','多伦多','餐厅业主','Do you make dining sets for restaurants?', '你们有商用餐桌椅吗？','Yes, we can also customize the finish.','Can we see the oak finish?','NB','#8873cb',
     {product:'餐桌椅',type:'餐厅 · 80 座',role:'餐厅业主',stage:'装修中',plan:'餐厅',team:'北美项目组',
-     intro:'I need dining sets in Toronto. The plans are ready.',kind:'It’s an 80-seat restaurant.',kindCN:'是一家有 80 个座位的餐厅。',
+     intro:'I need dining sets for an 80-seat restaurant in Toronto.',introCN:'多伦多一家 80 座的餐厅需要餐桌椅。',kind:'It’s an 80-seat restaurant.',
      roleEN:'Yes, I own the restaurant.',roleCN:'是的，我是这家餐厅的业主。',stageEN:'Renovation is underway.',stageCN:'餐厅正在装修。'}],
   ['Mia G•••','米兰','采购经理','Can we customize the headboards for our apartments?','公寓的床头板可以定制吗？','Yes. Please send the dimensions.','I will send you a drawing.','MG','#ce8654',
     {product:'定制床头板',type:'公寓 · 60 套',role:'采购经理',stage:'样板间确认',plan:'公寓',team:'欧洲项目组',
-     intro:'I have drawings for custom headboards in Milan.',kind:'It’s a block of 60 apartments.',kindCN:'是一栋有 60 套房的公寓。',
+     intro:'We need custom headboards for 60 apartments in Milan.',introCN:'米兰的 60 套公寓需要定制床头板。',kind:'It’s a block of 60 apartments.',
      roleEN:'I’m the purchasing manager.',roleCN:'我是项目的采购经理。',stageEN:'We’re reviewing the model unit.',stageCN:'我们正在确认样板间。'}]
 ]
 const chatPortrait=(c,size=27)=>`<span aria-hidden="true" class="sc-initial" style="width:${size}px;height:${size}px;background:${c[8]}">${c[7]}</span>`
@@ -2234,30 +2314,25 @@ function mountChat(host,scene,options={}){
      </div><div class="sc-submit">${button(pr?'create':'next',pr?'创建项目':'下一步','','sc-solid')}</div></aside>`
   }
 
-  // The opening message already establishes product, region and drawing availability.
-  // Receiving the file later confirms the same field, never a seventh attribute.
+  // The initial enquiry covers product, region and project type. The PDF completes field six.
   let leadFields,intakeFlow
   function selectLead(){
     overviewStep=0
     const c=contacts[who],details=c[9]
-    const introCN=who?`${c[1]}的项目需要${details.product}，已有图纸。`:'迪拜的项目需要定制家具，已有图纸。'
     leadFields=[
-      ['需求产品',details.product],['项目地区',c[1]],['图纸清单','已有图纸'],
-      ['项目类型',details.type],['客户身份',details.role],['项目阶段',details.stage]
+      ['需求产品',details.product],['项目地区',c[1]],['项目类型',details.type],
+      ['客户身份',details.role],['项目阶段',details.stage],['图纸清单','已收到']
     ]
     intakeFlow=[
-      {delay:0,note:introCN,count:3,from:'customer',text:details.intro,cn:introCN},
-      {delay:320,note:'AI 员工询问项目类型',from:'ai',text:'What kind of project is it?',cn:'请问是什么项目？'},
-      {delay:1150,from:'typing'},
-      {delay:760,note:'项目类型已确认，'+details.type,count:4,from:'customer',text:details.kind,cn:details.kindCN},
-      {delay:1550,note:'确认客户在项目中的角色',from:'ai',text:'Are you the owner?',cn:who?'您是项目业主吗？':'您是酒店业主吗？'},
+      {delay:0,note:details.introCN,count:3,from:'customer',text:details.intro,cn:details.introCN},
+      {delay:1350,note:'确认客户在项目中的角色',from:'ai',text:'Are you the owner?',cn:who?'您是项目业主吗？':'您是酒店业主吗？'},
       {delay:1100,from:'typing'},
-      {delay:760,note:'确认客户身份为'+details.role,count:5,from:'customer',text:details.roleEN,cn:details.roleCN},
+      {delay:760,note:'确认客户身份为'+details.role,count:4,from:'customer',text:details.roleEN,cn:details.roleCN},
       {delay:1550,note:'询问当前项目进度',from:'ai',text:'How far along is the project?',cn:'项目目前进展到哪一步了？'},
       {delay:1100,from:'typing'},
-      {delay:760,note:details.stageCN+'六要素已收齐',count:6,from:'customer',text:details.stageEN,cn:details.stageCN},
+      {delay:760,note:details.stageCN,count:5,from:'customer',text:details.stageEN,cn:details.stageCN},
       {delay:1550,note:'AI 员工向客户索取平面图',from:'ai',text:'Could you send the floor plan?',cn:'方便发一下平面图吗？'},
-      {delay:1350,note:'已收到'+details.plan+'平面图 PDF，附在线索中',from:'pdf',phase:'file'},
+      {delay:1350,note:'收到'+details.plan+'平面图 PDF，六要素已收齐',from:'pdf',count:6},
       {delay:1150,note:'综合客户意向与项目资料，示例评级为 A 级',phase:'rating'},
       {delay:1250,note:'A 级线索已推送至分配池',phase:'push'},
       {delay:1350,note:'已完成分配，PM 陈悦收到线索通知',phase:'assigned'}
@@ -2282,25 +2357,23 @@ function mountChat(host,scene,options={}){
       <div class="sc-message ${ai?'mine':''}">${ai?'':avatarTag}<div><div class="sc-bubble">${copy}</div></div>${ai?avatarTag:''}</div>
     </div></div>`
   }
-  function leadPanel({count,step,phase,graded,assigned}){
+  function leadPanel({count,step,graded,assigned}){
     const fields=leadFields.map(([key,val],i)=>{
       const known=i<count
-      const value=i===2&&phase!=='intake'?'PDF 已收到':val
-      const fresh=(step.count>3&&i===count-1)||(i===2&&phase==='file')
-      return `<li class="${known?'known':''} ${fresh?'just-added':''}">${icon(known?'check-circle':'circle',13)}<span>${key}</span><b>${known?value:'待确认'}</b></li>`
+      const fresh=step.count>3&&i===count-1
+      return `<li class="${known?'known':''} ${fresh?'just-added':''}">${icon(known?'check-circle':'circle',13)}<span>${key}</span><b>${known?val:'待确认'}</b></li>`
     }).join('')
     return `<div class="ov-info">
       <div class="ov-count"><b>已收集</b><strong ${step.count?'class="sc-fresh"':''}>${count}</strong><small>/ 6 项</small></div>
       <div class="sc-meter">${leadFields.map((_,i)=>`<i class="${i<count?'done':''} ${step.count===i+1?'sc-fresh':''}"></i>`).join('')}</div>
       <ul>${fields}</ul></div>
-      <div class="ov-rating ${graded?'graded':''}">${graded?`<strong>A 级</strong><b>92 分</b>`:`${icon('target',16)} ${phase==='file'?'正在评估线索':count===6?'六要素已收齐':'收集客户意向中'}`}</div>
+      <div class="ov-rating ${graded?'graded':''}">${graded?`<strong>A 级</strong><b>92 分</b>`:`${icon('target',16)} ${count===6?'正在评估线索':'收集客户意向中'}`}</div>
       ${button(assigned?'go-projects':'go-rep',(assigned?'查看工作台':'查看 AI 员工')+icon('arrow-right',13),'','sc-fadebtn')}`
   }
   function leadNotice({phase,count}){
     const [ic,label,sub]={
-      intake:['bot','AI 员工接待中',['正在确认项目类型','正在确认客户身份','正在确认项目进度','六要素已收齐，等待图纸'][count-3]],
-      file:['file-check-2','已收到项目图纸','平面图已附在线索中'],
-      rating:['badge-check','意向评级 · A 级','六要素与图纸已齐备'],
+      intake:['bot','AI 员工接待中',['正在确认客户身份','正在确认项目进度','已收集 5 / 6 项','六要素已收齐'][count-3]],
+      rating:['badge-check','意向评级 · A 级','准备推送线索'],
       push:['bell','A 级线索已推送','已进入分配池，等待分配'],
       assigned:['user-check','已分配给 PM 陈悦',contacts[who][9].team+' · 等待 PM 接收']
     }[phase]
@@ -2795,9 +2868,9 @@ function mountRep(host, scene, options = {}) {
     ['需求产品', '客房家具', 'We need furniture for 120 rooms.', 'What stage is the project at?'],
     ['项目阶段', '方案确认', 'We’re confirming the design now.', 'Where is the project located?'],
     ['项目所在地区', '阿联酋 · 迪拜', 'The project is in Dubai.', 'Is this for a hotel or an apartment building?'],
-    ['项目类型', '酒店项目', 'It’s a hotel with 120 rooms.', 'Could you share the floor plan?'],
-    ['图纸清单', '有平面图', 'Yes, I’ve attached the floor plan.', 'Thanks! Are you in charge of purchasing?'],
-    ['客户身份', '酒店采购', 'Yes, I handle purchasing for the hotel.', 'I’ll have our team prepare a quote for all 120 rooms.']
+    ['项目类型', '酒店项目', 'It’s a hotel with 120 rooms.', 'Are you in charge of purchasing?'],
+    ['客户身份', '酒店采购', 'Yes, I handle purchasing for the hotel.', 'Could you share the floor plan?'],
+    ['图纸清单', '已收到', '酒店平面图.pdf', 'Thanks! We’ll prepare a quote for all 120 rooms.']
   ]
   const team = [['陈悦', '中东项目组', '女'], ['梁泽', '大客户组', '男']]
   const defaultRules = [
@@ -2823,9 +2896,9 @@ function mountRep(host, scene, options = {}) {
       ['需求产品', project.product, thread[3], 'What stage is the project at?'],
       ['项目阶段', project.stage, project.stageEN, 'Where is the project located?'],
       ['项目所在地区', thread[1], ['','London.','Toronto.','Milan.'][index], 'What kind of project is it?'],
-      ['项目类型', project.type, project.kind, 'Could you share the floor plan?'],
-      ['图纸清单', '有平面图', 'Yes, I’ve attached the floor plan.', 'Thanks! Are you the owner?'],
-      ['客户身份', project.role, project.roleEN, 'Thanks! We’ll prepare your quote.']
+      ['项目类型', project.type, project.kind, 'Are you the owner?'],
+      ['客户身份', project.role, project.roleEN, 'Could you share the floor plan?'],
+      ['图纸清单', '已收到', project.plan + '平面图.pdf', 'Thanks! We’ll prepare your quote.']
     ]
   }
   selectThread(0)
@@ -2849,20 +2922,20 @@ function mountRep(host, scene, options = {}) {
         </div>
         <div class="rp-chat">
           <div class="rp-bubbles ${fresh ? 'rp-arrive' : ''}">
-            <div>${chatPortrait(thread,26)}<span>${ready && !fresh ? (current ? project.intro : 'We need furniture for 120 hotel rooms in Dubai.') : incoming}</span></div>
+            <div>${chatPortrait(thread,26)}<span>${ready ? icon('file-text',16) : ''}${incoming}</span></div>
             <div class="rp-out"><span>${ownText ? safeText(ownText) : reply}</span>
               ${ownText ? avatar('女', 26) : `<i aria-label="AI 员工">${icon('sparkles', 15)}</i>`}</div>
           </div>
           <div class="rp-card">
             <div class="rp-score"><span>线索评级</span>
               ${ready ? '<strong>A 级</strong><b>92 分</b>' : '<b>评估中</b>'}
-              ${fill}<small>${ready ? '采购需求明确，已提供平面图' : 'AI 员工正在收集项目需求'}</small>
+              ${fill}<small>${ready ? '六要素已收齐' : 'AI 员工正在收集项目需求'}</small>
             </div>
             <div class="rp-collect"><b>要素收集情况</b>${fill}<small>已收集 ${count} / 6</small></div>
             <div class="rp-facts">${fields.map(([key, value], i) => `<div class="${i >= count ? 'rp-empty' : fresh && i === count - 1 ? 'rp-found' : ''}">
               ${icon(i < count ? 'circle-check' : 'clock', 14)}<span>${key}</span><b>${i < count ? value : '待确认'}</b>
             </div>`).join('')}</div>
-            <div class="rp-summary"><b>${ready ? 'AI 总结' : '继续确认'}</b><span>${ready ? (current ? thread[1]+project.plan+'需要'+project.product+'，已收到平面图，建议确认预算与交期。' : '迪拜酒店采购 120 间客房家具，建议确认预算与交期。') : fields.slice(count).map(f => f[0]).join('、')}</span></div>
+            <div class="rp-summary"><b>${ready ? 'AI 总结' : '继续确认'}</b><span>${ready ? (current ? thread[1]+project.plan+'需要'+project.product+'，建议确认预算与交期。' : '迪拜酒店采购 120 间客房家具，建议确认预算与交期。') : fields.slice(count).map(f => f[0]).join('、')}</span></div>
           </div>
           <div class="rp-compose">
             ${managed ? `<span>${icon('sparkles', 16)}AI 接待中</span>${action('manage', '介入会话')}${tool('wake', '设置激活规则', 'timer')}` :
@@ -2916,7 +2989,7 @@ function mountRep(host, scene, options = {}) {
           <div class="rp-assess-data">
             <div><small>项目所在地区</small><b>${fields[2][1]}</b></div>
             <div><small>需求产品</small><b>${fields[0][1]}</b></div>
-            <div><small>客户身份</small><b>${fields[5][1]}</b></div>
+            <div><small>客户身份</small><b>${fields[4][1]}</b></div>
           </div>
         </div>
         <div class="rp-ai-note">${icon('sparkles', 17)}<b>AI 总结</b>已收到平面图，需为${current ? project.product : ' 120 间客房'}报价，建议尽快确认预算和交付时间。</div>
@@ -3155,30 +3228,46 @@ function mountRep(host, scene, options = {}) {
   return { play, pause, reset, jump, destroy() { pause(); destroyed = true; root.remove() } }
 }
 
-// Reuse the real dashboard layouts, with one static image mounted at a time.
+// One interactive board at a time, with a single progress line for each tour.
 function mountBoards(host,scene,options={}){
-  let selected, image
-  function show(key){
-    if(key===selected||!boardViews.some(([id])=>id===key))return
-    image?.destroy()
-    selected=key
-    image=mountAnalytics(host,key,{still:true})
-    options.onView?.(key)
+  const keys=boardViews.map(([id])=>id)
+  let selected, panel, disposed=false
+  function show(key, run=false){
+    if(disposed||!keys.includes(key))return
+    if(selected===key)panel.reset()
+    else{
+      panel?.destroy()
+      selected=key
+      panel=mountAnalytics(host,key,{
+        speed:options.speed, onManual:options.onManual, onSegment:options.onSegment,
+        onFinish(){
+          const next=keys[keys.indexOf(key)+1]
+          if(next)show(next,true)
+          else options.onFinish?.()
+        }
+      })
+      options.onView?.(key)
+    }
+    if(run)panel.play()
   }
-  show('projects')
-  return {jump:show,reset(){show('projects')},destroy(){image?.destroy()}}
+  show(keys[0])
+  return {
+    play(key){if(keys.includes(key))show(key,true);else panel.play()},
+    pause(){panel.pause()},jump(key){show(key)},reset(){show(keys[0])},
+    destroy(){disposed=true;panel.destroy()}
+  }
 }
 // Three independent workspaces with a shared, pausable demonstration timeline.
 function mountAnalytics(host, scene, options = {}) {
   const root = document.createElement('div')
   root.className = 'an-window'
-  root.setAttribute('role', options.still?'img':'group')
+  root.setAttribute('role', 'group')
   const [title, glyph] = {
     operations: ['运营看板','chart-column'],
     dashboard: ['业绩看板','chart-no-axes-combined'],
     projects: ['工作台','panels-top-left']
   }[scene]
-  root.setAttribute('aria-label', title + (options.still?'预览':'演示'))
+  root.setAttribute('aria-label', title+'演示')
   host.appendChild(root)
 
   // Fictional examples. Each row stores spend, inquiries, A/B/C leads, projects, deals and sales.
@@ -3194,15 +3283,9 @@ function mountAnalytics(host, scene, options = {}) {
       ['蒋**', 6, 273460,240820,255000,194580],
       ['邱**', 3, 264760,252340,260000,213520]
     ],
-    sm: [
-      ['钱**', 6, 1462870,1132260,1510000,987260,65.7],
-      ['唐**', 5, 1329350,1253720,1350000,822470,71.4],
-      ['董**', 4, 1185960,995210,1080000,797260,45.6],
-      ['任**', 3, 1023970,1032850,1210000,708310,69.5]
-    ]
+    sm: [['钱**'],['唐**'],['董**'],['任**']]
   }
   const projects = ['海湾办公中心','滨海艺术展厅','山麓度假酒店','河畔公寓一期','南岛海景别墅','西岸商业中心']
-  const offers = ['公寓玄关柜定制','实木橱柜设计','酒店衣柜采购','复合门板定制','定制浴室柜','样板间收纳系统']
   const number = v => Math.round(v).toLocaleString('en-US')
   const money = v => '¥' + number(v)
   const percent = ratio => (100 * ratio).toFixed(1) + '%'
@@ -3211,13 +3294,13 @@ function mountAnalytics(host, scene, options = {}) {
     name: sources[i], cost, inquiries, a, b, c, leads: a + b + c, projects, deals, sales
   })))
   let view, month, chosen, sort, detail, pmConversion, role, phase, projectId, selectedOffer, field, ascending, grade
-  const isSM = () => view === 'sm'
+  let expandedAnalysis
   const label = () => month ? '上月' : '本月'
-  function members(side = view) {
-    return reps[side].map(([name, level, current, previous, target, paid, extra], id) => {
+  function members() {
+    return reps.pm.map(([name, level, current, previous, target, paid], id) => {
       const amount = month ? previous : current
       const received = Math.round(paid * amount / current)
-      return { id, name, level, amount, previous, target, received, extra, rate: amount / target }
+      return { id, name, level, amount, previous, target, received, rate: amount / target }
     }).sort((a, b) => b[sort] - a[sort])
   }
 
@@ -3241,7 +3324,7 @@ function mountAnalytics(host, scene, options = {}) {
       ? '<th>PM</th><th>客户数</th><th>立项数</th><th>商机数</th><th>成交数</th><th>成交金额</th>'
       : '<th>投放平台</th><th>消耗</th><th>进线</th><th>有效线索</th><th>A/B/C 等级</th><th>立项</th><th>成交</th><th>业绩金额</th>'
     return `<div class="an-table"><table aria-label="${pmConversion ? 'PM 转化看板' : '投放渠道对比'}">
-      <thead>${pmConversion ? '' : '<tr><th></th><th colspan="2">投放消耗</th><th colspan="2">询盘质量</th><th>销售转化</th><th colspan="2">成交结果</th></tr>'}
+      <thead>${pmConversion || !expandedAnalysis ? '' : '<tr><th></th><th colspan="2">投放消耗</th><th colspan="2">询盘质量</th><th>销售转化</th><th colspan="2">成交结果</th></tr>'}
       <tr>${headers}</tr></thead>
       <tbody>${rows.map((r, i) => `<tr class="${i - 1 === chosen ? 'an-selected' : ''}">
         <th scope="row"><button type="button" data-an="${i ? 'row-'+(i-1) : 'all'}" aria-pressed="${i - 1 === chosen}">
@@ -3254,12 +3337,79 @@ function mountAnalytics(host, scene, options = {}) {
         <td class="an-deals">${r.deals}<small>${percent(r.deals/r.leads)}</small></td>
         <td>${money(r.sales)}</td></tr>`).join('')}</tbody></table></div>`
   }
-  function operations() {
-    const data = dataByMonth[month]
-    // The PM breakdown redistributes the same totals by salesperson rather than ad channel.
-    const team = month
+  // Split each channel across the team, keeping the monthly totals exact.
+  function pmTeam(){
+    return month
       ? [['方**',122,16,32,5,215780],['岳**',103,13,26,5,170910],['夏**',99,12,21,3,125480]]
       : [['方**',147,21,39,7,256700],['岳**',128,15,33,6,204220],['夏**',104,13,27,4,149470]]
+  }
+  // Use the same projects for the ranked operators, acquisition channels and PM totals.
+  function acquisitions(){
+    const names=['观澜','金湾','云海','枫林','临港','星河','松林','南湾','蓝山','月岛']
+    const types=['公寓','酒店','别墅','艺术展厅','办公中心']
+    const channels=dataByMonth[month]
+    const rows=Array.from({length:Math.max(...channels.map(row=>row.projects))},(_,i)=>
+      channels.filter(row=>i<row.projects).map(row=>({channel:row.name,won:Math.floor((i+1)*row.deals/row.projects)>Math.floor(i*row.deals/row.projects)}))
+    ).flat()
+    const owners=pmTeam()
+    const queue=won=>owners.flatMap(([pm,,projects,,deals])=>Array(won?deals:projects-deals).fill(pm))
+    const wins=queue(true), pending=queue(false)
+    return rows.map((row,i)=>{
+      const list=row.won?wins:pending
+      return {...row,name:names[i%names.length]+types[(i+Math.floor(i/names.length))%types.length],pm:list.splice(i%list.length,1)[0]}
+    })
+  }
+  function operators(){
+    const people=['林**','陈**','杨**'].map((name,id)=>({name,id,cost:0,inquiries:0,sales:0,items:[]}))
+    dataByMonth[month].forEach((row,i)=>{
+      for(const k of ['cost','inquiries','sales']){
+        const first=Math.round(row[k]*[.46,.32,.39][i])
+        const second=Math.round(row[k]*[.30,.42,.29][i])
+        people[0][k]+=first
+        people[1][k]+=second
+        people[2][k]+=row[k]-first-second
+      }
+    })
+    acquisitions().forEach((r,i)=>{
+      const owner=people[[0,1,2,0,1,0,2,1][i%8]]
+      const j=owner.items.length
+      owner.items.push({...r,stage:r.won?(j%2?2:1):(j%6===5?3:0)})
+    })
+    return people.sort((a,b)=>b.sales-a.sales)
+  }
+  function operatorCards(){
+    return `<div class="an-ops-rank">
+      ${heading('运营排名','<small>团队总览 · 按业绩金额排序</small>')}
+      <div class="an-operators">${operators().map((m,i)=>`
+        <button type="button" data-an="operator-${m.id}" aria-label="查看${m.name}的运营详情">
+          <span><b class="an-badge an-top-${i+1}">第 ${i+1} 名</b>${m.name}${icon('chevron-right',14)}</span>
+          <span>业绩金额 <b>${money(m.sales)}</b></span>
+          <small>投放 ${money(m.cost)} · 进线 ${m.inquiries}</small>
+        </button>`).join('')}</div>
+    </div>`
+  }
+  function operatorDrawer(){
+    const team=operators(), m=team.find(p=>p.id===detail), rank=team.indexOf(m)+1
+    const items=m.items
+    const counts=[0,1,2,3].map(stage=>items.filter(r=>r.stage===stage).length)
+    return `<button type="button" class="an-shade" data-an="dismiss" tabindex="-1" aria-label="返回运营看板"></button>
+      <div class="an-drawer an-operator-drawer" role="dialog" aria-label="运营详情">
+        <div class="an-drawer-head"><strong>运营详情</strong>
+          <button type="button" data-an="close" aria-label="关闭运营详情">${icon('x',17)}</button>
+        </div>
+        <div class="an-profile"><b>${m.name[0]}</b><div class="an-person"><strong>${m.name}</strong><small>运营 · 威猛创客中心</small></div>
+          <div class="an-ranks"><span>部门业绩 第 ${rank} 名</span><span>公司业绩 第 ${rank*2} 名</span></div>
+        </div>
+        ${tiles([['投放消耗',money(m.cost)],['询盘进线',m.inquiries],['CRM 立项',items.length],[label()+'业绩',money(m.sales)]])}
+        ${heading('项目分布',`<span>${label()}立项 ${items.length} 个</span>`)}
+        <div class="an-distribution">${counts.map((n,i)=>`<span>${stages[i+1]} <b>${n}</b></span>`).join('')}</div>
+        <div class="an-op-records an-detail-scroll" tabindex="0" aria-label="项目分布明细">
+          ${items.map(r=>`<div><b>${r.name}</b><span>${r.channel}</span><span>PM · ${r.pm}</span><span class="op-stage-${r.stage}">${stages[r.stage+1]}</span></div>`).join('')}
+        </div>
+      </div>`
+  }
+  function operations() {
+    const data = dataByMonth[month], team = pmTeam()
     const rows = pmConversion ? team.map(([name, leads, projects, opportunities, deals, sales]) =>
       ({name,leads,projects,opportunities,deals,sales})) : data
     const total = Object.fromEntries(Object.keys(rows[0]).map(k => [k,k === 'name' ? '总计' : sum(rows,k)]))
@@ -3274,49 +3424,73 @@ function mountAnalytics(host, scene, options = {}) {
     const flow = `<div class="an-ratios">${rates.map(([name,ratio],i) =>
       `<div><span>${name}</span><b>${percent(ratio)}</b>
        <i><em data-meter="rate${i}" style="width:${percent(ratio)}"></em></i></div>`).join('')}</div>`
-    return tiles(items) + flow
-      + heading('运营分析', scope + tabs('运营分析视角', [['ads','投放渠道'],['conversions','PM 转化看板']],pmConversion ? 'conversions' : 'ads'))
-      + conversion([total, ...rows])
+    const back=`<button type="button" class="an-return" data-an="teamview">${icon('arrow-left',13)}运营排名</button>`
+    const filters=tabs('运营分析视角',[['ads','投放渠道'],['conversions','PM 转化看板']],expandedAnalysis?(pmConversion?'conversions':'ads'):'')
+    return `<div class="an-content ${expandedAnalysis?'an-analysis':'an-overall'}">
+      ${tiles(items)}
+      ${expandedAnalysis?flow:operatorCards()}
+      ${heading('运营分析',(expandedAnalysis?back:'')+scope+filters)}
+      ${conversion([total, ...rows])}
+    </div>`
   }
 
   function identity(member) {
     return `<strong>${member.name}</strong><span class="an-level">L${member.level}</span>
-      <small>${isSM() ? 'SM · 柜体定制部' : 'PM · 海外创客中心'}</small>`
+      <small>PM · 海外创客中心</small>`
   }
-  function squad(side) {
-    const list = members(side)
-    const amount = sum(list,'amount')
-    const max = Math.max(...list.map(m=>m.amount))
-    const sm = side==='sm'
-    return `<section class="an-squad an-${side}" aria-label="${side.toUpperCase()} 团队">
-      ${heading(side.toUpperCase()+' 业绩',`<small>${sm?'柜体定制部':'海外创客中心'}</small>`)}
-      <div class="an-summary"><div>${label()}业绩<strong>${money(amount)}</strong></div>
-        <div>目标达成率<strong>${percent(amount/sum(list,'target'))}</strong></div></div>
-      <div class="an-score-labels"><span>成员</span><span class="${sort==='amount'?'an-sorted':''}">${label()}业绩</span><span class="${sort==='rate'?'an-sorted':''}">达成率</span></div>
-      <div class="an-rankings">${list.map((m,i) => `<button type="button" data-rank="${side}-${m.id}" data-an="member-${side}-${m.id}" aria-label="查看 ${m.name} 的业绩详情">
-        <span class="an-identity"><b class="an-badge an-top-${i+1}">${i+1}</b>${m.name}</span>
-        <span class="an-score">${money(m.amount)}<i><em data-meter="${side}${m.id}" style="width:${percent(m.amount/max)}"></em></i></span>
-        <strong class="${m.rate >= 1 ? 'an-above' : ''}">${percent(m.rate)}</strong>${icon('chevron-right',14)}
+  const comparisonLabel = () => month ? '本月业绩' : '上月业绩'
+  const comparisonAmount = member => month ? reps.pm[member.id][2] : member.previous
+  function management() {
+    const list = members()
+    const amount = sum(list,'amount'), target = sum(list,'target')
+    const totals = [
+      [comparisonLabel(), money(list.reduce((n,m)=>n+comparisonAmount(m),0))],
+      [label()+'业绩', money(amount)], [label()+'回款', money(sum(list,'received'))],
+      ['业绩目标', money(target)], ['目标达成率', percent(amount/target)]
+    ]
+    const advice = ['优先确认办公项目的交付时间','核对展厅尾款到账情况','跟进酒店二期的采购计划','与客户确认别墅增购清单']
+    return `<section class="an-performance" aria-label="PM 业绩">
+      ${heading('业绩概览','<small>PM · 海外创客中心</small>')}
+      ${tiles(totals)}
+      ${heading('团队总览',tabs('个人排名口径',[['amount','按业绩额'],['rate','按达成率']],sort))}
+      <div class="an-pm-grid">${list.map((m,i)=>`<button type="button" class="an-pm-card an-pm-${m.id}" data-rank="pm-${m.id}" data-an="member-pm-${m.id}" aria-haspopup="dialog" aria-label="查看 ${m.name} 的业绩详情">
+        <span class="an-person">${identity(m)}<b class="an-badge an-top-${i+1}">TOP ${i+1}</b></span>
+        <span class="an-pm-values">
+          <span><small>${label()}业绩</small><strong>${money(m.amount)}</strong></span>
+          <span><small>目标达成率</small><strong class="${m.rate>=1?'achieved':''}">${percent(m.rate)}</strong></span>
+          ${icon('arrow-right',15)}
+        </span>
+        <span class="an-pm-advice">${icon('sparkles',12)}<b>AI 建议</b>${advice[m.id]}</span>
       </button>`).join('')}</div>
     </section>`
   }
-  function management() {
-    return `<div class="an-comparison">${squad('pm')}${squad('sm')}</div>`
+  // Cumulative rounding keeps each person's five projects reconciled to both monthly totals.
+  function projectSplit(total,weights) {
+    const base=weights.reduce((n,w)=>n+w,0)
+    let cumulative=0, previous=0
+    return weights.map(w=>{
+      cumulative+=w
+      const value=Math.round(total*cumulative/base), part=value-previous
+      previous=value
+      return part
+    })
   }
   function drawer() {
     const list = members()
     const m = list.find(member => member.id === detail)
     const rank = field => list.filter(member => member[field] > m[field]).length + 1
-    const split = (total, weights) => {
-      const a = Math.round(total*weights[0]), b = Math.round(total*weights[1])
-      return [a,b,total-a-b]
-    }
-    const amounts = split(m.amount,[[.46,.32],[.51,.31],[.42,.34],[.39,.35]][m.id])
-    const payments = split(m.received,[amounts[0]/m.amount, amounts[1]/m.amount])
-    const totals = [[label()+'业绩',money(m.amount)],[label()+'回款',money(m.received)],
-      [isSM()?'主区业绩':'业绩目标', money(isSM()?m.amount*m.extra/100:m.target)],['目标达成率',percent(m.rate)]]
+    const names = [
+      ['港湾办公中心',projects[5],'湖畔样板间','南岸联排住宅','绿洲公寓'],
+      ['滨江展示中心',projects[3],'西区会所','港湾办公楼','长滩度假村'],
+      ['绿洲商务酒店','中央公馆','城市会客厅','北岸写字楼','城南民宿'],
+      [projects[4],'新城购物中心','红杉公寓','蓝湾精品酒店','柏林艺术馆']
+    ][m.id]
+    const amounts = projectSplit(m.amount,[7,6,5,4,3])
+    const payments = projectSplit(m.received,[7,7,5,5,3])
+    const totals = [[comparisonLabel(),money(comparisonAmount(m))],[label()+'业绩',money(m.amount)],
+      ['目标达成率',percent(m.rate)],[label()+'回款',money(m.received)]]
     return `<button type="button" class="an-shade" data-an="dismiss" tabindex="-1" aria-label="返回团队总览"></button>
-    <div class="an-drawer" role="dialog" aria-label="业绩详情">
+    <div class="an-drawer an-pm-detail" role="dialog" aria-label="业绩详情">
       <div class="an-drawer-head"><strong>业绩详情</strong>
         <button type="button" data-an="close" aria-label="关闭业绩详情">${icon('x',17)}</button>
       </div>
@@ -3324,31 +3498,53 @@ function mountAnalytics(host, scene, options = {}) {
         <div class="an-ranks"><span>部门业绩排名 第 ${rank('amount')} 名</span><span>部门业绩率排名 第 ${rank('rate')} 名</span></div>
       </div>
       ${tiles(totals)}
-      ${heading(isSM() ? '商机分布' : '项目分布','<span>业绩占比</span>')}
-      <div class="an-records">${amounts.map((amount,i) => {
-        const title = (isSM() ? offers : projects)[i+m.id]
-        const tag = isSM() ? ['已完成','待下单','交付中'][i] : ['A 级','B 级','A 级'][i]
-        return `<div class="an-record"><strong>${title}</strong><span class="an-tag an-color-${i}">${tag}</span><b>${percent(amount/m.amount)}</b>
-          <small>${label()}业绩 <strong>${money(amount)}</strong></small><small>${label()}回款 <strong>${money(payments[i])}</strong></small>
-          <i><em style="width:${percent(amount/m.amount)}"></em></i></div>`
+      ${heading('项目分布','<span>共 5 个项目</span>')}
+      <div class="an-records an-detail-scroll" role="region" aria-label="${m.name}的项目业绩构成" tabindex="0">${amounts.map((amount,i) => {
+        const share = percent(amount/m.amount)
+        return `<article class="an-record">
+          <header><strong>${names[i]}</strong><span class="an-tag an-color-${i%2}">${i%2?'B':'A'} 级</span><b>业绩占比 ${share}</b></header>
+          <div><small>${label()}业绩<strong>${money(amount)}</strong></small>
+            <small>${label()}回款<strong>${money(payments[i])}</strong></small>
+            <small>已关联会话<strong>${[2,2,1,3,1][i]} 个</strong></small></div>
+          <i><em style="width:${share}"></em></i>
+        </article>`
       }).join('')}</div>
     </div>`
   }
 
   // Build the workbench totals, staff breakdown and project cards from the same sample.
   const stages = ['线索总览','待成交','部分成交','全部成交','已输单']
-  const portfolio = [...projects,'花园住宅二期','绿洲商务酒店','东岸联排别墅','云岭度假村','北港精品公寓','枫林会客厅'].map((name,id) => {
-    const stage = Math.floor(id/3) + 1
-    const age = [3,4,12,19,2,5,1,16,5,3,6,13][id]
-    const pm = [0,1,2,1,3,0,0,2,3,1,0,2][id]
-    const categories = ['柜体定制','家具','门窗'].map((category,i) => {
-      const step = [['洽谈中','报价中','待下定'],['报价中','待下定','交付中'],['待下单','交付中','已完成'],['已输单','已输单','已输单']][stage-1][i]
-      const quote = step === '洽谈中' ? 0 : [89500,67200,48400][i] + 350*(id*7%13)
-      const amount = ['已完成','交付中','待下单'].includes(step) ? quote : 0
+  // A quote is not a sale. As in Demo 1.4, 待下单 is the first won stage.
+  // Keep quoted value, closed value and receipts separate for each opportunity.
+  const stageFacts = {
+    洽谈中:['open',0], 报价中:['quote',0], 待下定:['deposit',0],
+    待下单:['order',.3], 交付中:['delivery',.6], 已完成:['done',1], 已输单:['lost',0]
+  }
+  const portfolio = [
+    // project, age in days, PM, country, three opportunities [category, stage, quote]
+    [projects[0],3,0,'阿联酋',[['办公家具','洽谈中',null],['隔断定制','报价中',86200],['照明灯饰','待下定',32800]]],
+    [projects[1],4,1,'澳大利亚',[['展柜定制','报价中',75600],['墙板','洽谈中',null],['地板','报价中',42700]]],
+    [projects[2],12,2,'新加坡',[['客房家具','待下定',196000],['卫浴配套','报价中',68200],['门窗','待下定',84500]]],
+    [projects[3],19,1,'新加坡',[['厨餐厅定制','报价中',172000],['地板铺装','待下单',78000],['门窗采购','交付中',248000]]],
+    [projects[4],2,3,'澳大利亚',[['卫浴配套','洽谈中',null],['全屋柜体','报价中',126000],['客厅家具','待下单',98000]]],
+    [projects[5],5,0,'阿联酋',[['幕墙门窗','报价中',215000],['公共照明','待下定',56000],['大厅石材','已完成',116000]]],
+    ['花园住宅二期',1,0,'加拿大',[['定制衣柜','待下单',158000],['厨房电器','交付中',93200],['木地板','已完成',68000]]],
+    ['绿洲商务酒店',16,2,'阿联酋',[['酒店用品','已完成',75600],['客房家具','已完成',265000],['卫浴配套','交付中',87000]]],
+    ['东岸联排别墅',5,3,'澳大利亚',[['花园门窗','交付中',143000],['餐厨定制','待下单',162000],['户外家具','交付中',73500]]],
+    ['云岭度假村',3,1,'加拿大',[['酒店用品','已输单',57200],['卫浴配套','已输单',88200],['庭院灯饰','已输单',31000]]],
+    ['北港精品公寓',6,0,'法国',[['沙发茶几','已输单',121000],['卧室柜体','已输单',78400],['防盗门窗','已输单',88000]]],
+    ['枫林会客厅',13,2,'新加坡',[['背景墙板','已输单',46000],['茶室定制','已输单',36000],['地面石材','已输单',69500]]]
+  ].map(([name,age,pm,country,items],id) => {
+    const categories = items.map(([category,step,quote],i) => {
+      const [tone,paidShare] = stageFacts[step]
+      const amount = paidShare > .2 ? quote : 0
+      const paid = Math.round((quote || 0)*paidShare)
       const days = Math.min(age,1 + (id*3+i*2)%6)
-      return {category,step,quote,amount,days,sm:(pm+i)%4,level:(id+i*2)%3}
+      return {category,step,quote,amount,paid,tone,days,sm:(pm+i)%4,level:(id+i*2)%3}
     })
-    return {id,name,stage,categories,age,pm,level:'ABC'[id%3],country:['阿联酋','澳大利亚','新加坡','加拿大','法国'][id%5]}
+    const won = categories.filter(d=>d.amount>0).length
+    const stage = categories.every(d=>d.step==='已输单') ? 4 : won===0 ? 1 : won===categories.length ? 3 : 2
+    return {id,name,stage,categories,won,age,pm,level:'ABC'[id%3],country}
   })
   function overview(rows, deals) {
     const sm = role === 'sm'
@@ -3361,8 +3557,8 @@ function mountAnalytics(host, scene, options = {}) {
       const [a,b,c] = [0,1,2].map(k => sm ? items.filter(d=>d.level===k).length
         : (month ? [5,4,3] : [14,12,10])[k] + (3*i+k)%5)
       return {name,a,b,c,count:a+b+c,customers:own.length + (month?2:5)+i,projects:own.length,
-        deals:own.length*3,quotes:items.filter(d=>d.quote).length, amount:sum(items,'amount'),
-        paid:sum(items,'amount')*.8}
+        deals:own.reduce((n,r)=>n+r.categories.length,0),quotes:items.filter(d=>d.quote!==null).length, amount:sum(items,'amount'),
+        paid:sum(items,'paid')}
     }).sort((a,b)=>(a[field]-b[field])*(ascending?1:-1))
     const grades = r => `<div class="an-grades">${[r.a,r.b,r.c].map(v=>`<span>${v}<small>${Math.round(100*v/r.count)}%</small></span>`).join('')}</div>`
     return `<div class="an-overview">
@@ -3376,7 +3572,8 @@ function mountAnalytics(host, scene, options = {}) {
   function progress(rows) {
     const list = rows.filter(r => r.stage===phase && (!grade || r.level===grade))
     const project = list.find(r => r.id===projectId) || list[0]
-    const quotes = project.categories.filter(d=>d.quote).length
+    const quotes = project.categories.filter(d=>d.quote!==null).length
+    const totalQuote = sum(project.categories,'quote')
     const selected = project.categories[selectedOffer]
     return `<div class="an-progress">
       <div class="an-projects">
@@ -3387,20 +3584,22 @@ function mountAnalytics(host, scene, options = {}) {
         </button>`).join('')}
       </div>
       <div class="an-offers">
-        ${heading('商机进度',`<small>已报价 ${quotes} / 13 品类</small>`)}
+        ${heading('商机进度',`<small>成交 ${project.won} / ${project.categories.length} 个 · 已报价 ${quotes} / 13 品类</small>`)}
         <div class="an-coverage"><i><em data-meter="coverage" style="width:${percent(quotes/13)}"></em></i>齐套率 ${percent(quotes/13)}</div>
         <div class="an-lanes">
-          ${project.categories.map((d,i)=>`<button type="button" data-an="offer-${i}" aria-pressed="${i===selectedOffer}">
+          ${project.categories.map((d,i)=>`<button type="button" data-an="offer-${i}" aria-pressed="${i===selectedOffer}" data-stage-tone="${d.tone}">
             <span>${d.step}</span>
-            <strong>${d.category}</strong><small>${d.quote?'报价金额':'未报价'}</small>
-            <b>${d.quote?money(d.quote):'—'}</b>
+            <strong>${d.category}</strong>
+            <small class="an-share">${d.quote===null?'未报价':'报价占比'}<em>${d.quote===null?'':percent(d.quote/totalQuote)}</em></small>
+            <b>${d.quote===null?'—':money(d.quote)}</b>
             <small>${reps.sm[d.sm][0]} · 停留 ${d.days} 天</small>
+            <small class="an-result ${d.amount?'an-won':''}">${icon(d.amount?'check-circle':'circle',12)}${d.amount?'已成交':'未成交'}</small>
           </button>`).join('')}
         </div>
         <div class="an-focus">
-          <strong>${project.name} · ${selected.category}</strong><span class="an-tag an-color-2">${selected.step}</span>
-          <div><small>订单金额<b>${money(selected.quote)}</b></small>
-          <small>成单金额<b>${money(selected.amount)}</b></small><small>实收金额<b>${money(selected.amount*.8)}</b></small></div>
+          <strong>${project.name} · ${selected.category}</strong><span class="an-tag" data-stage-tone="${selected.tone}">${selected.step}</span>
+          <div><small>报价金额<b>${selected.quote===null?'—':money(selected.quote)}</b></small>
+          <small>成单金额<b>${money(selected.amount)}</b></small><small>实收金额<b>${money(selected.paid)}</b></small></div>
         </div>
       </div>
     </div>`
@@ -3410,7 +3609,7 @@ function mountAnalytics(host, scene, options = {}) {
     const grades = rows.filter(r=>r.stage===phase).map(r=>r.level)
     const deals = rows.flatMap(r=>r.categories)
     const filter = `<label>项目等级 <select aria-label="项目等级" data-an="grade">${['',...grades].map(g=>`<option value="${g}" ${grade===g?'selected':''}>${g?g+' 级':'不限'}</option>`).join('')}</select></label>`
-    const summary = tiles([['新建项目',rows.length,'folder-open'],['新建商机',deals.length,'hand-coins'],['新建报价',deals.filter(d=>d.quote).length,'file-text'],['业绩金额',money(sum(deals,'amount')*.8),'chart-column']])
+    const summary = tiles([['新建项目',rows.length,'folder-open'],['新建商机',deals.length,'hand-coins'],['新建报价',deals.filter(d=>d.quote!==null).length,'file-text'],['业绩金额',money(sum(deals,'paid')),'chart-column']])
     return `<div class="an-workbench ${phase?'an-expanded':''}">
       ${phase?'':summary}
       ${heading('项目进展',phase?filter:'')}
@@ -3423,27 +3622,29 @@ function mountAnalytics(host, scene, options = {}) {
     </div>`
   }
 
-  const reduced = options.still || typeof motionOff !== 'undefined' && motionOff.matches
+  const speed=options.speed || 1
+  const reduced = typeof motionOff !== 'undefined' && motionOff.matches
   const controls = key => root.querySelector(`[data-an="${key}"]`)
   const elements = selector => Array.from(root.querySelectorAll?.(selector)||[])
   const animate = (el, frames, duration) => {
-    if (!reduced) el?.animate?.(frames,{duration,easing:'cubic-bezier(.2,.8,.2,1)'})
+    if (!reduced) el?.animate?.(frames,{duration:duration/speed,easing:'cubic-bezier(.2,.8,.2,1)'})
   }
   let lastView, cursorX=545, cursorY=330
   function render() {
-    const oldRows = new Map(elements('[data-rank]').map(el=>[el.dataset.rank,el.offsetTop]))
+    const oldRows = new Map(elements('[data-rank]').map(el=>[el.dataset.rank,[el.offsetLeft,el.offsetTop]]))
     const oldMeters = new Map(elements('[data-meter]').map(el=>[el.dataset.meter,el.style.width]))
     const periods = scene==='projects' ? [['current','近30天'],['previous','近7天']] : [['current','本月'],['previous','上月']]
-    const content = scene==='operations' ? `<div class="an-content">${operations()}</div>` : scene==='dashboard'?management():workbench()
+    const content = scene==='operations' ? operations() : scene==='dashboard'?management():workbench()
     root.innerHTML = `<div class="an-base"${detail===null?'':' inert'}>
       <div class="an-header"><strong>${icon(glyph,17)}${title}</strong>
-        ${scene==='dashboard'?tabs('排序依据',[['amount','按业绩额'],['rate','按达成率']],sort):''}
         <div class="an-period">${icon('calendar-days',15)}${tabs('时间范围',periods,periods[month][0])}</div>
-      </div>${content}</div>${detail===null?'':drawer()}
+      </div>${content}</div>${detail===null?'':scene==='operations'?operatorDrawer():drawer()}
       <div class="an-pointer" aria-hidden="true" style="transform:translate(${cursorX}px,${cursorY}px)">${typeof pointer==='string'?pointer:''}</div>`
     elements('[data-rank]').forEach(el=>{
-      const top = oldRows.get(el.dataset.rank)
-      if (top!=null && top!==el.offsetTop) animate(el,[{transform:`translateY(${top-el.offsetTop}px)`},{transform:'translateY(0)'}],530)
+      const last=oldRows.get(el.dataset.rank)
+      if (!last) return
+      const dx=last[0]-el.offsetLeft, dy=last[1]-el.offsetTop
+      if(dx||dy)animate(el,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],530)
     })
     elements('[data-meter]').forEach(el=>{
       const width=oldMeters.get(el.dataset.meter)||'0%'
@@ -3471,31 +3672,56 @@ function mountAnalytics(host, scene, options = {}) {
     const [action,id,index] = key.split('-')
     if (action==='current'||action==='previous') {
       month=Number(action==='previous'); grade=''
-    } else if (action==='row') chosen=+id
+    } else if (action==='operator') detail=+id
+    else if (action==='teamview') {expandedAnalysis=pmConversion=false;chosen=-1}
+    else if (action==='row') {chosen=+id;expandedAnalysis=true}
     else if (action==='ads'||action==='conversions'||action==='all'||action==='clear') {
-      if (action==='ads'||action==='conversions') pmConversion=action==='conversions'
+      if (action==='ads'||action==='conversions') {pmConversion=action==='conversions';expandedAnalysis=true}
       chosen=-1
     } else if (action==='amount'||action==='rate') sort=key
     else if (action==='member') {view=id;detail=+index}
     else if (action==='dismiss'||action==='close') detail=null
     else if (action==='team') {role=id;field='count';ascending=false}
     else if (action==='field') {ascending=field===id&&!ascending;field=id}
-    else if (action==='phase') {phase=+id;projectId=-1;selectedOffer=phase===1?1:0;grade=''}
-    else if (action==='grade') {grade=value;projectId=-1;selectedOffer=phase===1?1:0}
+    else if (action==='phase') {phase=+id;projectId=-1;selectedOffer=phase===2?2:phase===1?1:0;grade=''}
+    else if (action==='grade') {grade=value;projectId=-1;selectedOffer=phase===2?2:phase===1?1:0}
     else if (action==='project') {projectId=+id;selectedOffer=phase===2?2:phase===1?1:0}
     else if (action==='offer') selectedOffer=+id
-    if (scene==='operations') view=pmConversion?'conversion':chosen<0?'channels':'quality'
+    if (scene==='operations') view=detail!==null?'operator':!expandedAnalysis?'team':pmConversion?'conversion':chosen<0?'channels':'quality'
     if (scene==='dashboard' && detail===null) view='ranking'
     if (scene==='projects') view=!phase?'overview':action==='offer'||action==='project'?'opportunity':'progress'
     render()
   }
 
-  const frames = {
-    operations:[[1800,'row-2'],[4650,'previous'],[7650,'conversions'],[9550,'row-0'],[12100,'ads']],
-    dashboard:[[1700,'rate'],[3750,'member-pm-1'],[6650,'close'],[8300,'member-sm-2'],[11500,'close']],
-    projects:[[1600,'team-sm'],[3650,'phase-1'],[5550,'phase-2'],[7900,'project-4'],[9750,'offer-1'],[12250,'phase-0']]
-  }[scene].flatMap(([time,key])=>[[time-650,()=>cue(key)],[time,()=>select(key)]])
-  let timer=null, frame=0, elapsed=0, started=0, destroyed=false, manual=false
+  // A scroll is part of the same clock as the pointer, so it pauses off screen too.
+  let scrollFrame=null, scrollTarget=null, scrollStart=0
+  function scrollDetail(){
+    scrollFrame=null
+    if(!scrollTarget||!root.contains(scrollTarget))return
+    const ms=(elapsed+performance.now()-started-scrollStart)*speed
+    // Leave time to read the middle project before moving to the final two.
+    const t=scene==='operations'? Math.min(1,ms/2000)
+      : Math.min(1,ms/1000)*.5 + Math.max(0,Math.min(1,(ms-2250)/1000))*.5
+    const distance=Math.min(scrollTarget.scrollHeight-scrollTarget.clientHeight,scene==='operations'?168:Infinity)
+    scrollTarget.scrollTop=distance*(1-Math.cos(Math.PI*t))/2
+    if(t<1)scrollFrame=requestAnimationFrame(scrollDetail)
+    else scrollTarget=null
+  }
+  function pan(){
+    if(typeof requestAnimationFrame==='undefined'||reduced)return
+    scrollTarget=root.querySelector('.an-detail-scroll')
+    scrollStart=elapsed
+    scrollFrame=requestAnimationFrame(scrollDetail)
+  }
+  const itinerary = {
+    projects:[[1900,'phase-1'],[4250,'phase-2'],[6250,'project-4'],[8100,'offer-1'],[10100,'offer-2'],[12500,'phase-3'],[14900]],
+    operations:[[2250,'operator-0'],[4200,pan],[8050,'close'],[9850,'ads'],[11800,'row-2'],[14100,'conversions'],[16600]],
+    dashboard:[[2600,'member-pm-0'],[5100,pan],[11000,'close'],[12400]]
+  }[scene]
+  const frames=itinerary.flatMap(([time,action])=>typeof action==='string'
+    ? [[(time-650)/speed,()=>cue(action)],[time/speed,()=>select(action)]]
+    : [[time/speed,action]])
+  let timer=null, frame=0, elapsed=0, started=0, destroyed=false, manual=false, running=false
   function schedule() {
     const [time,run]=frames[frame]
     started=performance.now()
@@ -3503,33 +3729,39 @@ function mountAnalytics(host, scene, options = {}) {
       timer=null
       elapsed=time
       frame++
-      run()
+      run?.()
       if (destroyed||manual) return
       if (frame<frames.length) schedule()
-      else options.onFinish?.()
+      else {running=false;options.onFinish?.()}
     },Math.max(0,time-elapsed))
   }
   function pause() {
     if (timer!==null) {clearTimeout(timer);timer=null;elapsed+=performance.now()-started}
+    if (scrollFrame!==null){cancelAnimationFrame(scrollFrame);scrollFrame=null}
     root.getAnimations?.({subtree:true}).forEach(a=>a.pause())
   }
-  function initial() {
-    view=scene==='operations'?'channels':scene==='dashboard'?'ranking':'overview'
-    month=phase=selectedOffer=0
-    sort='amount'; detail=null; pmConversion=ascending=false
+  function initial(cover=false) {
+    phase=selectedOffer=scene==='projects'&&cover?2:0
+    view=scene==='operations'?'team':scene==='dashboard'?'ranking':phase?'progress':'overview'
+    month=0; sort='amount'; detail=null; expandedAnalysis=pmConversion=ascending=false
     chosen=projectId=-1; role='pm';field='count';grade=''
   }
   function reset() {
     if (destroyed) return
     pause()
-    manual=false;frame=elapsed=0
-    initial();render()
+    manual=running=false;frame=elapsed=0;scrollTarget=null
+    initial(true);render()
   }
   function play() {
     if (destroyed||timer!==null) return
-    if (manual||frame===frames.length) reset()
+    if (!running||manual) {
+      running=true;manual=false;frame=elapsed=0;scrollTarget=null
+      initial();render()
+      options.onSegment?.(frames.at(-1)[0])
+    }
     root.getAnimations?.({subtree:true}).forEach(a=>{if(a.playState==='paused')a.play()})
     schedule()
+    if(scrollTarget)scrollFrame=requestAnimationFrame(scrollDetail)
   }
   function takeOver(key,value) {
     if (destroyed) return
@@ -3539,8 +3771,8 @@ function mountAnalytics(host, scene, options = {}) {
   }
   function jump(key) {
     const actions={
-      operations:{channels:'ads',quality:'row-2',conversion:'conversions'},
-      dashboard:{ranking:'close',pm:'member-pm-0',sm:'member-sm-0'},
+      operations:{team:'teamview',operator:'operator-0',channels:'ads',quality:'row-2',conversion:'conversions'},
+      dashboard:{ranking:'close',pm:'member-pm-0'},
       projects:{overview:'phase-0',progress:'phase-1',opportunity:'project-4'}
     }[scene]
     if (!Object.hasOwn(actions,key)||destroyed) return
@@ -3548,17 +3780,18 @@ function mountAnalytics(host, scene, options = {}) {
     if (key==='opportunity') phase=2
     takeOver(actions[key])
   }
+  const opener=()=>scene==='operations'?'operator-'+detail:'member-pm-'+detail
   function click(event) {
     const control=event.target.closest('button[data-an]')||event.target.closest('.an-table tbody tr')?.querySelector('button[data-an]')
     if (!control||!root.contains(control)) return
     const key=control.dataset.an
-    const restore=detail===null?key:'member-'+view+'-'+detail
+    const restore=detail===null?key:opener()
     takeOver(key)
     const focus=detail===null?(key==='clear'?'all':restore):'close'
     if (!event.detail||detail!==null) controls(focus)?.focus({preventScroll:true})
   }
-  function stopForFilter(event) {
-    if (event.target.dataset.an==='grade' && timer!==null) {
+  function stopForInput(event) {
+    if (timer!==null && (event.target.dataset.an==='grade'||event.target.closest?.('.an-detail-scroll'))) {
       pause(); manual=true
       options.onManual?.()
     }
@@ -3572,27 +3805,23 @@ function mountAnalytics(host, scene, options = {}) {
   function keydown(event) {
     if (event.key==='Escape'&&detail!==null) {
       event.preventDefault();event.stopPropagation()
-      const restore='member-'+view+'-'+detail
+      const restore=opener()
       takeOver('close')
       controls(restore)?.focus({preventScroll:true})
     }
   }
-  if(options.still){
-    initial()
-    render()
-    root.querySelector('.an-base').setAttribute('inert','')
-    return {destroy(){root.remove()}}
-  }
   root.addEventListener('click',click)
-  root.addEventListener('pointerdown',stopForFilter)
+  root.addEventListener('pointerdown',stopForInput)
+  root.addEventListener('wheel',stopForInput,{passive:true})
   root.addEventListener('change',change)
   root.addEventListener('keydown',keydown)
-  reset()
   if (options.autoplay) play()
+  else reset()
   return {play,pause,reset,jump,destroy(){
     destroyed=true;pause()
     root.removeEventListener('click',click)
-    root.removeEventListener('pointerdown',stopForFilter)
+    root.removeEventListener('pointerdown',stopForInput)
+    root.removeEventListener('wheel',stopForInput)
     root.removeEventListener('change',change)
     root.removeEventListener('keydown',keydown)
     root.remove()
@@ -5190,7 +5419,7 @@ const releases={
   SCRM:[
     ['1.4','12 月 18 日','AI 销冠支持项目背调','汇总单聊和群聊，结合图纸、位置和周边成交单价分析项目。'],
     ['1.3','11 月 20 日','AI 员工收集六要素','识别项目阶段和图纸情况，运营分配线索后由 PM 接收跟进。'],
-    ['1.2','10 月 16 日','数据看板','在工作台跟进项目，在运营看板对比渠道转化，在业绩看板查看 PM 和 SM 排名。'],
+    ['1.2','10 月 16 日','数据看板','在工作台跟进项目，在运营看板对比渠道转化，在业绩看板查看 PM 排名和个人业绩来源。'],
     ['1.1','9 月 11 日','PM 工具进入会话侧栏','发送前比对译文与回译，选发资料、建档立项并查看公海预警。'],
     ['1.0','8 月 15 日','WhatsApp 云端托管','支持一次登录、多端同步，运营可以查看关联会话。']
   ],
@@ -5216,10 +5445,10 @@ const creators=[
   ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','PIMS','documents','sheet']
 ]
 const reviews=[
-  ['女','海外销售顾问','SCRM','客户刚问有没有英文图册，我就在对话旁边找到了。点开确认封面，直接发给他。'],
-  ['老板','渠道运营经理','SCRM','这周询盘最多的渠道，立项却不多。有了这张看板，开会时我们就知道该从哪里查起。'],
-  ['研发','项目销售经理','CRM','同事休假，我接手他的项目。打开客户档案就能看到上次谈到哪儿，接着跟客户确认交期就行。'],
-  ['设计','订单专员','PIMS','厨房和衣帽间选了两种颜色。现在下单表里按空间列好色号，我和工厂核对起来方便多了。']
+  ['女','周语桐','PM','定制二部','客户想把地柜加长半米。我一改尺寸，报价就跟着更新，当场就能告诉他差价。'],
+  ['销售','陈嘉航','负责人','威猛创客中心','有个渠道询盘多，立项却很少。周会上看了转化数据，我们决定先调一调投放方向。'],
+  ['研发','林博远','PM','Wisdom 创客中心','客户半夜发来图纸，AI 帮我问清了项目进度。早上接手，我就能直接跟他聊样板间方案。'],
+  ['老板','梁俊杰','SM','陶瓷一部','客厅和厨房用了同款砖，色号不一样。下单表按空间列好了，跟工厂核对时省心多了。']
 ]
 function sectionLabel(prod,scene){
   const field=prod==='SCRM'&&boardViews.find(([id])=>id===scene)
@@ -5268,8 +5497,8 @@ function extraSections(){
       <div class="wrap review-grid">
         <div class="review-heading">
           <h2 id="reviews-heading">用户评价</h2>
-          <div id="review-num" aria-hidden="true"></div>
           <small class="community-note">共创故事和用户评价为示例</small>
+          <div id="review-num" aria-hidden="true"></div>
         </div>
         <div id="review-text" aria-live="off"></div>
       </div>
@@ -5283,7 +5512,7 @@ const supportTopics=[
   ]],
   ['lightbulb','产品建议',[
     ['SCRM 产品经理',['张奥']],
-    ['CRM 产品经理',['谭文康']],
+    ['CRM 产品经理',['覃文康']],
     ['PIMS 产品经理',['陈志良','李顺鹏']]
   ]],
   ['headset','使用疑问',[
@@ -5298,20 +5527,20 @@ function supportRole([role,names]){
 function contactSection(){
   return `<section id="contact" data-chapter="contact" aria-labelledby="contact-title">
     <div class="wrap support">
-      <div class="support-intro">
-        <h2 id="contact-title">联系我们</h2>
-        <p><svg width="24" height="22" viewBox="0 0 30 26" aria-hidden="true">
-          <path fill="#2778F5" d="M12.1 1C5.4 1 .6 5.2.6 10.4c0 3.1 1.8 5.8 4.9 7.7L4.6 22l4.9-2.6c6.4 1.4 14.1-2.6 14.1-9S18.7 1 12.1 1Z"/>
-          <path fill="#18C48A" stroke="white" stroke-width="1.5" d="M19.8 7.6c5.5 0 9.6 3.5 9.6 8 0 2.5-1.5 4.8-3.9 6.2l.7 3.4-4.1-2.1c-6 1.1-12-2.3-12-7.5 0-4.5 4.3-8 9.7-8Z"/>
-          <g fill="white"><circle cx="16.6" cy="14.7" r="1.15"/><circle cx="22.8" cy="14.7" r="1.15"/></g></svg>
-          点击姓名复制，在企业微信中搜索</p>
-      </div>
-      <ul class="support-list">${supportTopics.map(([glyph,topic,roles])=>`
+      <h2 id="contact-title">联系我们</h2>
+      <div class="support-directory">
+        <ul class="support-list">${supportTopics.map(([glyph,topic,roles])=>`
         <li>
           <div class="support-topic">${icon(glyph,21)}<h3>${topic}</h3></div>
           <div class="support-roles">${roles.map(supportRole).join('')}</div>
         </li>`).join('')}
-      </ul>
+        </ul>
+        <small class="support-hint"><svg width="17" height="15" viewBox="0 0 30 26" aria-hidden="true">
+          <path fill="#2778F5" d="M12.1 1C5.4 1 .6 5.2.6 10.4c0 3.1 1.8 5.8 4.9 7.7L4.6 22l4.9-2.6c6.4 1.4 14.1-2.6 14.1-9S18.7 1 12.1 1Z"/>
+          <path fill="#18C48A" stroke="white" stroke-width="1.5" d="M19.8 7.6c5.5 0 9.6 3.5 9.6 8 0 2.5-1.5 4.8-3.9 6.2l.7 3.4-4.1-2.1c-6 1.1-12-2.3-12-7.5 0-4.5 4.3-8 9.7-8Z"/>
+          <g fill="white"><circle cx="16.6" cy="14.7" r="1.15"/><circle cx="22.8" cy="14.7" r="1.15"/></g></svg>
+          点击姓名复制，在企业微信中搜索</small>
+      </div>
     </div>
     <div id="copy-feedback" role="status" aria-live="polite"></div>
   </section>`
@@ -5385,9 +5614,11 @@ function wireSections(){
   const box=$('#review-text'),progress=$('#review-num')
   const cycle=9600
   let timer,observer,disposed=false,visible=typeof IntersectionObserver==='undefined'
-  function quote([portrait,name,app,text]){
-    return `<figure><blockquote>“${text}”</blockquote>
-      <figcaption class="byline">${avatar(portrait,34)}${name}<span>${app}</span></figcaption></figure>`
+  function quote([portrait,name,position,department,text]){
+    return `<figure>
+      <figcaption class="byline">${avatar(portrait,60)}<strong>${name}</strong><span>${position}</span><small>${department}</small></figcaption>
+      <blockquote>“${text}”</blockquote>
+    </figure>`
   }
   function drawReviews(advance=false){
     if(disposed)return
@@ -5437,22 +5668,23 @@ const products={
   SCRM:[
     {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',
      desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
-     hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
+     hint:'跟着客户的回复，查看 AI 如何收集项目阶段、图纸等六要素并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端同步查看，仅占用 WhatsApp 一个官方席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
     {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',
      points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方对照译文与回译，确认后再发送。'},
-    {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',
+    {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待',line:'挖掘项目要素',tone:'#2568e2',
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
      hint:'查看客户未回复时的自动激活计划，查看线索分配、接收和后续沟通。'},
-    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'总结会话，',line:'了解项目价值。',tone:'#764ae7',
+    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'总结会话',line:'了解项目价值',tone:'#764ae7',
      points:[['summary','messages-square','关联单聊和群聊，汇总客户需求'],['research','file-text','发起项目背调，读图识别楼层和面积'],['engine','chart-no-axes-combined','销售分析引擎，跟踪项目阶段与待办']],
      hint:'关联会话汇总客户需求，结合图纸分析项目，再从销售分析引擎添加跟进待办。'},
-    {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩，',line:'一目了然。',tone:'#2264df',still:true,
-     points:[['projects','square-chart-gantt','工作台','跟踪项目进展和关联商机'],
-             ['operations','chart-spline','运营看板','对比各渠道投放和转化'],
-             ['dashboard','chart-column','业绩看板','查看 PM 和 SM 排名及业绩分布']]}
+    {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩',line:'一目了然',tone:'#2264df',
+     hint:'切换项目阶段查看商机，点击运营或 PM 的排名卡片查看个人项目明细。',
+     points:[['projects','square-chart-gantt','工作台','按成交阶段跟踪项目和商机'],
+             ['operations','chart-spline','运营看板','查看运营排名与渠道转化'],
+             ['dashboard','chart-column','业绩看板','查看 PM 排名和本月业绩来源']]}
   ],
   PIMS:[
     {id:'pims-intro',label:'PIMS 简介',glyph:'layers',title:'George Group',line:'智能报价',tone:'#2768ef',
@@ -5461,13 +5693,13 @@ const products={
     {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',
      points:[['import','scan-search','拖入客户图纸，AI 识别户型'],['split','layers','自动划分空间，逐一命名'],['adjust','pencil','手动调整分界线和空间名称']],
      hint:'拖入示例图纸，查看 AI 分区和命名。拖动分界线或修改名称，调整识别结果。'},
-    {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材，',line:'快速报价。',tone:'#2768ef',
+    {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材',line:'快速报价',tone:'#2768ef',
      points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全屋报价，复杂需求交给 SM 核价']],
      hint:'调整柜长和饰面，查看项目总价。复杂项目可由 SM 继续选填。'},
-    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制，',line:'SM 结构化报价。',tone:'#1965de',
+    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制',line:'SM 结构化报价',tone:'#1965de',
      points:[['cabinet','box','按柜体选材料，支持公式计价和一口价'],['hardware','check-circle','选配五金，核定数量和档次'],['countertop','layers','选填台面材质和用量，更新报价']],
      hint:'分别选填柜体、五金和台面，观察核价明细与总额的变化。'},
-    {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价，',line:'从 PI 到下单表。',tone:'#068572',
+    {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价',line:'从 PI 到下单表',tone:'#068572',
      points:[['invoice','file-check-2','选币种和定金比例，一键生成 PI'],['detail','git-fork','关联 CRM 商机，核对下单明细'],['sheet','file-spreadsheet','一键生成下单表，选色卡后导出']],
      hint:'先生成 PI，再关联 CRM 商机，核对后生成下单表。两份样表均可导出。'}
   ],
@@ -5475,16 +5707,16 @@ const products={
     {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与流程管理',tone:'#2768ef',
      desc:'用 CRM 分配线索、建立档案、跟进商机。<br>从首次询盘到报价，团队随时掌握项目进展。',
      hint:'查看一条酒店询盘如何分配给销售、建档、推进商机并生成报价。'},
-    {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索，',line:'都有人跟进。',
+    {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索',line:'都有人跟进',
      points:[['inquiry','inbox','查看询盘来源和采购需求'],['owner','users-round','按地区和品类推荐负责人'],['assign','user-check','分配线索，明确跟进人']],
      tone:'#2c67ff',hint:'选中一条询盘，切换负责人，确认分配。'},
-    {id:'client',label:'客户档案',glyph:'contact-round',title:'见客户前，',line:'先看这一页。',
+    {id:'client',label:'客户档案',glyph:'contact-round',title:'见客户前',line:'先看这一页',
      points:[['contacts','contact-round','集中查看客户资料和联系方式'],['note','pencil','随手记录本次沟通要点'],['history','history','跟进动态按时间归档']],
      tone:'#3264da',hint:'点击「记录跟进」，修改内容后保存。'},
-    {id:'pipeline',label:'商机推进',glyph:'columns-3',title:'每个项目，',line:'都有下一步。',
+    {id:'pipeline',label:'商机推进',glyph:'columns-3',title:'每个项目',line:'都有下一步',
      points:[['demand','target','确认客户需求和项目金额'],['proposal','columns-3','拖动商机，推进方案沟通'],['confirm','check-circle','方案确认后，进入报价阶段']],
      tone:'#7652ed',hint:'拖动商机卡片或点击阶段，查看跟进状态变化。'},
-    {id:'quote',label:'项目报价',glyph:'file-spreadsheet',title:'数量变了，',line:'报价跟着变。',
+    {id:'quote',label:'项目报价',glyph:'file-spreadsheet',title:'数量变了',line:'报价跟着变',
      points:[['quantity','bed-double','按项目调整客房数量'],['total','file-spreadsheet','家具用量和报价合计同步更新'],['generate','file-check-2','核对明细，一键生成报价单']],
      tone:'#008672',hint:'调整客房数量，生成一份模拟报价。'}
   ]
@@ -5577,7 +5809,7 @@ function productTour(){
   const sections=current().slice(1).map((f,i)=>chapter(f,i+1)).join('')
   return `<div class="tour" data-tour="${product}">${chapters()}${sections}</div>${releaseSection()}`
 }
-// Cloud and board previews stay inert. Only the site cycles their illustrations.
+// Only cloud hosting uses a sequence of static illustrations.
 function pictureSequence(panel,points,options){
   const keys=points.map(([key])=>key)
   const duration=5600/options.speed
@@ -5736,7 +5968,7 @@ function mountStage(el,inPop=false,callbacks={}){
     observer.observe(fit)
   }
   function refresh(){if(observer){observer.unobserve(fit);observer.observe(fit)}}
-  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){if(feature.still)cue(key);else panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
+  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){if(feature.still||name==='data')cue(key);else panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
   return api
 }
 function theater(id,autoplay=true,view){
@@ -5769,14 +6001,27 @@ function theater(id,autoplay=true,view){
     $('.view-scroller',pop).scrollLeft=0
     $$('.view-options button',pop).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))
     $('.view-count',pop).textContent=`${n+1} / ${seq.length}`
-    note.textContent=f.hint;continuous=run
+    continuous=run
+    // Keep the three board shortcuts accessible when the main page is behind the viewer.
+    if(f.id==='data'){
+      note.innerHTML=`<div class="board-shortcuts" aria-label="切换看板" role="group">${boardViews.map(([key,,title])=>
+        `<button type="button" data-board="${key}">${title}</button>`).join('')}</div>`
+      $$('[data-board]',note).forEach(button=>button.onclick=()=>{
+        continuous=false
+        panel.suspend()
+        panel.cue(button.dataset.board)
+      })
+    }else note.textContent=f.hint
     panel=mountStage($('.demo-stage',body),true,{
       onStep(msg){note.textContent=msg},
+      onView(key){
+        if(f.id==='data')$$('[data-board]',note).forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.board)))
+      },
       onState(play,done){
         const action=play?'暂停':done?'重播':'播放'
         toggle.setAttribute('aria-label',action);toggle.title=action
         toggle.innerHTML=play?icon('pause',18):done?icon('rotate-ccw',17):playGlyph
-        if(!play){clearTimeout(advance);note.textContent=f.hint}
+        if(!play){clearTimeout(advance);if(f.id!=='data')note.textContent=f.hint}
       },
       onFinish(){if(continuous&&n<seq.length-1)advance=setTimeout(()=>select(n+1),1200/demoSpeed)},
       onNav(key,subview){
@@ -5818,7 +6063,7 @@ function navigate(id,instant=false,write=true){
     instant=true
   }
   const name=id==='home'?current()[0].id:id
-  // Existing bookmarks still resolve to the corresponding image in the one board.
+  // Existing bookmarks still resolve to the corresponding demonstration in the shared dashboard.
   const target=document.getElementById(isData(name)?'data':name)
   const el=name==='updates'&&innerWidth>880?target?.closest('.release-zone'):target
   if(!el)return
