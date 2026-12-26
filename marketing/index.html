@@ -92,8 +92,18 @@ svg{display:block;flex-shrink:0}
 .grid-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:3.2%;align-items:center;min-height:clamp(570px,46vw,690px);padding-block:68px}
 .hero-body{min-height:clamp(545px,min(49vw,72svh),750px);padding-block:clamp(46px,min(6.3vw,9svh),112px) clamp(46px,min(5.8vw,8svh),106px)}
 .copy{position:relative;z-index:2}
-.copy h1{font-weight:650;font-size:min(4.72vw,68px);line-height:1.16;letter-spacing:-.05em;white-space:nowrap;margin:0 0 22px -.04em}
-.copy h1 span{display:inline-block;font-size:1.08em;line-height:1.2;letter-spacing:-.052em;word-spacing:.05em;margin-bottom:.11em;background:linear-gradient(108deg,#1560f6 5%,#387bfe 57%,#7456f5);color:transparent;background-clip:text;-webkit-background-clip:text}
+.copy h1{font-weight:650;font-size:min(4.4vw,64px);line-height:1.16;letter-spacing:-.05em;white-space:nowrap;margin:0 0 22px -.04em}
+/* The clipped gradient needs space for the final p beyond the tight tracking. */
+.copy h1 span{
+  display:inline-block;vertical-align:baseline;font-size:1.16em;line-height:1.2;letter-spacing:-.047em;word-spacing:.05em;
+  padding:.04em .14em .11em .06em;margin:-.04em -.14em 0 -.06em;
+  background:linear-gradient(112deg,#103fe4 0%,#1673fd 17%,#6684ff 31%,#7d48ea 46%,#345cf7 64%,#008cde 85%,#185af5 100%) 0% 50% / 210% 100%;
+  color:transparent;background-clip:text;-webkit-background-clip:text;
+  animation:brand-flow 6s ease-in-out infinite alternate
+}
+@keyframes brand-flow{to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.copy h1 span{animation:none}}
+@media(forced-colors:active){.copy h1 span{color:CanvasText;background:none}}
 .copy p{max-width:23em;font-weight:400;font-size:clamp(16px,1.32vw,19px);line-height:1.8;color:#646976;letter-spacing:.01em;text-wrap:pretty}
 .hero-actions{gap:14px;margin-top:35px;flex-wrap:wrap}
 .demo-stage{position:relative;width:100%;min-width:0;isolation:isolate}
@@ -124,7 +134,7 @@ svg{display:block;flex-shrink:0}
 .left-ui .copy{order:2}
 .chapter .demo-stage:before{content:"";position:absolute;inset:-7%;z-index:-1;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--tone) 15%,transparent) 5%,transparent 100%)}
 .eyebrow{font-size:15px;color:var(--tone,var(--blue));font-weight:560;gap:8px}
-.copy h2,.section-heading h2{font-size:clamp(38px,3.54vw,55px);font-weight:610;letter-spacing:-.05em;line-height:1.23;margin:19px 0}
+.copy h2,.section-heading h2{font-size:clamp(34px,3.25vw,51px);font-weight:610;letter-spacing:-.05em;line-height:1.23;margin:19px 0}
 .with-pop{overflow:hidden}
 dialog{border:0;border-radius:24px;padding:0;color:var(--ink);max-width:calc(100% - 28px);max-height:92svh;overflow:auto;box-shadow:0 48px 110px #16285429;overscroll-behavior:contain}
 dialog::backdrop{background:#0b101b66;backdrop-filter:blur(10px)}
@@ -189,7 +199,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .hero-actions{gap:10px}.hero-actions .button{font-size:14px;min-height:44px;padding-inline:16px;gap:7px;border-radius:10px}
 .jump-wrap{width:98%}.jump a{flex-direction:column;gap:4px;font-size:12px}
 .jump a+a:before{display:none}.jump a .glyph{width:18px}
-.copy h2,.section-heading h2{font-size:34px;margin-block:15px}
+.copy h2,.section-heading h2{font-size:31px;margin-block:15px}
 .chapter .grid-section{padding-block:50px 57px;gap:25px}
 .view-zoom{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:46px;font-size:13px;color:#425982;padding:7px 8px;border-radius:12px;background:#eff4ff}
 .view-body{width:98%;margin:0 auto}
@@ -248,15 +258,15 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-rep h2,.scene-pricing h2{letter-spacing:-.055em}
 .tour .jump a{font-size:clamp(16px,1.32vw,18px)}
 .tour .jump a svg{width:1.31em;height:1.31em}
-.scene-cloud .copy h2{font-size:clamp(32px,3.48vw,52px)}
-.scene-data .copy h2{font-size:clamp(32px,3.54vw,55px)}
+.scene-cloud .copy h2{font-size:clamp(29px,3.19vw,48px)}
+.scene-data .copy h2{font-size:clamp(29px,3.25vw,51px)}
 .scene-pm h2{white-space:nowrap}
-.scene-pricing .copy h2,.scene-drawing .copy h2{font-size:clamp(32px,3.52vw,55px)}
-.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(31px,3.4vw,53px)}
+.scene-pricing .copy h2,.scene-drawing .copy h2{font-size:clamp(29px,3.24vw,51px)}
+.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(29px,3.13vw,49px)}
 }
 @media(max-width:880px){
 .intro .copy p{margin-inline:auto}
-.intro .copy h1{font-size:min(11.65vw,58px);margin:0 0 16px}
+.intro .copy h1{font-size:min(10.85vw,54px);margin:0 0 16px}
 .jump-wrap{width:97%}
 .jump a{flex-direction:column;gap:4px;font-size:13px}
 .jump a+a:before{display:none}
@@ -265,8 +275,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .jump-wrap{width:100%}
 .jump a{font-size:clamp(10.5px,2.9vw,12px);gap:5px}.jump a svg{width:17px;height:17px}
 .jump a:after{left:7%;right:7%}
-.scene-rep h2,.scene-smquote h2,.scene-documents h2{font-size:clamp(30px,8.2vw,41px)}
-.scene-cloud .copy h2{font-size:min(8.55vw,38px)}
+.scene-rep h2,.scene-smquote h2,.scene-documents h2{font-size:clamp(28px,7.55vw,38px)}
+.scene-cloud .copy h2{font-size:min(7.87vw,35px)}
 [data-tour=POMS] .jump a{font-size:clamp(10.5px,2.9vw,12px)}
 .intro .copy p{font-size:clamp(13px,3.7vw,15px)}
 }
@@ -288,9 +298,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-data .points small{font-size:.94em;font-weight:400;color:#747e8f}
 .scene-data .points button[aria-pressed=true] b{color:var(--blue)}
 .scene-data .points button[aria-pressed=true] small{color:#39485e}
-.scene-data .an-window{pointer-events:none;animation:board-in .28s ease-out}
+.scene-data .an-window{pointer-events:none}
 .scene-data .an-window *{animation:none;transition:none}
-@keyframes board-in{from{opacity:.45;translate:0 5px}}
 @media(min-width:881px){
 [data-tour=SCRM] .scene-cloud>.grid-section{grid-template-columns:54% 42%}
 .scene-cloud .points button{font-size:clamp(13px,1.17vw,17px)}
@@ -304,7 +313,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .scene-cloud .points button{gap:6px;font-size:clamp(11.6px,3.32vw,15px);padding-right:0;min-height:34px}
 .scene-data .points button{min-height:34px}
 .scene-data .points span{gap:9px}
-.scene-data h2{font-size:clamp(29px,8.1vw,37px)}
+.scene-data h2{font-size:clamp(27px,7.46vw,34px)}
 .intro .copy p{font-size:clamp(14px,3.62vw,16px)}
 }
 @media(max-width:435px){
@@ -318,34 +327,35 @@ dialog[open]{animation:enter-pop .25s ease}
 .nav-down{font-size:11px;padding-inline:7px}
 }
 
-/* A single highlight travels with the PM clip. All four rows share a height. */
-.scene-pm .points{
+/* A shared highlight follows the active clip. Equal rows also accommodate wrapped labels. */
+.tour .points{
   position:relative;isolation:isolate;width:fit-content;max-width:100%;gap:4px;
-  --row-height:clamp(42px,3.45vw,52px)
+  grid-auto-rows:1fr;align-items:stretch;
+  --row-height:clamp(42px,3.45vw,52px);--slide:calc(.48s / var(--demo-speed,1))
 }
-.scene-pm .points button{
-  width:100%;height:var(--row-height);padding:0 10px 0 0;
-  transition:color .28s,transform .48s cubic-bezier(.2,.72,.22,1)
+.tour .points button{
+  width:100%;min-height:var(--row-height);padding:4px 9px 4px 0;
+  transition:color .22s,transform var(--slide) cubic-bezier(.2,.72,.22,1)
 }
-.scene-pm .points button .glyph:last-child{margin-left:auto}
-.scene-pm .points button span{padding-right:12px}
-.scene-pm .points button[aria-pressed=true]{color:#1954c5;font-weight:570;transform:translateX(4px)}
-.pm-highlight{
+.tour .points button .glyph:last-child{margin-left:auto}
+.tour .points button span{padding-right:8px}
+.tour .points button[aria-pressed=true]{color:color-mix(in srgb,var(--tone) 80%,#041c50);font-weight:570;transform:translateX(4px)}
+.clip-highlight{
   position:absolute;z-index:-1;inset:0 -8px auto -12px;pointer-events:none;
-  height:var(--row-height);overflow:hidden;border-radius:10px;
-  background:linear-gradient(97deg,#eaf2ff,#f4f8ff);
-  transform:translateY(calc(var(--index,0) * (var(--row-height) + 4px)));
-  transition:transform .48s cubic-bezier(.2,.72,.22,1)
+  height:calc((100% + 4px) / var(--count) - 4px);overflow:hidden;border-radius:10px;
+  background:linear-gradient(97deg,color-mix(in srgb,var(--tone) 10%,white),color-mix(in srgb,var(--tone) 4%,white));
+  transform:translateY(calc(var(--index,0) * (100% + 4px)));
+  transition:transform var(--slide) cubic-bezier(.2,.72,.22,1)
 }
-.pm-highlight i{
+.clip-highlight i{
   position:absolute;bottom:0;left:7px;right:7px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,#2b6cf3,#80afff);transform:scaleX(0);transform-origin:left
+  background:linear-gradient(90deg,var(--tone),color-mix(in srgb,var(--tone) 58%,white));transform:scaleX(0);transform-origin:left
 }
 @media(max-width:600px){
-  .scene-pm .points{--row-height:40px}
-  .scene-pm .points button span{padding-right:4px}
+  .tour .points{--row-height:40px}
+  .tour .points button span{padding-right:4px}
   .scene-pm .points button{font-size:clamp(12px,3.53vw,15px)}
-  .pm-highlight{left:-9px;right:-6px}
+  .clip-highlight{left:-9px;right:-6px}
 }
 
 /* Shared shell for the simplified SCRM client, always drawn at 680 × 460. */
@@ -528,10 +538,10 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-photo img{width:100%;height:160px;border-radius:9px;object-fit:cover}
 .sc-feedback{position:absolute;bottom:57px;left:50%;transform:translateX(-50%);padding:8px 14px;color:white;background:#1d2d47ed;border-radius:22px;z-index:6;font-size:12px}
 .sc-hand{pointer-events:none;position:absolute;z-index:8;opacity:0;transform:translate(-3px,-4px);filter:drop-shadow(1px 2px 2px #192a4126)}
-.sc-hand.sc-show{opacity:1;animation:sc-pre .52s ease-out}
+.sc-hand.sc-show{opacity:1;animation:sc-pre calc(.52s / var(--demo-speed,1)) ease-out}
 .sc-lit{outline:2px solid #5688ffe6;outline-offset:2px}
-.sc-fresh,.sc-report,.sc-synced,.sc-overlay{animation:sc-lift .3s ease-out}
-.sc-intake,.sc-read+.sc-king{animation:sc-draw .38s ease-out}
+.sc-fresh,.sc-report,.sc-synced,.sc-overlay{animation:sc-lift calc(.3s / var(--demo-speed,1)) ease-out}
+.sc-intake,.sc-read+.sc-king{animation:sc-draw calc(.38s / var(--demo-speed,1)) ease-out}
 @keyframes sc-lift{from{translate:0 6px;opacity:.73}}
 @keyframes sc-pre{from{translate:-22px -14px;opacity:0}}
 @keyframes sc-draw{from{transform:translateX(28px);opacity:.5}}
@@ -553,13 +563,13 @@ dialog[open]{animation:enter-pop .25s ease}
 .ov-row>div{min-height:0;overflow:hidden}
 .ov-row .sc-message{padding:10px 0 2px;gap:6px}
 .ov-row .sc-message>div{max-width:89%}
-.ov-row:not(:first-child){animation:ov-add .38s cubic-bezier(.17,.72,.28,1) both}
+.ov-row:not(:first-child){animation:ov-add calc(.38s / var(--demo-speed,1)) cubic-bezier(.17,.72,.28,1) both}
 .ov-row.customer:not(:first-child){animation-name:ov-reply}
 .ov-row.ai .sc-bubble{background:#dce9ff}
 .ov-typing{display:flex;gap:4px;height:16px;align-items:center;padding:0 3px}
-.ov-typing i{width:5px;height:5px;background:#89a1c2;border-radius:50%;animation:ov-type .7s ease-in-out infinite}
-.ov-typing i:nth-child(2){animation-delay:.1s}
-.ov-typing i:last-child{animation-delay:.2s}
+.ov-typing i{width:5px;height:5px;background:#89a1c2;border-radius:50%;animation:ov-type calc(.7s / var(--demo-speed,1)) ease-in-out infinite}
+.ov-typing i:nth-child(2){animation-delay:calc(.1s / var(--demo-speed,1))}
+.ov-typing i:last-child{animation-delay:calc(.2s / var(--demo-speed,1))}
 .ov-pdf{display:flex;align-items:center;gap:9px;color:#213656}
 .ov-pdf>i{display:grid;place-items:center;background:#fff0ed;color:#eb5948;width:32px;height:36px;border-radius:6px}
 .ov-pdf b small{font-size:11px;margin:3px 0 0}
@@ -582,7 +592,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .ov-info li>svg{color:#dde4ef}
 .ov-info .known>svg{color:#0baf86}
 .ov-info .known b{color:#253956}
-.ov-info .just-added b{animation:ov-confirm 1.25s ease-out}
+.ov-info .just-added b{animation:ov-confirm calc(1.25s / var(--demo-speed,1)) ease-out}
 @keyframes ov-confirm{0%,55%{color:#236cff;translate:0 -1.5px}}
 .ov-rating{height:32px;border-radius:7px;color:#627697;display:flex;gap:7px;align-items:center;justify-content:center;font-size:12px}
 .ov-rating.graded{border:1px solid #f7dfaf;background:linear-gradient(105deg,#fff2ce,#fff9e9);color:#9d5a07}
@@ -591,7 +601,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .sc-host .sc-briefnote{width:258px;left:52px;gap:12px;justify-content:flex-start}
 .sc-briefnote i{background:#e8efff;color:var(--sc)}
 .sc-briefnote span{text-align:left}
-.sc-briefnote span,.sc-briefnote i{animation:sc-lift .28s ease-out both}
+.sc-briefnote span,.sc-briefnote i{animation:sc-lift calc(.28s / var(--demo-speed,1)) ease-out both}
 .sc-briefnote.assigned i{background:#def9ec;color:#059570}
 .sc-briefnote.assigned{border-color:#cfece1}
 .demo-stage:not(.is-playing) .ov-typing i{animation-play-state:paused}
@@ -614,7 +624,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .tx-write .tx-send:hover{background:#078c61;color:white}
 .tx-write .tx-draft{flex:1;justify-content:flex-start;font-size:13px}
 .tx-draft span{background:#dbf3e7;padding:1px 4px}
-.tx-glass{bottom:61px;display:block;background:linear-gradient(110deg,#e2f4ff73,#eeeaff55);border:1px solid #ffffffed;box-shadow:0 7px 24px #36394f16,inset 0 1px 2px #fff8;padding:10px 11px 12px;backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);animation:sc-reveal .34s ease-out both;transform-origin:50% 100%}
+.tx-glass{bottom:61px;display:block;background:linear-gradient(110deg,#e2f4ff73,#eeeaff55);border:1px solid #ffffffed;box-shadow:0 7px 24px #36394f16,inset 0 1px 2px #fff8;padding:10px 11px 12px;backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);animation:sc-reveal calc(.34s / var(--demo-speed,1)) ease-out both;transform-origin:50% 100%}
 .tx-label,.tx-choices,.tx-chips,.tx-choices b{display:flex;align-items:center;gap:7px}
 .tx-label{color:#195bbc;font-size:13px;font-weight:580;margin:0 3px 8px}
 .tx-label button{color:#8391a6}
@@ -664,10 +674,10 @@ dialog[open]{animation:enter-pop .25s ease}
 .ak-input i{border-right:2px solid #2665e2}
 .ak-input .sc-solid{padding:6px}
 .ak-thinking{color:#4842a7;display:flex;align-items:center;gap:5px}
-.ak-thinking i{width:5px;height:5px;background:#6454e7;border-radius:50%;animation:ak-dot .85s infinite alternate}
-.ak-thinking i+i{animation-delay:.2s}.ak-thinking i+i+i{animation-delay:.4s}
+.ak-thinking i{width:5px;height:5px;background:#6454e7;border-radius:50%;animation:ak-dot calc(.85s / var(--demo-speed,1)) infinite alternate}
+.ak-thinking i+i{animation-delay:calc(.2s / var(--demo-speed,1))}.ak-thinking i+i+i{animation-delay:calc(.4s / var(--demo-speed,1))}
 @keyframes ak-dot{from{opacity:.3;translate:0 2px}to{opacity:1;translate:0 -2px}}
-.ak-link{position:absolute;inset:0 0 0 auto;width:319px;background:white;z-index:3;box-shadow:-10px 0 26px #1b335418;display:flex;flex-direction:column;animation:sc-draw .3s}
+.ak-link{position:absolute;inset:0 0 0 auto;width:319px;background:white;z-index:3;box-shadow:-10px 0 26px #1b335418;display:flex;flex-direction:column;animation:sc-draw calc(.3s / var(--demo-speed,1))}
 .ak-links{display:flex;align-items:center;padding:9px 15px;font-size:12px;color:var(--sc)}
 .ak-rowlist{padding:0 13px}
 .ak-rowlist>small{margin:4px 0}
@@ -836,15 +846,18 @@ dialog[open]{animation:enter-pop .25s ease}
 .rp-copilot button[aria-pressed=true]{background:#eef4ff;color:#255fdf}
 .rp-copilot p{margin-top:8px}
 @media (prefers-reduced-motion:no-preference){
-  .rp-arrive>div,.rp-owner,.rp-trace,.rp-assess,.rp-rule,.rp-contact,.rp-conversation>div{animation:rp-in .32s ease-out both}
-  .rp-arrive .rp-out{animation-delay:.22s}
-  .rp-found{animation:rp-focus .86s ease-out both}
-  .rp-conversation>div:nth-child(2){animation-delay:.64s}
-  .rp-conversation>div:nth-child(3){animation-delay:1.28s}
+  .rp-arrive>div,.rp-owner,.rp-trace,.rp-assess,.rp-rule,.rp-contact,.rp-conversation>div{animation:rp-in calc(.32s / var(--demo-speed,1)) ease-out both}
+  .rp-arrive .rp-out{animation-delay:calc(.22s / var(--demo-speed,1))}
+  .rp-found{animation:rp-focus calc(.86s / var(--demo-speed,1)) ease-out both}
+  .rp-conversation>div:nth-child(2){animation-delay:calc(.64s / var(--demo-speed,1))}
+  .rp-conversation>div:nth-child(3){animation-delay:calc(1.28s / var(--demo-speed,1))}
+  .rp-waking .rp-hours,.rp-waking .rp-preview{animation:rp-wake calc(2.4s / var(--demo-speed,1)) ease-in-out both;animation-play-state:var(--rp-play,running)}
+  .rp-waking .rp-preview{animation-delay:calc(2.4s / var(--demo-speed,1))}
   .rp-click{display:block;animation:rp-click var(--rp-hold) ease-out both}
   .rp-click:before{animation:rp-pulse var(--rp-hold) ease-out both}
   .rp-window .rp-click:before,.rp-window .rp-click,.rp-window .rp-conversation>div,.rp-window .rp-arrive>div,.rp-window .rp-found{animation-play-state:var(--rp-play,running)}
 }
+@keyframes rp-wake{0%,100%{box-shadow:none}20%,76%{box-shadow:0 0 0 2px #7ba7ff,0 0 0 6px #dae8ffbf}}
 @keyframes rp-in{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes rp-focus{0%,35%{background:#e5efff;border-color:#86aaff;box-shadow:0 0 0 2px #2864f512}100%{background:#f8fafd;border-color:#e4eaf2}}
 @keyframes rp-click{0%,40%{opacity:0;transform:translate(-74px,-40px)}66%,75%{opacity:1;transform:none}80%{transform:scale(.78)}86%,100%{opacity:1;transform:none}}
@@ -1083,7 +1096,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .cr-app .cr-focus { box-shadow: 0 0 0 3px rgb(67 127 255 / 15%), 0 4px 15px rgb(56 111 237 / 9%); }
 .cr-app .cr-focus.cr-action { box-shadow: 0 0 0 4px rgb(65 122 255 / 16%), 0 4px 10px rgb(49 107 250 / 15%); }
 .cr-contacts.cr-focus, .cr-total.cr-focus { outline: 1px solid #b1cbff; outline-offset: 6px; box-shadow: 0 0 0 10px rgb(67 127 255 / 6%); }
-.cr-event:first-of-type, .cr-editor, .cr-assigned, .cr-badge.cr-green { animation: cr-appear .36s ease-out; }
+.cr-event:first-of-type, .cr-editor, .cr-assigned, .cr-badge.cr-green { animation: cr-appear calc(.36s / var(--demo-speed, 1)) ease-out; }
 @keyframes cr-appear { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .cr-app *, .cr-app *::before, .cr-app *::after { transition: none !important; animation: none !important; }
@@ -1510,7 +1523,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .po-calc{gap:5px}
 .po-calc .po-main,.po-calc .po-line{padding:8px 10px}
 .po-calc strong{font-size:16px;letter-spacing:-.4px}
-.po-draw svg{animation:po-in .35s ease-out}
+.po-draw svg{animation:po-in calc(.35s / var(--demo-speed,1)) ease-out}
 .po-sm{display:grid;grid-template-columns:228px 1fr;gap:12px;flex:1;min-height:0;padding:0 16px}
 .po-snapshot{align-self:start;padding:7px 10px 8px;border:1px solid var(--seam);background:#f9fbff;border-radius:11px}
 .po-snapshot .po-back{font-size:12px;padding-right:0;color:var(--po)}
@@ -1529,7 +1542,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .po-open{border-color:#b9cdfa;background:linear-gradient(#f4f8ff,#fff)}
 .po-open .po-expand>.glyph{transform:rotate(180deg);color:var(--po)}
 .po-open .po-expand strong,.po-open .po-expand b{color:var(--po)}
-.po-controls{display:grid;gap:6px;padding:7px 0 8px;border-top:1px solid #dfebfa;animation:po-in .32s}
+.po-controls{display:grid;gap:6px;padding:7px 0 8px;border-top:1px solid #dfebfa;animation:po-in calc(.32s / var(--demo-speed,1))}
 .po-controls>.po-row{gap:7px;font-size:12px}
 .po-controls>.po-row>small:first-child{width:59px;color:#4d607e}
 .po-controls .po-auto{font-size:12px;color:#2863cf;padding:2px 5px}
@@ -1541,7 +1554,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .po-smfoot{padding:0 17px;height:60px;border:0}
 .po-smfoot strong{font-size:18px;color:var(--po);margin-right:6px;letter-spacing:-.4px}
 .po-status{display:inline-flex;gap:4px;color:#107a64;align-items:center}
-.po-summary,.po-doc,.po-sheet,.po-detail{display:flex;flex-direction:column;flex:1;padding:0 20px;min-height:0;animation:po-in .3s}
+.po-summary,.po-doc,.po-sheet,.po-detail{display:flex;flex-direction:column;flex:1;padding:0 20px;min-height:0;animation:po-in calc(.3s / var(--demo-speed,1))}
 .po-terms,.po-checkhead,.po-sheethead{height:58px}
 .po-totals{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:14px 2px;border:1px solid #dfe8fb;border-radius:11px;background:linear-gradient(112deg,#edf4ff,#f9fbff)}
 .po-totals div{padding-left:20px}
@@ -1602,7 +1615,7 @@ dialog[open]{animation:enter-pop .25s ease}
 .po-palette{font-size:12px;color:#547097;margin-top:14px;padding:7px 10px;background:#f3f7fc;border:1px solid #ecf1fa;border-radius:8px;min-height:50px}
 .po-palette button{background:white}
 .po-palette b{min-width:80px}
-.po-focus,.po-lit{animation:po-pulse 1.6s ease-in-out both;border-radius:6px}
+.po-focus,.po-lit{animation:po-pulse calc(1.6s / var(--demo-speed,1)) ease-in-out both;border-radius:6px}
 @keyframes po-pulse{25%,65%{box-shadow:0 0 0 4px #296bff29,0 0 0 1px #336bfe9c}}
 @keyframes po-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .intro:has(.po-host) .stage-tools{bottom:-19px}
@@ -1638,22 +1651,22 @@ dialog[open]{animation:enter-pop .25s ease}
 .dr-tile svg:last-child{position:absolute;right:6px;bottom:-15px}
 .dr-host[data-step="0"] .dr-ink{opacity:.32}
 .dr-host[data-step="0"] .dr-board:before{content:"";position:absolute;inset:45px 49px;border-radius:12px;background:#e3eeffb0;border:2px dashed #8ab3fb}
-.dr-host:not([data-play=manual]) .dr-tile{animation:dr-drag 1.6s both}
+.dr-host:not([data-play=manual]) .dr-tile{animation:dr-drag calc(1.6s / var(--demo-speed,1)) both}
 @keyframes dr-drag{0%,14%{transform:translate(129px,-81px) rotate(4deg)}64%,79%{transform:translate(0,0)}100%{transform:scale(.83);opacity:0}}
-.dr-laser{position:absolute;left:25px;right:25px;top:29px;height:2px;background:#226dfc;box-shadow:0 0 9px 1px #286df969;animation:dr-pass 1.9s ease-in-out both}
+.dr-laser{position:absolute;left:25px;right:25px;top:29px;height:2px;background:#226dfc;box-shadow:0 0 9px 1px #286df969;animation:dr-pass calc(1.9s / var(--demo-speed,1)) ease-in-out both}
 .dr-laser:before{content:"";position:absolute;inset:-44px 0 0;background:linear-gradient(#2a82ff00,#2a82ff5e)}
 @keyframes dr-pass{0%{opacity:0}12%,86%{opacity:1}100%{transform:translateY(266px);opacity:0}}
 .dr-meter{width:75%;height:4px;border-radius:4px;overflow:hidden;background:#e1e9f6;margin-top:11px}
-.dr-meter:before{content:"";display:block;background:#4182ff;height:100%;transform-origin:left;animation:dr-read 1.85s ease both}
-.dr-host[data-step="2"] .dr-meter:before{animation-duration:1.42s}
+.dr-meter:before{content:"";display:block;background:#4182ff;height:100%;transform-origin:left;animation:dr-read calc(1.85s / var(--demo-speed,1)) ease both}
+.dr-host[data-step="2"] .dr-meter:before{animation-duration:calc(1.42s / var(--demo-speed,1))}
 @keyframes dr-read{from{transform:scaleX(0)}}
-.dr-host[data-step="2"] .dr-fill,.dr-host[data-step="3"] :is(.dr-name,.dr-row){animation:dr-zone .37s ease calc(var(--n)*.18s) backwards}
+.dr-host[data-step="2"] .dr-fill,.dr-host[data-step="3"] :is(.dr-name,.dr-row){animation:dr-zone calc(.37s / var(--demo-speed,1)) ease calc(var(--n) * .18s / var(--demo-speed,1)) backwards}
 @keyframes dr-zone{from{opacity:0;translate:0 5px}}
 .dr-host input[data-divider]{position:absolute;left:155px;top:210px;width:90px;margin:0;height:30px;appearance:none;background:none;border:0;cursor:ew-resize;touch-action:none}
 .dr-host input[data-divider]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border:2px solid white;border-radius:50%;box-shadow:0 1px 6px #1957c452;background:linear-gradient(90deg,#fff 2px,transparent 2px 6px,#fff 6px) center / 8px 11px no-repeat #2768ef}
 .dr-host input[data-divider]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#2768ef}
 .dr-host input[data-divider]:focus-visible{outline:2px solid #7a9eff;border-radius:10px}
-.dr-host[data-step="4"] input[data-divider],.dr-host[data-step="6"] .dr-row:last-child{animation:dr-glow 1.4s ease both}
+.dr-host[data-step="4"] input[data-divider],.dr-host[data-step="6"] .dr-row:last-child{animation:dr-glow calc(1.4s / var(--demo-speed,1)) ease both}
 @keyframes dr-glow{25%,75%{border-radius:8px;background:#397aff22;box-shadow:0 0 0 2px #6498fa}}
 .dr-host[data-play=paused] *,.dr-host[data-play=paused] *:before{animation-play-state:paused!important}
 .dr-host[data-play=manual] *{animation:none!important}
@@ -1670,7 +1683,8 @@ dialog[open]{animation:enter-pop .25s ease}
 .jr-top strong{font-size:22px;color:#182943;font-weight:630;letter-spacing:-.55px}
 .jr-top em{font-style:normal;margin-left:auto;background:#f3f6fa;color:#637797;border-radius:7px;padding:4px 10px;font-size:12px}
 .jr-steps{margin:0 23px;gap:6px}
-.jr-steps button{height:39px;flex:1;justify-content:center;gap:7px;font-weight:510;font-size:13px;background:#f3f6fa;color:#738096;border-radius:7px;transition:background .3s,color .3s}
+.jr-steps button{position:relative;overflow:hidden;height:39px;flex:1;justify-content:center;gap:7px;font-weight:510;font-size:13px;background:#f3f6fa;color:#738096;border-radius:7px;transition:background .3s,color .3s}
+.jr-steps button i{position:absolute;inset:auto 4px 1px;height:2px;background:#cdeeff;transform:scaleX(0);transform-origin:left;border-radius:2px}
 .jr-steps button.done{color:#2761d3;background:#eaf2ff}
 .jr-steps button:hover{background:#deeaff;color:#195ccf}
 .jr-steps button[aria-pressed=true]{color:#fff;background:linear-gradient(120deg,#377eff,#285fee);box-shadow:0 4px 12px #2c6bfd26}
@@ -1691,19 +1705,19 @@ dialog[open]{animation:enter-pop .25s ease}
 .jr-event time{margin-left:auto;font-size:12px}
 .jr-event.done{color:#52637b}
 .jr-event.done svg{color:#17a688}
-.jr-event.live{font-weight:600;color:#205fe4;animation:jr-up .36s ease-out}
+.jr-event.live{font-weight:600;color:#205fe4;animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
 .jr-content .jr-art{position:relative;overflow:hidden;padding:0;background:#f8faff}
 .jr-art svg{width:100%;height:100%;object-fit:contain}
 .jr-art span{position:absolute;bottom:9px;left:10px;border:1px solid #fff;background:#ffffffed;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:550;color:#445776;box-shadow:0 4px 14px #2b446015}
 .jr-summary strong{gap:9px;font-size:16px;font-weight:600;margin-bottom:11px;height:29px}
 .jr-summary strong svg{color:#2c66ed}
-.jr-summary .jr-line{min-height:39px;font-size:14px;animation:jr-up .38s ease-out}
+.jr-summary .jr-line{min-height:39px;font-size:14px;animation:jr-up calc(.38s / var(--demo-speed,1)) ease-out}
 .jr-summary .jr-line:last-child{margin-top:7px;min-height:47px;border-top:1px solid #dce5f1}
 .jr-summary .jr-line:last-child b{color:#1c63ec;font-size:17px}
 .jr-note{position:absolute;bottom:4px;left:45px;min-width:342px;gap:13px;text-align:left;padding:14px 18px;background:#fffffff7;border:1px solid #e3e9f1;border-radius:16px;box-shadow:0 16px 40px -10px #22386830,0 2px 7px #1c32600c}
-.jr-note i{border-radius:12px;background:#edf4ff;animation:jr-up .36s ease-out}
+.jr-note i{border-radius:12px;background:#edf4ff;animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
 .jr-note b{font-weight:610;font-size:15px}
-.jr-note span{animation:jr-up .36s ease-out}
+.jr-note span{animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
 .jr-note>svg{color:#8495ae;margin-left:auto}
 .jr-note:hover{transform:translateY(-2px);border-color:#bcd2ff}
 @keyframes jr-up{from{opacity:.2;transform:translateY(6px)}}
@@ -1750,11 +1764,11 @@ dialog[open]{animation:enter-pop .25s ease}
 .maker-detail p{line-height:1.8;font-size:16px;color:#616c7e;margin-top:9px;text-wrap:balance}
 .maker-detail a{gap:5px;font-size:14px;color:var(--blue);font-weight:540;margin-top:13px}
 .maker-detail a:hover{color:#122e8c}
-.maker-detail>*,.reviews figure{animation:community-enter .45s cubic-bezier(.2,.7,.2,1)}
+.maker-detail>*{animation:community-enter .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes community-enter{from{opacity:0;transform:translateY(8px)}}
 /* Keep each testimonial and its speaker together in the right column. */
 .reviews{
-  padding:clamp(64px,6.6vw,96px) 0;color:white;
+  padding:clamp(64px,6.6vw,96px) 0;color:white;overflow:clip;
   background:radial-gradient(ellipse 48% 118% at -3% 100%,#354c93,transparent),linear-gradient(135deg,#141f3f,#101426)
 }
 .review-grid{display:grid;grid-template-columns:40% 52%;gap:8%;align-items:center;text-align:left}
@@ -1765,6 +1779,11 @@ dialog[open]{animation:enter-pop .25s ease}
 @keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reviews blockquote{font-size:clamp(20px,1.7vw,27px);line-height:1.75;font-weight:475;letter-spacing:.1px;text-wrap:pretty;text-indent:-.5em}
 #review-text{min-height:calc(5.25em + 62px);display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
+#review-text .review-exit,#review-text .review-enter{grid-area:1/1;align-self:center}
+.review-exit{animation:review-leave .66s cubic-bezier(.4,0,.6,1) both}
+.review-enter{animation:review-arrive .82s .4s cubic-bezier(.22,.65,.3,1) both}
+@keyframes review-leave{to{opacity:0;transform:translateX(-16%)}}
+@keyframes review-arrive{from{opacity:0;transform:translateX(18%)}}
 .byline{margin-top:20px;gap:12px;color:#f2f6ff;font-size:15px;font-weight:520}
 .byline .person{width:42px;height:42px}
 .byline span{border-left:1px solid #ffffff35;padding-left:12px;font-size:13px;color:#bcccf1;letter-spacing:.025em}
@@ -1801,18 +1820,20 @@ dialog[open]{animation:enter-pop .25s ease}
   #review-text{min-height:0}
 }
 /* A task-based help directory shared by all products. */
-.support{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(44px,min(6vw,50svh - 297px),94px)}
+.support{display:grid;align-content:center;min-height:min(740px,100svh - var(--nav) - 93px);grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(44px,min(6vw,50svh - 276px),94px)}
 .support-intro{padding-top:16px}
 .support-intro h2{font-size:clamp(32px,3vw,44px);line-height:1.26;letter-spacing:-.04em;font-weight:620}
 .support-intro p,.support-topic,.support-names,.support-names button{display:flex;align-items:center}
 .support-intro p{gap:9px;color:var(--steel);font-size:clamp(14px,1.16vw,17px);line-height:1.6;margin-top:18px}
 .support-list{padding:0;margin:0;list-style:none}
-.support-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 0}
+.support-list li{display:grid;grid-template-columns:clamp(118px,12vw,190px) 1fr;gap:14px;padding:23px 0}
 .support-list li+li{border-top:1px solid var(--divider)}
-.support-topic{gap:17px}
+.support-topic{gap:14px;align-self:start;min-height:38px}
 .support-topic>.glyph{color:var(--blue)}
-.support-topic h3{font-size:17px;line-height:1.5;font-weight:580;letter-spacing:-.015em}
-.support-topic p{margin-top:3px;font-size:13px;line-height:1.45;color:#697385}
+.support-topic h3{font-size:18px;line-height:1.5;font-weight:600;letter-spacing:-.015em}
+.support-role{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.support-role+.support-role{margin-top:18px}
+.support-role p{font-size:15px;line-height:1.5;font-weight:500;color:#566173;white-space:nowrap}
 .support-names{gap:clamp(3px,.7vw,12px);flex-wrap:wrap;justify-content:flex-end}
 .support-names button{gap:7px;min-height:38px;padding:0 10px;color:#255fd6;background:#f3f7ff;border-radius:9px;font-size:15px;font-weight:520;white-space:nowrap}
 .support-names button span{user-select:text;-webkit-user-select:text}
@@ -1831,6 +1852,7 @@ dialog[open]{animation:enter-pop .25s ease}
   .support{gap:3%}
   .support-topic{gap:12px}
   .support-topic h3{font-size:16px}
+  .support-role p{font-size:14px}
   .support-names button{font-size:14px;padding:0 8px;gap:5px}
 }
 @media(max-width:880px){
@@ -1839,22 +1861,21 @@ dialog[open]{animation:enter-pop .25s ease}
   .support-intro p{margin-top:12px}
 }
 @media(max-width:600px){
-  .support{padding-block:42px 32px;gap:14px}
-  .support-list li{padding:15px 0}
-  .support-topic{gap:10px}
-  .support-topic h3{font-size:15px}
-  .support-topic p{font-size:12px}
+  .support{min-height:min(740px,100svh - var(--nav) - 83px);padding-block:42px 32px;gap:14px}
+  .support-list li{grid-template-columns:1fr;gap:12px;padding:18px 0}
+  .support-topic{gap:10px;min-height:0}
+  .support-roles{padding-left:28px}
+  .support-role+.support-role{margin-top:10px}
+  .support-role p{font-size:13px}
   .support-topic>.glyph{width:18px}
   .support-names{gap:6px}
   .support-names button{font-size:13px;padding-inline:8px;min-height:36px}
   .support-names .glyph{width:12px}
-  .support-list li:first-child{flex-direction:column;align-items:flex-start}
-  .support-list li:first-child .support-names{margin-left:28px}
   #copy-feedback:not(:empty){font-size:13px;padding:12px 15px}
 }
-@media(max-width:380px){
-  .support-list li{flex-direction:column;align-items:flex-start}
-  .support-names{margin-left:28px;justify-content:flex-start}
+@media(max-width:360px){
+  .support-roles{padding-left:0}
+  .support-names button{padding-inline:6px}
 }
 @media(max-width:880px){
 .drop-grid{display:flex;flex-direction:column;gap:48px;align-items:stretch}
@@ -1919,6 +1940,7 @@ const brochures=[
   {name:'餐厅配置清单',label:'Dining room',size:'4.5 MB',img:'dining'}
 ]
 function mountChat(host,scene,options={}){
+  const speed=options.speed||1
   const root=document.createElement('div')
   root.className='sc-host'
   host.replaceChildren(root)
@@ -2430,7 +2452,7 @@ function mountChat(host,scene,options={}){
       [1000,'把不同会话的需求、图纸和下一步合并在一起',()=>{aiState='summary';render()}]
     ]
   }
-  function investigation(){
+  function investigation(valueOnly=false){
     const sequence=[
       [0,'在 AI 销冠输入项目背调问题',()=>{view='research';typed='';answers=['','',''];drawer=finished=false;aiState='input';render()}]
     ]
@@ -2441,14 +2463,23 @@ function mountChat(host,scene,options={}){
     }])
     sequence.push([500,'发起项目背调，结合已关联的图纸',()=>{aiState='thinking';render()}])
     sequence.push([1150,'逐项读出楼层、面积和地理位置',()=>{aiState='answer';render()}])
+    if(valueOnly){
+      sequence.length=0
+      sequence.push([0,'根据图纸位置查看周边成交单价',()=>{
+        view='value';aiState='answer';drawer=finished=false
+        answers=responseRows.map(([,text],idx)=>idx<2?text:'')
+        render()
+      }])
+    }
     responseRows.forEach(([,text],idx)=>{
+      if(valueOnly&&idx<2)return
       for(let i=0;i<text.length;i+=2){
         sequence.push([i?80:idx?550:120,i?'':responseRows[idx][0],()=>{
-          if(!i&&idx===2){view='value';options.onView?.(view)}
+          if(!i&&idx===2&&!valueOnly){view='value';options.onView?.(view)}
           answers[idx]=text.slice(0,i+2)
           const line=q('[data-part="'+idx+'"]')
           if(line){line.hidden=false;line.querySelector('p').textContent=answers[idx]}
-        }])
+        },!i&&idx===2&&!valueOnly])
       }
     })
     sequence.push([350,'对照周边成交示例，安排样板间方案',()=>{finished=true;const tail=q('.ak-answer small');if(tail)tail.hidden=false}])
@@ -2487,29 +2518,46 @@ function mountChat(host,scene,options={}){
     const rows=[]
     for(const [,duration,frames] of clips.slice(Math.max(0,clips.findIndex(([key])=>key===from)))){
       for(const [at,note,draw] of frames){
-        rows.push([offset+at-previous,note,at?draw:()=>{draw();options.onSegment?.(duration)}])
+        rows.push([offset+at-previous,note,draw,at===0])
         previous=offset+at
       }
       offset+=duration
     }
     return [...rows,[offset-previous,'',null]]
   }
+  // The fourth field marks the first frame of a clip. Measure the time to
+  // the next boundary using the same delays as the frame scheduler.
   function makeSteps(from){
-    if(scene==='pm'&&!['summary','research','value','selected'].includes(from))return toolboxSteps(from)
     let rows
-    if(scene==='overview')rows=intakeFlow.map(({delay,note},i)=>[delay,note,()=>{if(i)advanceLead(i)}])
-    if(from==='research'||from==='value')rows=investigation()
-    else if(from==='summary')rows=linkSteps()
-    else if(from==='selected')rows=[
-      [0,'汇总所选会话',()=>{drawer=false;view='summary';aiState='thinking';render()}],
-      [850,'合并客户需求和下一步安排',()=>{aiState='summary';render()}]
-    ]
-    else if(scene==='copilot'){
-      const inquiry=investigation()
-      inquiry[0][0]=2300
-      rows=linkSteps().concat(inquiry)
+    if(scene==='pm'&&!['summary','research','value','selected'].includes(from)){
+      rows=toolboxSteps(from)
+    }else{
+      if(scene==='overview')rows=intakeFlow.map(({delay,note},i)=>[delay,note,()=>{if(i)advanceLead(i)}])
+      else if(from==='selected')rows=[
+        [0,'汇总所选会话',()=>{drawer=false;view='summary';aiState='thinking';render()}],
+        [850,'合并客户需求和下一步安排',()=>{aiState='summary';render()}]
+      ]
+      else if(from==='research'||from==='value')rows=investigation(from==='value')
+      else{
+        rows=linkSteps()
+        if(scene==='copilot'){
+          const inquiry=investigation()
+          inquiry[0][0]=2300
+          inquiry[0][3]=true
+          rows.push(...inquiry)
+        }
+      }
+      if(scene==='copilot')rows[0][3]=true
+      rows.push([scene==='overview'?1850:2600,'',null])
     }
-    return [...rows,[scene==='overview'?1850:2600,'',null]]
+    let duration=0
+    for(let i=rows.length-1;i>=0;i--){
+      const row=rows[i]
+      row[0]/=speed
+      if(row[3]){row[3]=duration;duration=0}
+      duration+=row[0]
+    }
+    return rows
   }
   let steps=[]
   function clearPointer(){
@@ -2520,10 +2568,12 @@ function mountChat(host,scene,options={}){
     until=performance.now()+remaining
     timer=setTimeout(()=>{
       if(!playing)return
-      const [,label,fn]=steps[cursor++]
+      const [,label,fn,duration]=steps[cursor++]
       clearPointer()
       if(!fn){playing=false;again=true;options.onFinish?.();return}
-      fn();if(label)options.onStep?.(label)
+      fn()
+      if(duration)options.onSegment?.(duration)
+      if(label)options.onStep?.(label)
       remaining=steps[cursor][0];schedule()
     },remaining)
   }
@@ -2565,6 +2615,7 @@ function mountChat(host,scene,options={}){
 }
 
 function mountRep(host, scene, options = {}) {
+  const speed = options.speed || 1
   const root = document.createElement('div')
   root.className = 'rp-window'
   host.replaceChildren(root)
@@ -2648,7 +2699,7 @@ function mountRep(host, scene, options = {}) {
     return `${bar('接待策略 / 自动化任务', toggle('quiet', '按客户所在时区发送', quiet))}
       <div class="rp-body">
         <div class="rp-rule-tabs">${rules.map((item, i) => `<button type="button" data-rp="rule-${i}" aria-pressed="${i === ruleIndex}"><i>${i + 1}</i>${item.title}</button>`).join('')}</div>
-        <div class="rp-rule">
+        <div class="rp-rule${playing ? ' rp-waking' : ''}">
           <div class="rp-row"><b>满足以下所有条件</b>${fill}${toggle('enable', rule.active ? '任务已开启' : '任务已暂停', rule.active)}</div>
           <div class="rp-conditions">
             <div><span>客户未回复时长</span><small>≥</small><label class="rp-hours"><select aria-label="客户未回复时长">
@@ -2673,7 +2724,7 @@ function mountRep(host, scene, options = {}) {
   ]
   function nextAction(label, glyph) {
     const { key, duration } = handoff[progress]
-    const cue = playing ? `<span class="rp-click" style="--rp-hold:${duration}ms" aria-hidden="true">${pointer}</span>` : ''
+    const cue = playing ? `<span class="rp-click" style="--rp-hold:${duration / speed}ms" aria-hidden="true">${pointer}</span>` : ''
     return action(key, label + icon(glyph, 16) + cue, 'rp-primary')
   }
   function assign() {
@@ -2775,18 +2826,29 @@ function mountRep(host, scene, options = {}) {
     options.onStep?.(caption || titles[key])
   }
   const story = [
-    ...fields.map(([label, value], i) => [i === 5 ? 1900 : 1050, () => {
+    ...fields.map(([label, value], i) => ['intake', i === 5 ? 1900 : 1050, () => {
       managed = true
       ownText = ''
       count = i + 1
       render('intake', count === 6 ? '六项要素已收齐，评级为 A 级' : '确认' + label + ' · ' + value, true)
     }]),
-    ...handoff.map(({ duration, caption }, step) => [duration, () => {
+    ['wake', 4800, () => render('wake')],
+    ...handoff.map(({ duration, caption }, step) => ['assign', duration, () => {
       progress = step
       render('assign', caption)
     }]),
-    [3200, () => { advice = false; render('track') }]
+    ['track', 3200, () => { advice = false; render('track') }]
   ]
+  function showFrame(first = false) {
+    const [key, duration, run] = story[frame]
+    remaining = duration / speed
+    run()
+    if (first || story[frame - 1][0] !== key) {
+      let total = 0
+      for (let i = frame; story[i]?.[0] === key; i++) total += story[i][1]
+      options.onSegment?.(total / speed)
+    }
+  }
   function schedule() {
     if (!playing || destroyed) return
     until = performance.now() + remaining
@@ -2797,8 +2859,7 @@ function mountRep(host, scene, options = {}) {
         options.onFinish?.()
         return
       }
-      remaining = story[frame][0]
-      story[frame][1]()
+      showFrame()
       schedule()
     }, remaining)
   }
@@ -2811,18 +2872,20 @@ function mountRep(host, scene, options = {}) {
   }
   function play(from) {
     if (destroyed) return
-    if (from === 'assign') {
+    if (from) {
+      if (!Object.hasOwn(titles, from)) return
       pause()
       frame = -1
-      progress = 0
+      if (from === 'assign') progress = 0
     }
     if (playing) return
     root.style?.removeProperty?.('--rp-play')
     playing = true
     if (frame < 0) {
-      frame = from === 'assign' || view === 'assign' ? fields.length + progress : 0
-      remaining = story[frame][0]
-      story[frame][1]()
+      const key = from || (view === 'assign' ? 'assign' : 'intake')
+      frame = story.findIndex(([name]) => name === key)
+      if (key === 'assign') frame += progress
+      showFrame(true)
     }
     schedule()
   }
@@ -2841,6 +2904,7 @@ function mountRep(host, scene, options = {}) {
   }
   function manual() {
     pause()
+    root.querySelector?.('.rp-waking')?.classList.remove('rp-waking')
     root.style?.removeProperty?.('--rp-play')
     frame = -1
     options.onManual?.()
@@ -2896,6 +2960,9 @@ function mountRep(host, scene, options = {}) {
   })
   root.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' && e.key === 'Enter' && !e.isComposing) operate('reply')
+  })
+  root.addEventListener('focusin', e => {
+    if (e.target.tagName === 'SELECT' && playing) manual()
   })
   root.addEventListener('change', e => {
     if (e.target.tagName !== 'SELECT') return
@@ -3353,6 +3420,7 @@ function mountAnalytics(host, scene, options = {}) {
 }
 
 function mountCRM(host, scene, options = {}) {
+  const speed = options.speed || 1
   const root = document.createElement('div')
   root.className = 'cr-app cr-' + scene
   host.replaceChildren(root)
@@ -3512,7 +3580,7 @@ function mountCRM(host, scene, options = {}) {
         { transform: 'translateX(' + move + 'px)' },
         { transform: 'translate(' + move / 2 + 'px, -7px)' },
         { transform: 'none' }
-      ], { duration: 570, easing: 'cubic-bezier(.21,.75,.26,1)' })
+      ], { duration: 570 / speed, easing: 'cubic-bezier(.21,.75,.26,1)' })
     }
   }
 
@@ -3520,53 +3588,74 @@ function mountCRM(host, scene, options = {}) {
     find('.cr-focus')?.classList.remove('cr-focus')
     find(selector)?.classList.add('cr-focus')
   }
-  let demoRooms
-  const timelines = {
+  // Run each action immediately, then hold its result. Consecutive frames
+  // with the same key share one progress line in the feature list.
+  const steps = {
     leads: [
-      [1200, () => highlight('.cr-message')],
-      [2000, () => highlight('.cr-owners')],
-      [2200, () => highlight('.cr-owner.cr-selected')],
-      [1600, () => highlight('.cr-action')],
-      [1300, () => { s.assigned[s.lead] = s.owner; render() }]
+      ['inquiry', 3200, () => highlight('.cr-message')],
+      ['owner', 2200, () => highlight('.cr-owners')],
+      ['owner', 1600, () => highlight('.cr-owner.cr-selected')],
+      ['assign', 1300, () => highlight('.cr-action')],
+      ['assign', 2300, () => { s.assigned[s.lead] = s.owner; render() }]
     ],
     client: [
-      [1200, () => highlight('.cr-contacts')],
-      [1600, () => highlight('.cr-action')],
-      [1200, () => { s.editing = true; render() }],
-      [900, () => { s.draft = followup.slice(0, 12); find('textarea').value = s.draft }],
-      [1200, () => { s.draft = followup; find('textarea').value = s.draft }],
-      [1000, () => highlight('[data-cr="save"]')],
-      [1300, () => { s.note = s.draft.trim() || s.note || followup; s.editing = false; render() }]
+      ['contacts', 2800, () => highlight('.cr-contacts')],
+      ['note', 1200, () => highlight('.cr-action')],
+      ['note', 900, () => { s.editing = true; render() }],
+      ['note', 1200, () => { find('textarea').value = noteText().slice(0, 12) }],
+      ['note', 1000, () => { find('textarea').value = noteText() }],
+      ['history', 1300, () => highlight('[data-cr="save"]')],
+      ['history', 2300, () => { s.note = noteText(); s.editing = false; render() }]
     ],
     pipeline: [
-      [1200, () => highlight('.cr-active-deal')],
-      [1600, () => highlight('.cr-stage-1')],
-      [1300, () => { s.stage = 1; render(true) }],
-      [2100, () => highlight('.cr-stage-2')],
-      [1600, () => { s.stage = 2; render(true) }]
+      ['demand', 2800, () => highlight('.cr-active-deal')],
+      ['proposal', 1300, () => highlight('.cr-stage-1')],
+      ['proposal', 2100, () => { s.stage = 1; render(true) }],
+      ['confirm', 1600, () => highlight('.cr-stage-2')],
+      ['confirm', 2300, () => { s.stage = 2; render(true) }]
     ],
     quote: [
-      [1200, () => highlight('.cr-stepper')],
-      [1500, () => { demoRooms = s.rooms; s.rooms = Math.min(999, s.rooms + 1); render(); highlight('.cr-table') }],
-      [2200, () => { if (demoRooms) { s.rooms = demoRooms; demoRooms = null; render() } highlight('.cr-total') }],
-      [1700, () => highlight('.cr-action')],
-      [1500, () => { s.ready = true; render() }]
+      ['quantity', 2700, () => highlight('.cr-stepper')],
+      ['total', 2200, () => { s.rooms = s.quoteRooms; render(); highlight('.cr-table') }],
+      ['total', 1700, () => highlight('.cr-total')],
+      ['generate', 1500, () => highlight('.cr-action')],
+      ['generate', 2300, () => { s.ready = true; render() }]
     ]
+  }[scene]
+  let view, manualFrame
+  const noteText = () => s.draft.trim() || s.note || followup
+  const startOf = key => steps.findIndex(([name]) => name === key)
+  const endOf = key => steps.findLastIndex(([name]) => name === key)
+  function select(key) {
+    if (view === key) return
+    view = key
+    options.onView?.(key)
   }
-  const steps = [...timelines[scene], [2300, () => {
-    playing = false
-    finished = true
-    options.onFinish?.()
-  }]]
+  function beginSegment() {
+    const key = steps[cursor][0]
+    let total = 0
+    for (let i = cursor; steps[i]?.[0] === key; i++) total += steps[i][1]
+    options.onSegment?.(total / speed)
+  }
+  function showFrame(first = false) {
+    const [key, duration, run] = steps[cursor]
+    remaining = duration / speed
+    run()
+    select(key)
+    if (first || steps[cursor - 1][0] !== key) beginSegment()
+  }
   function schedule() {
     if (!playing || destroyed) return
     until = performance.now() + remaining
     timer = setTimeout(() => {
-      const run = steps[cursor++][1]
-      remaining = steps[cursor]?.[0] || 0
-      const last = cursor === steps.length
-      run()
-      if (!last) schedule()
+      if (++cursor === steps.length) {
+        playing = false
+        finished = true
+        options.onFinish?.()
+        return
+      }
+      showFrame()
+      schedule()
     }, remaining)
   }
   function pause() {
@@ -3575,61 +3664,100 @@ function mountCRM(host, scene, options = {}) {
     remaining = Math.max(0, until - performance.now())
     playing = false
   }
-  function play() {
-    if (destroyed || playing) return
-    if (finished) reset()
+  // Seek directly to a clip without replaying the earlier clips or changing
+  // the selected lead, owner, edited follow-up or requested room count.
+  function seek(key, still) {
+    pause()
+    finished = false
+    if (scene === 'leads') delete s.assigned[s.lead]
+    if (scene === 'client') {
+      if (key === 'contacts' && !s.draft) s.note = ''
+      s.editing = key === 'history' || (still && key === 'note')
+      if (s.editing) s.draft = noteText()
+    }
+    if (scene === 'pipeline') s.stage = key === 'confirm' ? 1 : 0
+    if (scene === 'quote') {
+      s.ready = false
+      s.rooms = key === 'quantity' && !still ? Math.max(1, s.quoteRooms - 1) : s.quoteRooms
+    }
+    render()
+    cursor = still ? endOf(key) : startOf(key)
+    manualFrame = still
+    if (still) {
+      remaining = steps[cursor][1] / speed
+      steps[cursor][2]()
+      select(key)
+    }
+  }
+  function jump(key) {
+    if (destroyed || startOf(key) < 0) return
+    seek(key, true)
+    options.onManual?.()
+  }
+  function play(from) {
+    if (destroyed || (from && startOf(from) < 0) || (playing && !from)) return
+    if (finished && !from) reset()
+    if (from || cursor === -1) {
+      seek(from || steps[0][0], false)
+      showFrame(true)
+    } else if (manualFrame) {
+      manualFrame = false
+      remaining = steps[cursor][1] / speed
+      beginSegment()
+    }
     playing = true
     schedule()
   }
   function reset() {
     if (destroyed) return
     pause()
-    s = { lead: 0, assigned: {}, owner: 0, editing: false, note: '', draft: '', stage: 0, rooms: 120, ready: false }
-    cursor = 0
-    finished = false
-    remaining = steps[0][0]
+    s = { lead: 0, assigned: {}, owner: 0, editing: false, note: '', draft: '', stage: 0, rooms: 120, quoteRooms: 120, ready: false }
+    cursor = -1
+    finished = manualFrame = false
     render()
+    select(steps[0][0])
   }
   function manual(key) {
     pause()
-    demoRooms = null
-    let step = 0
     const [kind, value] = key.split('-')
+    let segment = steps[0][0]
     if (kind === 'lead') {
       s.lead = +value
       s.owner = s.assigned[s.lead] ?? (s.lead === 1 ? 1 : 0)
-      if (s.assigned[s.lead] != null) step = steps.length - 1
+      if (s.assigned[s.lead] != null) segment = 'assign'
     } else if (kind === 'owner' || kind === 'reassign') {
       if (kind === 'owner') s.owner = +value
       delete s.assigned[s.lead]
-      step = 3
+      segment = 'owner'
     } else if (kind === 'assign') {
       s.assigned[s.lead] = s.owner
-      step = steps.length - 1
+      segment = 'assign'
     } else if (kind === 'edit') {
       s.draft = s.note || followup
       s.editing = true
-      step = 5
+      segment = 'note'
     } else if (kind === 'save' || kind === 'cancel') {
-      if (kind === 'save') {
-        s.note = find('textarea').value.trim() || s.note || followup
-      }
+      if (kind === 'save') s.note = find('textarea').value.trim() || s.note || followup
       s.editing = false
-      if (s.note) step = steps.length - 1
+      s.draft = s.note
+      if (s.note) segment = 'history'
     } else if (scene === 'pipeline') {
       s.stage = kind === 'stage' ? +value : Math.max(0, Math.min(2, s.stage + (kind === 'advance' ? 1 : -1)))
-      step = [0, 3, 5][s.stage]
+      segment = ['demand', 'proposal', 'confirm'][s.stage]
     } else if (kind === 'plus' || kind === 'minus') {
-      s.rooms = Math.min(999, Math.max(1, s.rooms + (kind === 'plus' ? 1 : -1)))
-      step = 2
+      s.quoteRooms = s.rooms = Math.min(999, Math.max(1, s.rooms + (kind === 'plus' ? 1 : -1)))
+      segment = 'total'
     } else if (kind === 'generate' || kind === 'modify') {
+      s.quoteRooms = s.rooms
       s.ready = kind === 'generate'
-      if (s.ready) step = steps.length - 1
+      if (s.ready) segment = 'generate'
     }
-    cursor = step
+    cursor = endOf(segment)
     finished = false
-    remaining = steps[step][0]
+    manualFrame = true
+    remaining = steps[cursor][1] / speed
     render(scene === 'pipeline')
+    select(segment)
     if (s.editing) find('textarea').focus({ preventScroll: true })
     options.onManual?.()
   }
@@ -3640,22 +3768,29 @@ function mountCRM(host, scene, options = {}) {
   root.addEventListener('focusin', e => {
     if (e.target.tagName !== 'TEXTAREA' || !playing) return
     pause()
+    s.draft = e.target.value
+    cursor = endOf('note')
+    manualFrame = true
+    select('note')
     options.onManual?.()
   })
   root.addEventListener('input', e => {
     if (e.target.tagName !== 'TEXTAREA') return
     s.draft = e.target.value
-    cursor = 5
-    remaining = steps[5][0]
+    cursor = endOf('note')
+    manualFrame = true
+    remaining = steps[cursor][1] / speed
+    select('note')
     find('[data-cr="save"]').disabled = !s.draft.trim()
   })
   if (scene === 'pipeline') {
-    let dragging = false, resume = false
+    let dragging = false
     root.addEventListener('dragstart', e => {
       if (!e.target.closest('.cr-active-deal')) return
       dragging = true
-      resume = playing
       pause()
+      manualFrame = true
+      options.onManual?.()
       e.dataTransfer.setData('text/plain', 'Alex M.')
       e.dataTransfer.effectAllowed = 'move'
     })
@@ -3669,13 +3804,11 @@ function mountCRM(host, scene, options = {}) {
       if (!dragging) return
       dragging = false
       find('.cr-focus')?.classList.remove('cr-focus')
-      if (resume) play()
     }
     root.addEventListener('drop', e => {
       const lane = e.target.closest('[data-lane]')
       if (!dragging || !lane) return
       e.preventDefault()
-      resume = false
       manual('stage-' + lane.dataset.lane)
       endDrag()
     })
@@ -3683,7 +3816,7 @@ function mountCRM(host, scene, options = {}) {
   }
   reset()
   if (options.autoplay) play()
-  return { play, pause, reset, destroy() { pause(); destroyed = true; root.remove() } }
+  return { play, pause, reset, jump, destroy() { pause(); destroyed = true; root.remove() } }
 }
 
 function pomsDrawing(space, length, finish, mode = 'render') {
@@ -4094,6 +4227,7 @@ function mountPOMS(host,scene,options={}){
   const root=document.createElement('div')
   root.className='po-host'
   host.replaceChildren(root)
+  const speed=options.speed||1
   const start=pomsScenes[scene][0]
   let project=pomsShared.data,view=start,mode=project.mode,chosen=-1,flash='',folded=false,ready=false
   let playing=false,destroyed=false,timer,frame=-1,due=0,left=0
@@ -4156,7 +4290,7 @@ function mountPOMS(host,scene,options={}){
     return bar('报价汇总','layers',currency())+`<div class="po-summary">
       <div class="po-row po-terms"><span>定金比例</span>${deposit()}<em></em><small>演示汇率　1 USD = 7.20 RMB</small></div>
       <div class="po-totals">${[['项目总价',data.total],['定金',data.down],['尾款',data.balance]].map(([label,n])=>`<div><small>${label}</small><strong>${money(n)}</strong></div>`).join('')}</div>
-      <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row"><i>0${i+1}</i><b>${r.name}</b>${swatch(pomsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
+      <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row${i===1?flag('wardrobe'):''}"><i>0${i+1}</i><b>${r.name}</b>${swatch(pomsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
       <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('cabinet',icon('layers',15)+' SM 结构化报价','po-line'+flag('sm'))}${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
     </div>`
   }
@@ -4290,11 +4424,11 @@ function mountPOMS(host,scene,options={}){
   const story={
     pricing:[
       [1250,'room','finish','按图选择柜门饰面。',r=>{r.material=1;r.color='W-02'}],
-      [1250,'reprice','plan','对照立面图核对柜长。'],
+      [1250,'room','plan','对照立面图核对柜长。'],
       [1250,'reprice','length','填入厨房地柜长度。',r=>{r.length=3.4}],
       [1300,'reprice','parts','台面和五金按柜长计算用量。',r=>{r.length=3.6}],
       [1400,'reprice','price','核对当前空间和项目总价。'],
-      [1450,'room','finish','切换到衣帽间，分开核对选材。',()=>{project.index=1}],
+      [1450,'overview','wardrobe','在汇总里分开核对厨房与衣帽间的选材。'],
       [1500,'overview','deposit','汇总不同空间，计算定金和尾款。'],
       [1450,'overview','sm','复杂项目可转给 SM 逐项核定。']
     ],
@@ -4323,7 +4457,7 @@ function mountPOMS(host,scene,options={}){
   }[scene]
   function showStep(){
     const [delay,key,focus,note,change]=story[frame]
-    view=key;flash=focus;left=delay
+    view=key;flash=focus;left=delay/speed
     if(!pomsShared.edited)change?.(project.rooms[0])
     if(scene==='pricing')mode=focus==='plan'||focus==='length'?'plan':'render'
     if(scene==='documents'){
@@ -4331,6 +4465,11 @@ function mountPOMS(host,scene,options={}){
       chosen=focus==='swatch'?project.rooms.findIndex(r=>r.withCabinet):-1
     }
     render();options.onStep?.(note)
+    if(story[frame-1]?.[1]!==key){
+      let duration=0
+      for(let i=frame;story[i]?.[1]===key;i++)duration+=story[i][0]
+      options.onSegment?.(duration/speed)
+    }
   }
   function schedule(){
     if(!playing||destroyed)return
@@ -4345,14 +4484,22 @@ function mountPOMS(host,scene,options={}){
       showStep();schedule()
     },left)
   }
-  function play(){
-    if(playing||destroyed)return
+  function play(from){
+    if(destroyed)return
+    if(from){
+      if(!pomsScenes[scene].includes(from))return
+      pause();frame=-1
+    }
+    if(playing)return
     playing=true
     if(frame<0){
       const previous=scene==='smquote'?pomsShared.pricing:scene==='documents'?(pomsShared.smquote||pomsShared.pricing):null
       const base=previous||pomsShared.data
       project=pomsShared.edited?pomsShared.data:{...base,index:0,rooms:base.rooms.map(r=>({...r}))}
-      folded=false;frame=0;showStep()
+      folded=false;frame=from?story.findIndex(([,key])=>key===from):0
+      // Seek directly to this clip with the preceding sample selections in place.
+      if(!pomsShared.edited)for(let i=0;i<frame;i++)story[i][4]?.(project.rooms[0])
+      showStep()
     }
     schedule()
   }
@@ -4583,6 +4730,8 @@ function mountDrawing(host,scene,options={}){
   const root=document.createElement('div')
   root.className='po-host dr-host'
   host.replaceChildren(root)
+  const speed=options.speed||1
+  const drag={start:208,end:180,delta:2,interval:46}
   const $=s=>root.querySelector(s)
   const defaults=drawingRooms,colors=drawingColors
   const timeline=[
@@ -4594,7 +4743,7 @@ function mountDrawing(host,scene,options={}){
     ['adjust',1550,'拖动分界线，两边的面积一起更新'],
     ['adjust',2400,'把客厅改名为会客厅']
   ]
-  let names,cut,step,playing=false,timer,due,left,destroyed=false,started=false
+  let names,cut,step,playing=false,timer,due,left,destroyed=false,started=false,edited=false
   const spaces=()=>drawingSpaces(cut)
   const area=([,,w,h])=>(w*h/1600).toFixed(2)+' ㎡'
   const plan=()=>drawingPlan(spaces(),colors,cut,names,step)
@@ -4645,7 +4794,9 @@ function mountDrawing(host,scene,options={}){
   function reset(){
     if(destroyed)return
     pause();started=false;root.dataset.play='manual'
-    step=options.startDraft?0:3;cut=208;names=defaults.slice();render()
+    step=options.startDraft?0:3
+    if(!edited){cut=drag.start;names=defaults.slice()}
+    render()
   }
   function jump(key){
     if(destroyed||!['import','split','adjust'].includes(key))return
@@ -4654,22 +4805,32 @@ function mountDrawing(host,scene,options={}){
     render()
   }
   // Keep the sample drag on the same clock as the scan, including pause/resume.
+  function showStep(){
+    const [key,delay]=timeline[step]
+    left=delay/speed
+    render()
+    if(timeline[step-1]?.[0]===key)return
+    let duration=0
+    for(let i=step;timeline[i]?.[0]===key;i++)duration+=timeline[i][1]
+    if(key==='adjust'&&!edited)duration+=(cut-drag.end)/drag.delta*drag.interval
+    options.onSegment?.(duration/speed)
+  }
   function schedule(){
     due=performance.now()+left
     timer=setTimeout(()=>{
       if(!playing||destroyed)return
       if(step===timeline.length-1){playing=started=false;options.onFinish?.();return}
-      if(step===4&&cut>180){
-        cut-=2
+      if(step===4&&!edited&&cut>drag.end){
+        cut-=drag.delta
         $('[data-divider]').value=cut
         updateMap()
-        left=46
+        left=drag.interval/speed
         schedule()
         return
       }
       step++
-      if(step===6)names[4]='会客厅'
-      left=timeline[step][1];render();schedule()
+      if(step===6&&!edited)names[4]='会客厅'
+      showStep();schedule()
     },left)
   }
   function play(from){
@@ -4679,12 +4840,13 @@ function mountDrawing(host,scene,options={}){
     playing=true;root.dataset.play='playing'
     if(!started){
       step=from==='adjust'?4:from==='split'?2:0
-      cut=208;names=defaults.slice()
-      started=true;left=timeline[step][1];render()
+      if(!edited){cut=drag.start;names=defaults.slice()}
+      started=true;showStep()
     }
     schedule()
   }
   function importDemo(){
+    edited=false
     if(options.onRun)options.onRun('import')
     else{pause();started=false;play()}
   }
@@ -4722,6 +4884,7 @@ function mountDrawing(host,scene,options={}){
     if(field.hasAttribute('data-divider'))cut=Number(field.value)
     else if(field.hasAttribute('data-room'))names[+field.dataset.room]=field.value.trim().slice(0,6)||defaults[+field.dataset.room]
     else return
+    edited=true
     updateMap()
   })
   root.addEventListener('focusout',e=>{
@@ -4757,7 +4920,7 @@ function mountJourney(host,scene,options={}){
   root.innerHTML=`<div class="jr-window">
     <div class="jr-bar">${brand(24)}<b>${quote?'POMS':'CRM'}</b><i>/</i>${quote?'报价工作台':'销售工作台'}<span></span><small>${icon('cloud-check',16)}已同步</small>${avatar('女',26)}</div>
     <div class="jr-top"><strong>${quote?'Aurora Villa':'迪拜酒店项目'}</strong><span>·</span>${quote?'全屋定制':'客房家具'} <em>示例项目</em></div>
-    <div class="jr-steps">${features.map((f,i)=>`<button data-step="${i}" type="button">${icon(f.glyph,16)}${f.label}</button>`).join('')}</div>
+    <div class="jr-steps">${features.map((f,i)=>`<button data-step="${i}" type="button">${icon(f.glyph,16)}${f.label}<i aria-hidden="true"></i></button>`).join('')}</div>
     <div class="jr-content"></div>
   </div><button type="button" class="jr-note"></button>`
   const content=root.querySelector('.jr-content'),note=root.querySelector('.jr-note')
@@ -4791,8 +4954,11 @@ function mountJourney(host,scene,options={}){
       ${rows[i].map(([label,value])=>line(label,value)).join('')}</div>`
   }
   let index=0,playing=false,finished=false,dead=false,timer,until,left
-  const dwell=3200
+  const dwell=3200/(options.speed||1)
+  let progress
   function show(i){
+    progress?.cancel()
+    progress=null
     index=i;left=dwell
     buttons.forEach((button,n)=>{
       button.setAttribute('aria-pressed',String(n===i))
@@ -4805,6 +4971,11 @@ function mountJourney(host,scene,options={}){
     options.onView?.(features[i].id)
   }
   function schedule(){
+    const bar=buttons[index].querySelector?.('i')
+    if(bar&&!motionOff.matches){
+      if(progress)progress.play()
+      else progress=bar.animate({transform:['scaleX(0)','scaleX(1)']},{duration:left,fill:'forwards'})
+    }
     until=performance.now()+left
     timer=setTimeout(()=>{
       if(!playing||dead)return
@@ -4814,6 +4985,7 @@ function mountJourney(host,scene,options={}){
   }
   function pause(){
     if(playing)left=Math.max(0,until-performance.now())
+    progress?.pause()
     playing=false;clearTimeout(timer)
   }
   function play(){
@@ -4830,7 +5002,7 @@ function mountJourney(host,scene,options={}){
   buttons.forEach((btn,i)=>btn.onclick=()=>{options.onManual?.();jump(features[i].id)})
   note.onclick=()=>options.onNav?.(features[index].id)
   reset()
-  return {jump,pause,play,reset,destroy(){dead=true;pause();root.remove()}}
+  return {jump,pause,play,reset,destroy(){dead=true;pause();progress?.cancel();root.remove()}}
 }
 
 // All dates and quotes below are fixtures for the marketing prototype only.
@@ -4861,7 +5033,7 @@ const creators=[
   ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','POMS','pricing','reprice'],
   ['销售','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
   ['研发','Winston 创客','AI 机器人','Winston 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
-  ['设计','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
+  ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','POMS','documents','sheet']
 ]
 const reviews=[
   ['女','海外销售顾问','SCRM','客户刚问有没有英文图册，我就在对话旁边找到了。点开确认封面，直接发给他。'],
@@ -4894,7 +5066,7 @@ function releaseSection(){
         <p>版本号 ${history[0][0]}</p>
       </div>`:''}
       <section id="updates" aria-labelledby="version-title">
-        <div class="version-head"><h2 id="version-title">${product} 迭代历史</h2><span>模拟记录</span></div>
+        <div class="version-head"><h2 id="version-title">${product} 迭代历史</h2>${desktop?'':'<span>模拟记录</span>'}</div>
         <ol class="version-list">${history.map(([v,date,title,body])=>`<li class="log">
           <span class="vtag">v${v}</span><h3>${title}</h3><span class="log-date">${date}</span>
           <p>${body}</p>
@@ -4926,12 +5098,23 @@ function extraSections(){
 }
 // Group the directory by the task someone needs help with.
 const supportTopics=[
-  ['headset','使用疑问','实施顾问',['覃家宝','邓智仁','林家杰']],
-  ['messages-square','会话与 AI 接待','SCRM 产品经理',['张奥']],
-  ['workflow','业务流程与功能反馈','SCM 产品经理',['覃文康']],
-  ['file-spreadsheet','识图、报价与下单','POMS 产品经理',['陈志良','李顺鹏']],
-  ['users-round','项目协调与需求对接','产品项目负责人',['范高奎']]
+  ['headset','使用疑问',[
+    ['实施顾问',['覃家宝','邓智仁','林家杰']]
+  ]],
+  ['lightbulb','产品建议',[
+    ['SCRM 产品经理',['张奥']],
+    ['SCM 产品经理',['覃文康']],
+    ['POMS 产品经理',['陈志良','李顺鹏']]
+  ]],
+  ['users-round','项目协调',[
+    ['产品项目负责人',['范高奎']]
+  ]]
 ]
+function supportRole([role,names]){
+  return `<div class="support-role"><p>${role}</p><div class="support-names">${names.map(name=>
+    `<button type="button" data-copy-name="${name}" aria-label="复制姓名 ${name}" title="复制姓名"><span>${name}</span>${icon('files',14)}${icon('check',14)}</button>`
+  ).join('')}</div></div>`
+}
 function contactSection(){
   return `<section id="contact" data-chapter="contact" aria-labelledby="contact-title">
     <div class="wrap support">
@@ -4943,10 +5126,10 @@ function contactSection(){
           <g fill="white"><circle cx="16.6" cy="14.7" r="1.15"/><circle cx="22.8" cy="14.7" r="1.15"/></g></svg>
           点击姓名复制，在企业微信中搜索</p>
       </div>
-      <ul class="support-list">${supportTopics.map(([glyph,topic,role,names])=>`
+      <ul class="support-list">${supportTopics.map(([glyph,topic,roles])=>`
         <li>
-          <div class="support-topic">${icon(glyph,21)}<div><h3>${topic}</h3><p>${role}</p></div></div>
-          <div class="support-names">${names.map(name=>`<button type="button" data-copy-name="${name}" aria-label="复制姓名 ${name}" title="复制姓名"><span>${name}</span>${icon('files',14)}${icon('check',14)}</button>`).join('')}</div>
+          <div class="support-topic">${icon(glyph,21)}<h3>${topic}</h3></div>
+          <div class="support-roles">${roles.map(supportRole).join('')}</div>
         </li>`).join('')}
       </ul>
     </div>
@@ -5020,13 +5203,13 @@ function wireSections(){
   role(sharedChoice.creator)
 
   const box=$('#review-text'),progress=$('#review-num')
-  const cycle=6800
+  const cycle=9600
   let timer,observer,disposed=false,visible=typeof IntersectionObserver==='undefined'
   function quote([portrait,name,app,text]){
     return `<figure><blockquote>“${text}”</blockquote>
       <figcaption class="byline">${avatar(portrait,34)}${name}<span>${app}</span></figcaption></figure>`
   }
-  function drawReviews(){
+  function drawReviews(advance=false){
     if(disposed)return
     if(timer!==undefined){clearTimeout(timer);timer=undefined}
     progress.hidden=motionOff.matches
@@ -5034,14 +5217,20 @@ function wireSections(){
       box.innerHTML=reviews.map(quote).join('')
       return
     }
-    const current=sharedChoice.review
     const running=visible&&!document.hidden
-    box.innerHTML=quote(reviews[current])
+    if(advance===true&&running){
+      const outgoing=box.firstElementChild
+      outgoing.setAttribute('aria-hidden','true')
+      outgoing.classList.remove('review-enter')
+      outgoing.classList.add('review-exit')
+      outgoing.addEventListener('animationend',()=>outgoing.remove(),{once:true})
+      sharedChoice.review=(sharedChoice.review+1)%reviews.length
+      box.insertAdjacentHTML('beforeend',quote(reviews[sharedChoice.review]))
+      box.lastElementChild.classList.add('review-enter')
+    }else box.innerHTML=quote(reviews[sharedChoice.review])
+    const current=sharedChoice.review
     progress.innerHTML=reviews.map((_,i)=>`<i class="${i<current?'read':i===current&&running?'reading':''}" style="--cycle:${cycle}ms"></i>`).join('')
-    if(running)timer=setTimeout(()=>{
-      sharedChoice.review=(current+1)%reviews.length
-      drawReviews()
-    },cycle)
+    if(running)timer=setTimeout(()=>drawReviews(true),cycle)
   }
   if(!visible){
     observer=new IntersectionObserver(([entry])=>{
@@ -5062,20 +5251,21 @@ function wireSections(){
   drawReviews()
 }
 
+const demoSpeed=1.3
 const products={
   SCRM:[
-    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',loop:true,
+    {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',
      desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
      hint:'跟着客户的回复，查看 AI 如何收集六要素、接收图纸并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端查看，仅占用 WhatsApp 官方一个登录席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
-    {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',loop:true,
+    {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',
      points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方选一条译文，再点发送。也可以切换语言、选发资料或查看公海预警。'},
-    {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',loop:true,
+    {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待，',line:'挖掘项目要素',tone:'#2568e2',
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
      hint:'设置客户未回复时的激活计划，查看线索分配、接收和后续沟通。'},
-    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'读懂会话，',line:'看清项目价值。',tone:'#764ae7',loop:true,
+    {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'读懂会话，',line:'看清项目价值。',tone:'#764ae7',
      points:[['summary','messages-square','关联单聊和群聊，汇总需求和待办'],['research','file-text','发起项目背调，读图识别楼层和面积'],['value','map-pin','定位项目，分析周边成交单价']],
      hint:'从「关联会话」勾选单聊和群聊，或发起项目背调，查看图纸与周边成交示例。'},
     {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩，',line:'一目了然。',tone:'#2264df',still:true,
@@ -5084,30 +5274,38 @@ const products={
              ['dashboard','chart-column','业绩看板','查看 PM 和 SM 排名及业绩分布']]}
   ],
   POMS:[
-    {id:'poms-intro',label:'POMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',loop:true,
+    {id:'poms-intro',label:'POMS 简介',glyph:'layers',title:'George Group',line:'智能报价与下单',tone:'#2768ef',
      desc:'POMS 识别图纸，PM 按空间快速报价。<br>SM 核对用料，确认后生成 PI 和下单表。',
      hint:'从一张图纸开始，查看同一个项目如何完成报价、核价和下单。'},
-    {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',loop:true,
+    {id:'drawing',label:'AI 识图',glyph:'scan-line',title:'拖入一张图纸',line:'自动拆分空间',tone:'#2768ef',
      points:[['import','scan-search','拖入客户图纸，AI 识别户型'],['split','layers','自动划分空间，逐一命名'],['adjust','pencil','手动调整分界线和空间名称']],
      hint:'拖入示例图纸，查看 AI 分区和命名。拖动分界线或修改名称，调整识别结果。'},
-    {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材，',line:'快速报价。',tone:'#2768ef',loop:true,
+    {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材，',line:'快速报价。',tone:'#2768ef',
      points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全屋报价，复杂需求交给 SM 核价']],
      hint:'调整柜长和饰面，查看项目总价。复杂项目可由 SM 继续选填。'},
-    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制，',line:'SM 结构化报价。',tone:'#1965de',loop:true,
+    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制，',line:'SM 结构化报价。',tone:'#1965de',
      points:[['cabinet','box','按柜体选材料，支持公式计价和一口价'],['hardware','check-circle','选配五金，核定数量和档次'],['countertop','layers','选填台面材质和用量，更新报价']],
      hint:'分别选填柜体、五金和台面，观察核价明细与总额的变化。'},
-    {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价，',line:'从 PI 到下单表。',tone:'#068572',loop:true,
+    {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价，',line:'从 PI 到下单表。',tone:'#068572',
      points:[['invoice','file-check-2','选币种和定金比例，一键生成 PI'],['detail','git-fork','关联 CRM 商机，核对下单明细'],['sheet','file-spreadsheet','一键生成下单表，选色卡后导出']],
      hint:'先生成 PI，再关联 CRM 商机，核对后生成下单表。两份样表均可导出。'}
   ],
   CRM:[
-    {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与商机管理',tone:'#2768ef',loop:true,
+    {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与商机管理',tone:'#2768ef',
      desc:'用 CRM 分配线索、建立档案、跟进商机。<br>从首次询盘到报价，团队随时掌握项目进展。',
      hint:'查看一条酒店询盘如何分配给销售、建档、推进商机并生成报价。'},
-    {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索，',line:'都有人跟进。',desc:'从询盘分配、客户建档到商机报价，让团队在一处接力，随时看清每笔生意的进展。',tone:'#2c67ff',hint:'选中一条询盘，切换负责人，确认分配。'},
-    {id:'client',label:'客户档案',glyph:'contact-round',title:'见客户前，',line:'先看这一页。',desc:'从联系方式到项目需求，关键信息集中呈现。补充最新的跟进记录，下一位同事也能迅速接上。',tone:'#3264da',hint:'点击「记录跟进」，修改内容后保存。'},
-    {id:'pipeline',label:'商机推进',glyph:'columns-3',title:'每个项目，',line:'都有下一步。',desc:'从需求确认到方案沟通，再到项目报价。移动一张商机卡，就能让团队看到进展。',tone:'#7652ed',hint:'拖动商机卡片或点击阶段，查看跟进状态变化。'},
-    {id:'quote',label:'项目报价',glyph:'file-spreadsheet',title:'数量变了，',line:'报价跟着变。',desc:'调整客房数量，床架、床头柜和休闲椅的用量一起更新。调整一处，就能核对整份报价。',tone:'#008672',hint:'调整客房数量，生成一份模拟报价。'}
+    {id:'leads',label:'线索分配',glyph:'git-fork',title:'每条线索，',line:'都有人跟进。',
+     points:[['inquiry','inbox','查看询盘来源和采购需求'],['owner','users-round','按地区和品类推荐负责人'],['assign','user-check','分配线索，明确跟进人']],
+     tone:'#2c67ff',hint:'选中一条询盘，切换负责人，确认分配。'},
+    {id:'client',label:'客户档案',glyph:'contact-round',title:'见客户前，',line:'先看这一页。',
+     points:[['contacts','contact-round','集中查看客户资料和联系方式'],['note','pencil','随手记录本次沟通要点'],['history','history','跟进动态按时间归档']],
+     tone:'#3264da',hint:'点击「记录跟进」，修改内容后保存。'},
+    {id:'pipeline',label:'商机推进',glyph:'columns-3',title:'每个项目，',line:'都有下一步。',
+     points:[['demand','target','确认客户需求和项目金额'],['proposal','columns-3','拖动商机，推进方案沟通'],['confirm','check-circle','方案确认后，进入报价阶段']],
+     tone:'#7652ed',hint:'拖动商机卡片或点击阶段，查看跟进状态变化。'},
+    {id:'quote',label:'项目报价',glyph:'file-spreadsheet',title:'数量变了，',line:'报价跟着变。',
+     points:[['quantity','bed-double','按项目调整客房数量'],['total','file-spreadsheet','家具用量和报价合计同步更新'],['generate','file-check-2','核对明细，一键生成报价单']],
+     tone:'#008672',hint:'调整客房数量，生成一份模拟报价。'}
   ]
 }
 const apps=['SCRM','CRM','POMS']
@@ -5154,17 +5352,17 @@ function dotscape(){
   return `<div class="halo" aria-hidden="true"><div></div><svg viewBox="0 0 930 580" preserveAspectRatio="none"><defs><pattern id="microdots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.73" fill="#6d95f8"/></pattern></defs><rect width="100%" height="100%" fill="url(#microdots)"/></svg></div>`
 }
 function stage(f,isPop=false){
-  return `<div class="demo-stage" data-stage="${f.id}" role="group" aria-label="${f.label} · 模拟演示">
+  return `<div class="demo-stage" style="--demo-speed:${demoSpeed}" data-stage="${f.id}" role="group" aria-label="${f.label} · 模拟演示">
       <div class="demo-fit"><div class="demo-screen"></div></div>
-      ${isPop||f.still?'':`<div class="stage-tools">
+      ${isPop?'':`<div class="stage-tools">
         <button class="play-small" data-action="play-inline" title="播放动效" aria-label="播放动效">${playGlyph}</button>
-        <button data-action="expand" title="放大画面" aria-label="放大画面">${icon('maximize-2',14)}</button>
+        ${f.still?'':`<button data-action="expand" title="放大画面" aria-label="放大画面">${icon('maximize-2',14)}</button>`}
       </div>`}
     </div>`
 }
 function featureCopy(f){
   if(!f.points)return `<p>${f.desc}</p>`
-  return `<div class="points" aria-label="${f.label}功能">${f.id==='pm'?'<div class="pm-highlight" aria-hidden="true"><i></i></div>':''}${f.points.map(([key,glyph,caption,detail])=>`<button data-action="feature" data-id="${f.id}" data-point="${key}" aria-pressed="false" ${detail?`aria-label="${caption}"`:''}>${icon(glyph,17)}<span>${detail?`<b>${caption}</b><small>${detail}</small>`:caption}</span>${icon('chevron-right',14)}</button>`).join('')}</div>`
+  return `<div class="points" aria-label="${f.label}功能"><div class="clip-highlight" style="--count:${f.points.length}" aria-hidden="true"><i></i></div>${f.points.map(([key,glyph,caption,detail])=>`<button data-action="feature" data-id="${f.id}" data-point="${key}" aria-pressed="false" ${detail?`aria-label="${caption}"`:''}>${icon(glyph,17)}<span>${detail?`<b>${caption}</b><small>${detail}</small>`:caption}</span>${icon('chevron-right',14)}</button>`).join('')}</div>`
 }
 function hero(f){
   return `<section class="intro" id="${f.id}" data-chapter="${f.id}">
@@ -5182,7 +5380,7 @@ function hero(f){
   </div></section>`
 }
 function chapter(f,i){
-  return `<section class="chapter scene-${f.id} ${i%2?'left-ui':''}" id="${f.id}" data-chapter="${f.id}" aria-labelledby="title-${f.id}" style="--tone:${f.tone}">
+  return `<section class="chapter scene-${f.id} ${i%2?'left-ui':''}" id="${f.id}" data-chapter="${f.id}" aria-labelledby="title-${f.id}" style="--tone:${f.tone};--demo-speed:${demoSpeed}">
    <div class="wrap grid-section">
    <div class="copy"><div class="eyebrow">${icon(f.glyph,19)} ${f.label}</div>
      <h2 id="title-${f.id}">${f.title}<br>${f.line}</h2>${featureCopy(f)}
@@ -5199,6 +5397,46 @@ function productTour(){
   const sections=current().slice(1).map((f,i)=>chapter(f,i+1)).join('')
   return `<div class="tour" data-tour="${product}">${chapters()}${sections}</div>${releaseSection()}`
 }
+// Cloud and board previews stay inert. Only the site cycles their illustrations.
+function pictureSequence(panel,points,options){
+  const keys=points.map(([key])=>key)
+  const duration=5600/options.speed
+  let index=0,timer,until,left
+  function show(){
+    panel.jump(keys[index])
+    left=duration
+    options.onSegment(duration)
+  }
+  function schedule(){
+    until=performance.now()+left
+    timer=setTimeout(()=>{
+      timer=undefined
+      if(++index===keys.length){left=undefined;options.onFinish();return}
+      show();schedule()
+    },left)
+  }
+  function pause(){
+    if(timer===undefined)return
+    clearTimeout(timer);timer=undefined
+    left=Math.max(0,until-performance.now())
+  }
+  function jump(key){
+    if(!keys.includes(key))return
+    pause();index=keys.indexOf(key);left=undefined;panel.jump(key)
+  }
+  return {
+    play(from){
+      if(keys.includes(from)){pause();index=keys.indexOf(from);left=undefined}
+      if(timer!==undefined)return
+      if(left===undefined){
+        if(index===keys.length)index=0
+        show()
+      }
+      schedule()
+    },
+    jump,pause,reset(){jump(keys[0])},destroy(){pause();panel.destroy()}
+  }
+}
 function mountStage(el,inPop=false,callbacks={}){
   const screen=$('.demo-screen',el),fit=$('.demo-fit',el)
   const name=el.dataset.stage
@@ -5206,7 +5444,7 @@ function mountStage(el,inPop=false,callbacks={}){
   const special={drawing:mountDrawing,'poms-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
   const mount=special[name]||{POMS:mountPOMS,CRM:mountCRM,SCRM:mountChat}[product]
   const points=inPop?[]:$$('[data-point]',el.closest('[data-chapter]'))
-  const marker=name==='pm'&&!inPop?$('.pm-highlight',el.closest('[data-chapter]')):null
+  const marker=points.length?$('.clip-highlight',el.closest('[data-chapter]')):null
   let selectedView,progress,slide
   function onSegment(duration){
     if(!marker||motionOff.matches)return
@@ -5225,7 +5463,7 @@ function mountStage(el,inPop=false,callbacks={}){
         slide?.cancel()
         slide=screen.firstElementChild.animate(
           [{opacity:.12,transform:'translateY(46px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:480,easing:'cubic-bezier(.2,.72,.22,1)'}
+          {duration:480/demoSpeed,easing:'cubic-bezier(.2,.72,.22,1)'}
         )
       }
     }
@@ -5256,14 +5494,14 @@ function mountStage(el,inPop=false,callbacks={}){
     progress?.cancel();progress=null
     update(false)
   }
-  const panel=mount(screen,name,{
-    autoplay:false,inPop,onView,onSegment,onStep:callbacks.onStep,
-    startDraft:(Boolean(marker)||name==='drawing'&&!inPop)&&!motionOff.matches,
+  const options={
+    autoplay:false,speed:demoSpeed,inPop,onView,onSegment,onStep:callbacks.onStep,
+    startDraft:(name==='pm'||name==='drawing')&&!inPop&&!motionOff.matches,
     onFinish(){
       update(false,true);callbacks.onFinish?.()
-      if(!inPop&&(feature.loop||name===current()[0].id)&&!hasInteracted&&!motionOff.matches){
-        if(marker){play();return}
-        autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted&&fit.clientWidth)play()},product==='SCRM'?2300:4300)
+      if(!inPop&&!hasInteracted&&!motionOff.matches){
+        if(marker){play(feature.points[0][0]);return}
+        autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted&&fit.clientWidth)play()},(product==='SCRM'?2300:4300)/demoSpeed)
       }
     },
     onManual:interact,
@@ -5276,17 +5514,20 @@ function mountStage(el,inPop=false,callbacks={}){
         if(key)instances.find(c=>c.name===id)?.jump(key)
       }
     }
-  })
-  function play(from){clearTimeout(autoTimer);if(complete&&name!=='pm')panel.reset();update(true);panel.play(from)}
+  }
+  const mounted=mount(screen,name,options)
+  const panel=feature.still?pictureSequence(mounted,feature.points,options):mounted
+  function play(from){
+    clearTimeout(autoTimer)
+    if(complete&&!from&&!marker)panel.reset()
+    update(true)
+    panel.play(from)
+  }
   function cue(key){
     if(marker&&!motionOff.matches){
-      // Choosing a chapter starts its clip, then continues through the rest.
+      // Clicking a chapter resumes the whole tour at the chosen clip.
       hasInteracted=false;seen=true;autoResume=false
       play(key)
-    }else if(name==='drawing'&&!inPop&&!motionOff.matches&&key!=='adjust'){
-      interact();play(key)
-    }else if((name==='rep'&&key==='assign')||(name==='copilot'&&['summary','research','value'].includes(key))){
-      interact();play(key)
     }else panel.jump?.(key)
   }
   function suspend(){clearTimeout(autoTimer);if(isPlaying){autoResume=!hasInteracted;panel.pause();update(false)}}
@@ -5294,17 +5535,18 @@ function mountStage(el,inPop=false,callbacks={}){
     hasInteracted=true;autoResume=false
     if(isPlaying){suspend();return}
     if(marker)hasInteracted=false
-    play(marker&&!progress&&!motionOff.matches?selectedView:undefined)
+    const validView=points.some(button=>button.dataset.point===selectedView)
+    play(marker&&!progress&&!motionOff.matches&&validView?selectedView:undefined)
   }
   function reset(){suspend();panel.reset();update(false)}
   let observer
-  if(!inPop&&!feature.still){
+  if(!inPop){
     observer=new IntersectionObserver(entries=>{
       for(const ent of entries){
         if(ent.intersectionRatio>.53){
-          if((seen&&!autoResume&&!complete)||hasInteracted||motionOff.matches||pop.open||(feature.points&&!feature.loop))return
+          if((seen&&!autoResume&&!complete)||hasInteracted||motionOff.matches||pop.open)return
           clearTimeout(autoTimer)
-          autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted){seen=true;autoResume=false;play()}},name==='overview'?120:name===current()[0].id?1300:420)
+          autoTimer=setTimeout(()=>{if(!pop.open&&!document.hidden&&!hasInteracted){seen=true;autoResume=false;play()}},(name==='overview'?120:name===current()[0].id?1300:420)/demoSpeed)
         }else{
           if(isPlaying)autoResume=true
           suspend()
@@ -5314,7 +5556,7 @@ function mountStage(el,inPop=false,callbacks={}){
     observer.observe(fit)
   }
   function refresh(){if(observer){observer.unobserve(fit);observer.observe(fit)}}
-  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
+  const api={name,el,play,cue,suspend,toggle,reset,refresh,get view(){return selectedView},jump(key){if(feature.still)cue(key);else panel.jump?.(key)},destroy(){clearTimeout(autoTimer);progress?.cancel();slide?.cancel();observer?.disconnect();ro.disconnect();panel.destroy()}}
   return api
 }
 function theater(id,autoplay=true,view){
@@ -5356,7 +5598,7 @@ function theater(id,autoplay=true,view){
         toggle.innerHTML=play?icon('pause',18):done?icon('rotate-ccw',17):playGlyph
         if(!play){clearTimeout(advance);note.textContent=f.hint}
       },
-      onFinish(){if(continuous&&n<seq.length-1)advance=setTimeout(()=>select(n+1),1200)},
+      onFinish(){if(continuous&&n<seq.length-1)advance=setTimeout(()=>select(n+1),1200/demoSpeed)},
       onNav(key,subview){
         const index=seq.findIndex(j=>j.id===key)
         if(index>=0)select(index,false,subview)
@@ -5457,7 +5699,7 @@ document.addEventListener('click',e=>{
   if(action==='feature'){
     const module=instances.find(c=>c.name===id)
     module?.cue(b.dataset.point)
-    if(module&&!findScene(id)?.still&&innerWidth<881){
+    if(module&&innerWidth<881){
       const rect=module.el.getBoundingClientRect()
       if(rect.bottom>innerHeight||rect.top<64)module.el.scrollIntoView({behavior:motionOff.matches?'instant':'smooth',block:'center'})
     }
