@@ -218,7 +218,7 @@ svg{display:block;flex-shrink:0}
 .tour .jump a{font-size:clamp(16px,1.32vw,18px)}
 .tour .jump a svg{width:1.31em;height:1.31em}
 .scene-cloud .copy h2{font-size:clamp(29px,3.19vw,48px)}
-.scene-data .copy h2{font-size:clamp(29px,3.25vw,51px)}
+.scene-data .copy h2{font-size:clamp(29px,3.16vw,46px)}
 .scene-pm h2{white-space:nowrap}
 .scene-pricing .copy h2,.scene-drawing .copy h2{font-size:clamp(29px,3.24vw,51px)}
 .scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(29px,3.13vw,49px)}
@@ -252,6 +252,7 @@ svg{display:block;flex-shrink:0}
 /* Cloud previews and board chapters have longer descriptions. */
 .scene-cloud .points button,.scene-data .points button{gap:8px;min-height:39px}
 .scene-cloud .points button span{line-height:1.7}
+.scene-data .copy h2{white-space:nowrap}
 .scene-data .points button{min-height:44px}
 .scene-data .points span{display:flex;align-items:baseline;gap:12px}
 .scene-data .points b{font-weight:590;min-width:4em}
@@ -271,7 +272,7 @@ svg{display:block;flex-shrink:0}
 .scene-cloud .points button{gap:6px;font-size:clamp(11.6px,3.32vw,15px);padding-right:0;min-height:34px}
 .scene-data .points button{min-height:34px}
 .scene-data .points span{gap:9px}
-.scene-data h2{font-size:clamp(27px,7.46vw,34px)}
+.scene-data .copy h2{font-size:min(7.7vw,34px)}
 .intro .copy p{font-size:clamp(14px,3.62vw,16px)}
 }
 @media(max-width:435px){
@@ -5744,7 +5745,7 @@ const products={
     {id:'copilot',label:'AI 销冠',glyph:'sparkles',title:'总结会话',line:'了解项目价值',tone:'#764ae7',
      points:[['summary','messages-square','关联单聊和群聊，汇总客户需求'],['research','file-text','发起项目背调，读图识别楼层和面积'],['engine','chart-no-axes-combined','销售分析引擎，跟踪项目阶段与待办']],
      hint:'关联会话汇总客户需求，结合图纸分析项目，再从销售分析引擎添加跟进待办。'},
-    {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'项目、渠道、业绩',line:'一目了然',tone:'#2264df',
+    {id:'data',label:'数据看板',glyph:'chart-no-axes-combined',title:'投放、线索、商机、业绩',line:'一目了然',tone:'#2264df',
      hint:'切换项目阶段查看商机，点击运营或 PM 的排名卡片查看个人项目明细。',
      points:[['projects','square-chart-gantt','工作台','按成交阶段跟踪项目和商机'],
              ['operations','chart-spline','运营看板','查看运营排名和项目分布'],
