@@ -221,7 +221,7 @@ svg{display:block;flex-shrink:0}
 .scene-data .copy h2{font-size:clamp(29px,3.16vw,46px)}
 .scene-pm h2{white-space:nowrap}
 .scene-pricing .copy h2,.scene-drawing .copy h2{font-size:clamp(29px,3.24vw,51px)}
-.scene-smquote .copy h2,.scene-documents .copy h2{font-size:clamp(29px,3.13vw,49px)}
+.scene-smquote .copy h2,.scene-catalog .copy h2{font-size:clamp(29px,3.13vw,49px)}
 }
 @media(max-width:880px){
 .intro .copy p{margin-inline:auto}
@@ -234,7 +234,7 @@ svg{display:block;flex-shrink:0}
 .jump-wrap{width:100%}
 .jump a{font-size:clamp(10.5px,2.9vw,12px);gap:5px}.jump a svg{width:17px;height:17px}
 .jump a:after{left:7%;right:7%}
-.scene-rep h2,.scene-smquote h2,.scene-documents h2{font-size:clamp(28px,7.55vw,38px)}
+.scene-rep h2,.scene-smquote h2,.scene-catalog h2{font-size:clamp(28px,7.55vw,38px)}
 .scene-cloud .copy h2{font-size:min(7.87vw,35px)}
 [data-tour=PIMS] .jump a{font-size:clamp(10.5px,2.9vw,12px)}
 .intro .copy p{font-size:clamp(13px,3.7vw,15px)}
@@ -1729,6 +1729,47 @@ svg{display:block;flex-shrink:0}
 .intro:has(.po-host) .stage-tools{bottom:-19px}
 @media (max-width:600px){.intro:has(.po-host) .stage-tools{bottom:-26px}.hero-actions:has([data-id=PIMS]) .button{padding-inline:13px}}
 
+.po-controls .po-factor .po-price{width:52px;height:25px}
+.po-controls .po-factor{gap:4px}
+.po-detail .po-main:disabled{background:#ecf1fa;color:#70829e;box-shadow:none;cursor:default}
+
+.po-base{display:flex;flex-direction:column;flex:1;padding:0 20px}
+.po-base-flow,.po-base-rule{display:grid;align-items:center;grid-template-columns:1fr 50px 1.4fr}
+.po-base-flow{margin:20px 0 15px;font-size:15px;font-weight:600}
+.po-base-flow>.po-row{height:60px;border-radius:11px;background:#f4f6fa;color:#52637d;justify-content:center}
+.po-base-flow>.po-row:last-child{background:linear-gradient(105deg,#eaf2ff,#f2f7ff);color:#205bd5}
+.po-base-flow>.glyph,.po-base-rule>.glyph{justify-self:center;color:#91a8ce}
+.po-base-rules{border-radius:12px;border:1px solid var(--seam)}
+.po-base-rule{height:96px;font-size:15px}
+.po-base-rule+.po-base-rule{border-top:1px solid var(--seam)}
+.po-base-rule>div:first-child{text-align:center}
+.po-base-rule small{margin-bottom:4px}
+.po-base-rule>div:last-child{grid-area:1/3;text-align:right;justify-self:end;margin-right:22px}
+.po-base .po-base-choice{grid-area:1/3;justify-self:start;gap:8px;width:136px;height:42px;margin-left:18px;border:1px dashed #bdcde5;font-size:14px}
+.po-base-choice i{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#edf2fa;color:#5676af}
+.po-base .po-base-choice[aria-pressed=true]{color:var(--po);background:#f0f5ff;border:1px solid #aec8ff}
+.po-base-choice[aria-pressed=true] i{background:var(--po);color:white}
+.po-base .po-foot strong{font-size:20px;color:var(--po);margin-right:12px}
+
+.cat-host .po-toggle button{padding:6px 13px;font-size:13px}
+.cat-work{display:grid;grid-template-columns:294px 1fr;gap:14px;padding:16px;flex:1;min-height:0}
+.cat-preview,.cat-field{border:1px solid var(--seam);border-radius:12px;padding:12px}
+.cat-preview{background:#fafbfe;display:grid;align-content:space-between;padding-block:16px}
+.cat-preview strong{font-size:16px}
+.cat-preview .po-draw{margin:0;border-radius:8px}
+.cat-meta{color:#475b79;gap:6px}
+.cat-meta .glyph{color:#6980a2}
+.cat-fields{display:grid;grid-template-rows:1fr 1.5fr 1fr;gap:9px}
+.cat-field{display:grid;gap:9px;align-content:center;font-size:14px}
+.cat-field.cat-active{border-color:#a9c5fc;background:linear-gradient(120deg,#f1f6ff,#fbfdff)}
+.cat-field.cat-active b{color:#2057ce}
+.cat-options{display:flex;gap:8px}
+.cat-options button{flex:1;padding:8px 4px;border:1px solid var(--seam);background:white;min-height:34px}
+.cat-options button[aria-pressed=true]{background:#f3f7ff;border-color:#6596f9;box-shadow:0 0 0 2px #2864f514;color:#215bce}
+.cat-options .po-sample{width:100%;height:34px;border-radius:5px}
+.cat-options button:has(.po-sample){flex-direction:column;padding:6px;gap:2px}
+.cat-options button:has(.po-sample) small{font-size:11px;line-height:14px}
+
 .dr-editor{display:grid;grid-template-columns:424px 1fr;flex:1;min-height:0}
 .dr-left{background:#f6f9fe}
 .dr-file,.dr-total,.dr-hint,.dr-row{display:flex;align-items:center;gap:7px}
@@ -1822,6 +1863,7 @@ svg{display:block;flex-shrink:0}
 .jr-summary .jr-line{min-height:39px;font-size:14px;animation:jr-up calc(.38s / var(--demo-speed,1)) ease-out}
 .jr-summary .jr-line:last-child{margin-top:7px;min-height:47px;border-top:1px solid #dce5f1}
 .jr-summary .jr-line:last-child b{color:#1c63ec;font-size:17px}
+.jr-chip{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:4px}
 .jr-note{justify-self:center;min-width:342px;gap:13px;text-align:left;padding:14px 18px;background:#fffffff7;border:1px solid #e3e9f1;border-radius:16px;box-shadow:0 16px 40px -10px #22386830,0 2px 7px #1c32600c}
 .jr-note i{border-radius:12px;background:#edf4ff;animation:jr-up calc(.36s / var(--demo-speed,1)) ease-out}
 .jr-note b{font-weight:610;font-size:15px}
@@ -4552,11 +4594,10 @@ const pimsParts={
 const pimsDeals=['别墅衣柜 · Emily W.','公寓橱柜 · Sofia R.','迪拜酒店客房 · Alex M.']
 const pimsScenes={
   pricing:['room','reprice','overview'],
-  smquote:['cabinet','hardware','countertop'],
-  documents:['invoice','detail','sheet']
+  smquote:['cabinet','hardware','countertop','base','detail','invoice','sheet']
 }
 function pimsProject(){
-  const common={depth:.6,fixed:null,cabinet:0,hardware:0,countertop:0,
+  const common={factor:1,depth:.6,fixed:null,cabinet:0,hardware:0,countertop:0,
     hingeQty:null,stoneQty:null,withCabinet:true,withHardware:true}
   return {currency:'CNY',deposit:30,index:0,mode:'render',deal:'',rooms:[
     {...common,name:'厨房',en:'Kitchen',length:3.2,height:0.8,material:0,color:'W-01',withCountertop:true},
@@ -4577,7 +4618,7 @@ function pimsCalculate(project){
     const hingeDefault=Math.ceil(r.length/.55)*(kitchen?2:4)
     const stone=r.withCountertop?(r.stoneQty??r.length):0
     const hinges=r.withHardware?(r.hingeQty??hingeDefault):0
-    const formula=Math.round(r.length*(unit+extra)*(kitchen?1:1.9)*r.height/(kitchen ? .8 : 2.4)*r.depth/.6)
+    const formula=Math.round(r.length*(unit+extra)*(kitchen?1:1.9)*r.height/(kitchen ? .8 : 2.4)*r.depth/.6*(r.factor??1))
     const base=r.withCabinet?(r.fixed??formula):0
     const amount=pimsRound((base+hinges*hingeRate+stone*stoneRate)/rate)
     // Allocate any exchange rounding cent to the first included component.
@@ -4597,6 +4638,9 @@ function mountPIMS(host,scene,options={}){
   host.replaceChildren(root)
   const speed=options.speed||1
   const start=pimsScenes[scene][0]
+  const docs=['detail','invoice','sheet']
+  // Several editor states belong to one marketing point and one progress bar.
+  const point=key=>docs.includes(key)?'detail':['hardware','countertop'].includes(key)?'cabinet':key
   let project=pimsShared.data,view=start,mode=project.mode,chosen=-1,flash='',folded=false,ready=false
   let playing=false,destroyed=false,timer,frame=-1,due=0,left=0
   const button=(key,label,cls='',attrs='')=>`<button type="button" data-po="${key}" class="${cls}" ${attrs}>${label}</button>`
@@ -4618,7 +4662,7 @@ function mountPIMS(host,scene,options={}){
   }
   const ranges={
     length:['柜长（米）',1.2,6,.1],height:['柜高（米）',.3,3,.1],depth:['柜深（米）',.2,1.2,.1],
-    fixed:['柜体一口价（元）',1,999999,1],hingeQty:['铰链数量（个）',1,99,1],stoneQty:['台面用量（米）',.1,12,.1]
+    factor:['计价系数',.1,5,.1],fixed:['柜体一口价（元）',1,999999,1],hingeQty:['铰链数量（个）',1,99,1],stoneQty:['台面用量（米）',.1,12,.1]
   }
   function input(field,value,style='po-price'){
     const [name,min,max,step]=ranges[field]
@@ -4681,9 +4725,10 @@ function mountPIMS(host,scene,options={}){
         ${fixed?`<label class="po-row">¥ ${input('fixed',r.fixed)}</label>`:`<span>${r.length.toFixed(1)} m · ${r.finish}</span>`}</div>`:
         `<div class="po-row"><small>核定用量</small>${stepper(quantity,qty)}<span>${unit}</span><em></em>
           ${button('auto',icon('refresh-cw',13)+(automatic?'随柜长':'恢复联动'),'po-auto',press(automatic,'随柜长自动计算'))}</div>`}
-      <div class="po-row po-rule">${icon('workflow',14)}${!r[enabled[key]]?'当前项未计价，选择规格或勾选即可加入。':cabinet?
+      ${cabinet&&!fixed&&r.withCabinet?`<label class="po-row po-rule po-factor${flag('factor')}">${icon('workflow',14)}尺寸 ×（饰面单价 + 板材加价）× 系数 ${input('factor',r.factor)}</label>`:
+      `<div class="po-row po-rule">${icon('workflow',14)}${!r[enabled[key]]?'当前项未计价，选择规格或勾选即可加入。':cabinet?
         (fixed?'按核定的柜体金额计价，五金和台面另计。':'按柜体尺寸、板材与饰面计算，不含五金和台面。'):
-        (automatic?'用量随柜长更新，可直接输入实际用量。':'已手动核定用量，修改柜长时保留该值。')}</div>
+        (automatic?'用量随柜长更新，可直接输入实际用量。':'已手动核定用量，修改柜长时保留该值。')}</div>`}
     </div>`
   }
   function smQuote(data){
@@ -4710,25 +4755,26 @@ function mountPIMS(host,scene,options={}){
         }).join('')}</div>
       </div>
       <div class="po-row po-foot po-smfoot">${back('room','PM 快速报价')}<em></em>
-        <span class="po-status">${project.checked?icon('badge-check',16)+' 已核定':r.name+'小计'}</span><strong class="${flag('price')}">${money(r.amount)}</strong>
-        ${project.checked?button('generate','生成 PI '+icon('arrow-right',14),'po-main'):button('approve','核定报价 '+icon('check',15),'po-main'+flag('approve'))}
+        <span class="po-status">${r.name}小计</span><strong class="${flag('price')}">${money(r.amount)}</strong>
+        ${button('base','Base 共创定制','po-line')}
+        ${button('detail','关联 CRM 商机 '+icon('arrow-right',14),'po-main')}
       </div>`
   }
 
   function docBar(){
-    const stage=pimsScenes.documents.indexOf(view)
-    const tabs=pimsScenes.documents.map((key,i)=>{
-      const text=['生成 PI','核对 Detail','下单表'][i]
+    const stage=docs.indexOf(view)
+    const tabs=docs.map((key,i)=>{
+      const text=['关联商机','PI','下单表'][i]
       return `${i?icon('chevron-right',13):''}<span class="${stage===i?'po-current':stage>i?'po-done':''}"><i>${stage>i?icon('check',11):i+1}</i>${text}</span>`
     }).join('')
-    return bar('PI 与下单表','file-spreadsheet',`<div class="po-row po-flow">${tabs}</div>`)
+    return bar('SM 结构化报价','file-spreadsheet',`<div class="po-row po-flow">${tabs}</div>`)
   }
   function invoice(data){
     const code=data.currency
     return docBar()+`<div class="po-doc">
       <div class="po-row po-payterms"><span>结算币种</span>${currency()}<em></em><span>定金比例</span>${deposit()}</div>
       <div class="po-invoice${flag('invoice')}">
-        <div class="po-row"><div><h3>PROFORMA INVOICE</h3><small>Aurora Villa　·　DEMO-026</small></div><em></em><span>${ready?'已生成 PI':'预览'} · ${code}</span></div>
+        <div class="po-row"><div><h3>PROFORMA INVOICE</h3><small>Aurora Villa　·　DEMO-026</small></div><em></em><span>${ready?(data.deal?'已生成 PI 和下单表':'已生成 PI'):'预览'} · ${code}</span></div>
         <table><thead><tr><th>Space</th><th>Size (mm)</th><th>Description</th><th>Qty</th><th>Amount</th></tr></thead>
         <tbody>${data.rooms.map(r=>`<tr><td><b>${r.en}</b></td><td>${size(r)}</td><td>${[
           r.withCabinet?r.description:'',r.hinges?r.hinges+' hinges':'',r.stone?r.stone+' m top':''
@@ -4736,12 +4782,12 @@ function mountPIMS(host,scene,options={}){
         <div class="po-row po-pay"><div><small>Deposit · ${data.deposit}%</small>${money(data.down)}</div><div><small>Balance</small>${money(data.balance)}</div><em></em><div><small>Total · ${code}</small><strong>${money(data.total)}</strong></div></div>
       </div>
       <div class="po-row po-foot">${back('overview','返回汇总')}<em></em>${ready?
-        button('download-pi',icon('download',15)+' 导出 PI · Excel','po-line'+flag('export'))+button('detail','查看 Detail '+icon('arrow-right',15),'po-main'):
+        button('download-pi',icon('download',15)+' 导出 PI · Excel','po-line'+flag('export'))+(data.deal?button('sheet','查看下单表 '+icon('arrow-right',15),'po-main'+flag('next')):button('detail','关联 CRM 商机 '+icon('arrow-right',15),'po-main')):
         button('generate',icon('file-text',15)+' 生成 PI','po-main'+flag('generate'))}</div></div>`
   }
   function detail(data){
     return docBar()+`<div class="po-detail">
-      <div class="po-row po-checkhead"><b>Detail · 核对明细</b><em></em><small>2 个空间 · ${money(data.total)}</small></div>
+      <div class="po-row po-checkhead"><b>报价明细</b><em></em><small>2 个空间 · ${money(data.total)}</small></div>
       ${data.rooms.map((r,i)=>`<div class="po-row po-check"><div class="po-mini">${pimsDrawing(r.name,r.length,r.finish,'render')}</div>
       <div><b>${r.name} · ${i?'衣柜':'地柜'}</b><p>${size(r)} mm</p><div class="po-row">${[
         r.withCabinet?swatch(pimsFinishes[r.material][2],r.finish+' · '+r.board):'',
@@ -4751,7 +4797,7 @@ function mountPIMS(host,scene,options={}){
       <div class="po-row po-bind${flag('deal')}"><b>CRM 商机</b>
         ${pimsDeals.map((deal,i)=>button('deal'+i,deal.split(' · ')[0],'',press(deal===data.deal,deal)+` title="${deal}"`)).join('')}
         <em></em>${data.deal?`<span>${icon('check-circle',14)} 已关联 ${data.deal.split(' · ')[1]}</span>`:'<small>点击商机即可关联</small>'}</div>
-      <div class="po-row po-foot">${back('invoice','返回 PI')}<em></em><small>仅生成演示表格</small>${button('sheet','生成下单表 '+icon('arrow-right',15),'po-main'+flag('confirm'))}</div></div>`
+      <div class="po-row po-foot">${back('base','返回共创定制')}<em></em>${button('issue',icon('files',15)+' 一键生成 PI 和下单表','po-main'+flag('confirm'),data.deal?'':'disabled')}</div></div>`
   }
   function orderSheet(data){
     const room=data.rooms[chosen]
@@ -4765,17 +4811,17 @@ function mountPIMS(host,scene,options={}){
             <tr><td>门板</td><td>${r.withCabinet?'按柜体配套':'—'}</td><td>${r.withCabinet?r.finish:'—'}</td><td class="po-cell">${r.withCabinet?button('card'+i,swatch(card[2],card[0])+icon('chevron-down',11),'',press(chosen===i,r.name+'色卡')):'—'}</td><td>${r.hinges?r.fitting+' × '+r.hinges:'—'}</td></tr>`
         }).join('')}</tbody></table>
         <div class="po-row po-palette${flag('swatch')}">${room?`<b>${room.name}色卡</b><em></em>${pimsCards.map(([code,name,color],i)=>button('pick'+i,swatch(color,name),'',press(room.color===code,name))).join('')}`:icon('palette',16)+(data.rooms.some(r=>r.withCabinet)?' 点击蓝色单元格，选择各空间的门板色卡':' 未计入柜体，无需选色卡')}</div>
-        <div class="po-row po-foot">${back('detail','核对明细')}<em></em>${button('download-order',icon('download',16)+' 导出下单表 · Excel','po-main'+flag('export'))}</div></div>`
+        <div class="po-row po-foot">${back('invoice','查看 PI')}<em></em>${button('download-order',icon('download',16)+' 导出下单表 · Excel','po-main'+flag('export'))}</div></div>`
   }
 
   function render(){
     const data=pimsCalculate(project)
     const layout=({room:quote,reprice:quote,overview:summary,cabinet:smQuote,hardware:smQuote,
-      countertop:smQuote,invoice,detail,sheet:orderSheet})[view]
+      countertop:smQuote,base:()=>pimsBaseConfig({data,index:project.index,flash,button,icon,money}),invoice,detail,sheet:orderSheet})[view]
     const last=root.contains(document.activeElement)&&document.activeElement.dataset.po
     root.innerHTML=`<div class="po-window">${layout(data)}</div>`
     if(last)root.querySelector(`[data-po="${last}"]`)?.focus({preventScroll:true})
-    options.onView?.(view)
+    options.onView?.(point(view))
   }
   function refresh(){
     project=pimsShared.data
@@ -4801,41 +4847,36 @@ function mountPIMS(host,scene,options={}){
       [1450,'overview','sm','复杂项目可转给 SM 逐项核定。']
     ],
     smquote:[
-      [1200,'cabinet','spec','按需要选择柜体板材。'],
-      [1450,'cabinet','line','核对柜体金额。',r=>{r.cabinet=1}],
-      [1300,'hardware','spec','单独选择铰链类型。'],
-      [1350,'hardware','line','五金规格按实际选填项计价。',r=>{r.hardware=1}],
-      [1300,'hardware','hingeQty','核定五金数量。',r=>{r.hingeQty=16}],
-      [1250,'countertop','spec','选择台面材料。',r=>{r.countertop=1}],
-      [1350,'countertop','stoneQty','单独核定台面用量。',r=>{r.stoneQty=3.8}],
-      [1350,'countertop','approve','核对柜体、五金和台面的分项金额。'],
-      [1300,'countertop','price','核定后可用这份报价生成 PI。',()=>{project.checked=true}]
-    ],
-    documents:[
-      [1200,'invoice','currency','按结算币种预览英文 PI。',()=>{project.currency='USD'}],
-      [1200,'invoice','deposit','定金比例变化时，尾款重新计算。',()=>{project.deposit=50}],
-      [1400,'invoice','invoice','生成 PI，供客户核对。'],
-      [1100,'invoice','export','可点击导出英文 PI。'],
-      [1250,'detail','check','从 Detail 核对空间、尺寸和配置。'],
-      [1300,'detail','deal','关联对应的 CRM 商机。',()=>{project.deal=pimsDeals[0]}],
-      [1250,'sheet','link','从明细生成下单表，沿用商机关联。'],
-      [1200,'sheet','swatch','选择门板色卡。'],
-      [1550,'sheet','export','导出含色卡与配件的下单表。',r=>{r.color='W-03'}]
+      [1200,'cabinet','spec','点选柜体材料。'],
+      [1450,'cabinet','line','板材加价计入公式。',r=>{r.cabinet=1}],
+      [1550,'cabinet','factor','设置计价系数，自动更新分项和总价。',r=>{r.factor=1.2}],
+      [1300,'base','base','从通用 Base 共创部门报价模板。'],
+      [1450,'base','base-hardware','选配阻尼铰链。',r=>{r.hardware=1}],
+      [1450,'base','base-countertop','将岩板台面纳入报价。',r=>{r.countertop=1}],
+      [1100,'base','price','按定制规则汇总项目总价。'],
+      [1150,'detail','deal','选择 CRM 商机。'],
+      [1350,'detail','confirm','关联商机，一键生成 PI 和下单表。',()=>{project.deal=pimsDeals[0]}],
+      [1900,'invoice','invoice','预览 PI，核对定金与尾款。'],
+      [1750,'sheet','link','下单表自动沿用商机和报价配置。'],
+      [1350,'sheet','swatch','核对门板色卡。'],
+      [1400,'sheet','export','可分别导出两份单据。',r=>{r.color='W-03'}]
     ]
   }[scene]
   function showStep(){
     const [delay,key,focus,note,change]=story[frame]
     view=key;flash=focus;left=delay/speed
     if(!pimsShared.edited)change?.(project.rooms[0])
+    // Show an example link during playback without attaching it to a manually edited quote.
+    if(scene==='smquote'&&focus==='confirm'&&!project.deal)project={...project,deal:pimsDeals[0]}
     if(scene==='pricing')mode=focus==='plan'||focus==='length'?'plan':'render'
-    if(scene==='documents'){
-      ready=frame>=2
+    if(scene==='smquote'){
+      ready=key==='invoice'||key==='sheet'
       chosen=focus==='swatch'?project.rooms.findIndex(r=>r.withCabinet):-1
     }
     render();options.onStep?.(note)
-    if(story[frame-1]?.[1]!==key){
+    if(point(story[frame-1]?.[1])!==point(key)){
       let duration=0
-      for(let i=frame;story[i]?.[1]===key;i++)duration+=story[i][0]
+      for(let i=frame;point(story[i]?.[1])===point(key);i++)duration+=story[i][0]
       options.onSegment?.(duration/speed)
     }
   }
@@ -4861,10 +4902,10 @@ function mountPIMS(host,scene,options={}){
     if(playing)return
     playing=true
     if(frame<0){
-      const previous=scene==='smquote'?pimsShared.pricing:scene==='documents'?(pimsShared.smquote||pimsShared.pricing):null
+      const previous=scene==='smquote'?pimsShared.pricing:null
       const base=previous||pimsShared.data
       project=pimsShared.edited?pimsShared.data:{...base,index:0,rooms:base.rooms.map(r=>({...r}))}
-      folded=false;frame=from?story.findIndex(([,key])=>key===from):0
+      folded=false;frame=from?story.findIndex(([,key])=>key===point(from)):0
       // Seek directly to this clip with the preceding sample selections in place.
       if(!pimsShared.edited)for(let i=0;i<frame;i++)story[i][4]?.(project.rooms[0])
       showStep()
@@ -4883,6 +4924,7 @@ function mountPIMS(host,scene,options={}){
   }
   function manual(usePreview=true){
     pause();frame=-1;flash=''
+    if(usePreview&&project!==pimsShared.data&&pimsShared.edited&&docs.includes(view)&&!pimsShared.data.deal)pimsShared.data.deal=project.deal
     if(usePreview&&project!==pimsShared.data&&!pimsShared.edited){
       Object.assign(pimsShared.data,project,{mode,issued:ready})
       pimsShared.edited=true
@@ -4896,7 +4938,7 @@ function mountPIMS(host,scene,options={}){
     manual(false);view=key;chosen=-1;folded=false
     if(key==='room')mode='render'
     if(key==='reprice'){mode='plan';flash='length'}
-    if(scene==='documents')ready=key!=='invoice'||!!project.issued
+    if(docs.includes(key))ready=key==='sheet'||!!project.issued
     render()
   }
 
@@ -4909,7 +4951,7 @@ function mountPIMS(host,scene,options={}){
     setTimeout(()=>URL.revokeObjectURL(url),15000)
   }
   function invalidate(){
-    project.checked=project.issued=ready=false
+    project.issued=ready=false
     pimsShared.edited=true
   }
   function edit(r,field,value,live=false){
@@ -4932,14 +4974,14 @@ function mountPIMS(host,scene,options={}){
       for(const selector of ['.po-spaces strong','.po-tab[aria-pressed=true]','.po-draw','.po-parts',
         '.po-calc strong','.po-open .po-expand','.po-open .po-rule','.po-open .po-auto','.po-smfoot']){
         const target=root.querySelector(selector),source=preview.querySelector(selector)
-        if(target&&source){
+        if(target&&source&&!(field==='factor'&&selector==='.po-open .po-rule')){
           target.innerHTML=source.innerHTML
           if(source.hasAttribute('aria-pressed'))target.setAttribute('aria-pressed',source.getAttribute('aria-pressed'))
         }
       }
       const check=root.querySelector('.po-open .po-box')
       if(check){check.innerHTML=icon('check',13);check.setAttribute('aria-pressed','true')}
-      options.onView?.(view)
+      options.onView?.(point(view))
     }else render()
     broadcast()
   }
@@ -4961,14 +5003,15 @@ function mountPIMS(host,scene,options={}){
     const target=Object.keys(pimsScenes).find(id=>pimsScenes[id].includes(key))
     if(target!==scene){options.onNav?.(target,key);return}
     view=key;chosen=-1;folded=false
-    if(scene==='documents'&&view!=='invoice')ready=true
+    if(view==='sheet')ready=true
     render()
   }
   function act(key){
     manual()
     const r=project.rooms[project.index]
     if(key.startsWith('download-')){saveFile(key.slice(9));return}
-    if(key==='generate'){
+    if(key==='generate'||key==='issue'){
+      if(key==='issue'&&!project.deal)return
       project.issued=ready=true;pimsShared.edited=true;broadcast()
       flash='invoice';go('invoice');return
     }
@@ -4984,8 +5027,12 @@ function mountPIMS(host,scene,options={}){
     }else if(key.startsWith('show-')){
       const next=key.slice(5)
       folded=view===next&&!folded;view=next
-    }else if(key==='approve'){project.checked=true;flash='price'}
-    else if(key==='USD'||key==='CNY'){
+    }else if(key==='base-hardware'||key==='base-countertop'){
+      const part=key.slice(5)
+      r[part]=r[enabled[part]]&&r[part]===1?0:1
+      r[enabled[part]]=true
+      invalidate();flash=key
+    }else if(key==='USD'||key==='CNY'){
       if(project.currency!==key)project.issued=ready=false
       project.currency=key
     }else if(key.startsWith('deposit')){
@@ -4994,7 +5041,7 @@ function mountPIMS(host,scene,options={}){
       project.deposit=ratio
     }else if(/^deal\d$/.test(key)){
       const deal=pimsDeals[Number(key.at(-1))]
-      project.deal=project.deal===deal?'':deal;flash='deal'
+      project.deal=project.deal===deal?'':deal;invalidate();flash='deal'
     }else if(/^card\d$/.test(key)){
       const index=Number(key.at(-1))
       chosen=chosen===index?-1:index
@@ -5033,6 +5080,154 @@ function mountPIMS(host,scene,options={}){
   render()
   if(options.autoplay)play()
   return {play,pause,jump,reset,destroy(){pause();destroyed=true;pimsShared.listeners.delete(refresh);root.remove()}}
+}
+
+// The common template and departmental choices share the current quotation.
+function pimsBaseConfig({data,index,flash,button,icon,money}){
+  const room=data.rooms[index]
+  const lit=key=>flash===key?' po-lit':''
+  const rules=[
+    ['hardware','五金','标准铰链','阻尼铰链',room.withHardware,room.hinges+' 个'],
+    ['countertop','台面','石英石','岩板台面',room.withCountertop,room.stone.toFixed(1)+' m']
+  ]
+  function row([key,label,common,custom,enabled,quantity]){
+    const active=enabled&&room[key]===1
+    const action='base-'+key
+    return `<div class="po-base-rule">
+      <div><small>${label}</small><b>${common}</b></div>
+      ${icon('arrow-right',16)}
+      ${button(action,`<i>${icon(active?'check':'plus',14)}</i>${custom}`,
+        'po-base-choice'+lit(action),`aria-pressed="${active}" aria-label="${custom}"`)}
+      <div><small>${enabled?quantity:'未计入'}</small><b>${money(room[key+'Cost'])}</b></div>
+    </div>`
+  }
+  return `<header class="po-bar">
+      <i>${icon('layers',18)}</i><b>SM 结构化报价</b>
+      <span class="po-sub">共创定制</span><em></em><span class="po-tag">${room.name}</span>
+    </header>
+    <div class="po-base">
+      <div class="po-base-flow">
+        <div class="po-row${lit('base')}">${icon('blocks',20)}通用 Base</div>
+        ${icon('move-right',23)}
+        <div class="po-row">${icon('users-round',20)}定制二部 · 专属模板</div>
+      </div>
+      <div class="po-base-rules">${rules.map(row).join('')}</div>
+      <div class="po-row po-foot">
+        ${button('cabinet',icon('chevron-left',15)+' 返回报价','po-back')}<em></em>
+        <small>项目总价</small><strong class="${lit('price')}">${money(data.total)}</strong>
+        ${button('detail','关联 CRM 商机 '+icon('arrow-right',15),'po-main')}
+      </div>
+    </div>`
+}
+
+// A local, per-product example. Catalog selections do not modify an open quotation.
+function mountCatalog(host,scene,options={}){
+  const root=document.createElement('div')
+  root.className='po-host cat-host'
+  host.replaceChildren(root)
+  const products=[['一字型橱柜','厨房','KT-016'],['入墙式衣柜','衣帽间','WD-028']]
+  const lengths=[2400,2800,3200]
+  const colors=pimsCards.slice(0,3)
+  const suppliers=['森屿木作','栖木家居']
+  const sections={product:'products',size:'products',color:'swatches',supplier:'suppliers'}
+  const initial=()=>[{size:2,color:0,supplier:0},{size:0,color:2,supplier:0}]
+  const clips=[
+    ['products',1350],['products',1350,'product',1],['products',1750,'size',2],
+    ['swatches',1100],['swatches',1250,'color',0],['swatches',1750,'color',1],
+    ['suppliers',1450],['suppliers',2450,'supplier',1]
+  ]
+  const speed=options.speed||1
+  let items=initial(),index=0,view='products',frame=-1,timer,due,left,destroyed=false
+  function choices(field,values,content){
+    const current=field==='product'?index:items[index][field]
+    return values.map((v,i)=>`<button type="button" data-catalog="${field}-${i}" aria-pressed="${i===current}">${content(v)}${field==='supplier'&&i===current?icon('check',14):''}</button>`).join('')
+  }
+  function group(key,title,content){
+    return `<section class="cat-field ${view===key?'cat-active':''}" aria-label="${title}"><b>${title}</b><div class="cat-options">${content}</div></section>`
+  }
+  function render(){
+    const [name,space,code]=products[index],{size,color,supplier}=items[index]
+    root.innerHTML=`<div class="po-window">
+      <header class="po-bar"><i>${icon('box',18)}</i><b>自定义产品库</b><span class="po-sub">全屋定制</span>
+        <em></em><div class="po-toggle" role="group" aria-label="产品品类">${choices('product',products,([title])=>title)}</div>
+      </header>
+      <div class="cat-work">
+        <div class="cat-preview">
+          <div class="po-row"><strong>${name}</strong><em></em><small>${code}</small></div>
+          <div class="po-draw">${pimsDrawing(space,lengths[size]/1000,pimsFinishes[color][0])}</div>
+          <div class="po-row cat-meta"><i class="po-sample" style="--sample:${colors[color][2]}"></i>${colors[color][1]}<em></em>${icon('building-2',15)}${suppliers[supplier]}</div>
+        </div>
+        <div class="cat-fields">
+          ${group('products','产品规格 · 柜宽（mm）',choices('size',lengths,n=>n))}
+          ${group('swatches','门板色卡',choices('color',colors,([code,title,hex])=>`<i class="po-sample" style="--sample:${hex}"></i>${title}<small>${code}</small>`))}
+          ${group('suppliers','默认供应商',choices('supplier',suppliers,title=>title))}
+        </div>
+      </div>
+    </div>`
+    options.onView?.(view)
+  }
+  function choose(field,i){
+    if(field==='product')index=i
+    else if(field)items[index][field]=i
+  }
+  function show(){
+    const [key,ms,field,i]=clips[frame]
+    view=key
+    choose(field,i)
+    render()
+    left=ms/speed
+    if(key!==clips[frame-1]?.[0]){
+      let duration=0
+      for(let n=frame;clips[n]?.[0]===key;n++)duration+=clips[n][1]
+      options.onSegment?.(duration/speed)
+    }
+  }
+  function schedule(){
+    due=performance.now()+left
+    timer=setTimeout(()=>{
+      timer=undefined
+      if(++frame===clips.length){frame=-1;options.onFinish?.();return}
+      show();schedule()
+    },left)
+  }
+  function pause(){
+    if(timer===undefined)return
+    clearTimeout(timer);timer=undefined;left=Math.max(0,due-performance.now())
+  }
+  function play(from){
+    if(destroyed)return
+    if(from){
+      const first=clips.findIndex(([key])=>key===from)
+      if(first<0)return
+      pause()
+      items=initial();index=0
+      for(let n=0;n<first;n++)choose(clips[n][2],clips[n][3])
+      frame=first;show()
+    }else if(timer!==undefined)return
+    else if(frame===-1)return play('products')
+    schedule()
+  }
+  function jump(key){
+    if(destroyed||!clips.some(([k])=>k===key))return
+    pause();frame=-1;view=key;render()
+  }
+  function reset(){
+    items=initial();index=0;jump('products')
+  }
+  function click(event){
+    const button=event.target.closest('[data-catalog]')
+    if(!button)return
+    const [field,value]=button.dataset.catalog.split('-')
+    options.onManual?.()
+    choose(field,Number(value))
+    jump(sections[field])
+    if(!event.detail)root.querySelector?.('[data-catalog="'+button.dataset.catalog+'"]')?.focus({preventScroll:true})
+  }
+  root.addEventListener('click',click)
+  render()
+  return {play,pause,reset,jump,destroy(){
+    destroyed=true;pause();root.removeEventListener('click',click);root.remove()
+  }}
 }
 
 const drawingRooms=['厨房','衣帽间','主卧','餐厅','客厅']
@@ -5274,8 +5469,8 @@ function mountJourney(host,scene,options={}){
   const steps=quote?[
     ['图纸已识别','已识别 5 个空间，选取厨房和衣帽间报价'],
     ['PM 报价已汇总','两个空间的材料、尺寸和金额已汇总'],
-    ['SM 核价完成','已核对柜体、铰链和台面用量'],
-    ['PI 与下单表已生成','已关联 CRM 商机，可核对下单明细']
+    ['已关联 CRM 商机','一键生成 PI 和下单表'],
+    ['自定义产品库','按需维护产品规格、色卡和供应商']
   ]:[
     ['线索已分配','陈悦接手迪拜酒店的家具询盘'],
     ['客户已建档','联系人、询盘和跟进记录已关联'],
@@ -5308,14 +5503,16 @@ function mountJourney(host,scene,options={}){
   }
   function estimate(i){
     const room=sample.rooms[i===2?1:0]
-    const labels=['图纸识别','材料与尺寸','分项核价','下单资料']
+    const labels=['图纸识别','材料与尺寸','SM 结构化报价','入墙式衣柜']
+    const [code,finish,color]=pimsCards[1]
     const rows=[
       [['识别空间','5 个'],['定制范围','厨房、衣帽间'],['报价空间','2 个']],
       [...sample.rooms.map(r=>[r.name,price(r.amount)]),['项目总价',price(sample.total)]],
-      [['柜体',price(room.cabinetCost)],['五金 · '+room.hinges+' 个铰链',price(room.hardwareCost)],['衣帽间小计',price(room.amount)]],
-      [['形式发票 PI','已生成'],['下单表','已生成'],['订单金额',price(sample.total)]]
+      [['点选式报价','支持复杂公式配置'],['共创定制','基于 Base 模板'],['项目总价',price(sample.total)]],
+      [['产品规格','3200 mm'],['门板色卡',`<i class="jr-chip" style="background:${color}"></i>${code} · ${finish}`],['供应商','栖木家居']]
     ]
     const art=i===0?drawingPlan(drawingSpaces(208),drawingColors,208,drawingRooms,3)
+      :i===3?`${pimsDrawing('衣帽间',3.2,'胡桃木')}<span>衣柜 · ${finish}</span>`
       :`${pimsDrawing(room.name,room.length,room.finish)}<span>${room.name} · ${room.finish}</span>`
     return `<div class="jr-art">${art}</div>
       <div class="jr-summary"><strong>${icon(features[i].glyph,18)}${labels[i]}</strong>
@@ -5401,7 +5598,7 @@ const creators=[
   ['女','定制二部','报价智能体','定制二部建议，调整柜长时，台面和五金的用量也要跟着变。我们一起梳理计算规则，让 PM 改一次尺寸就能看到新的总价。','PIMS','pricing','reprice'],
   ['销售','威猛创客','看板管理工具','威猛创客想知道，哪些渠道带来的询盘最终立了项。我们一起核对各渠道的统计口径，把投放、询盘和转化放在同一张看板上。','SCRM','operations'],
   ['研发','Wisdom 创客','AI 机器人','Wisdom 创客发现，有些客户一开口就会说明项目进度。我们一起调整了接待话术，让机器人先记录已有信息，再追问缺少的项目要素。','SCRM','rep','intake'],
-  ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','PIMS','documents','sheet']
+  ['老板','陶瓷一部','报价智能体','陶瓷一部提出，同一项目的不同空间可能选用不同色号。我们一起逐项核对报价和下单表，让跟单同事能按空间确认选色。','PIMS','smquote','detail']
 ]
 const reviews=[
   ['女','周语桐','PM','定制二部','客户想把地柜加长半米。我一改尺寸，报价就跟着更新，当场就能告诉他差价。'],
@@ -5618,23 +5815,29 @@ function wireSections(){
 
 // One swipe advances one feature. The release notes and shared sections scroll normally.
 function mountTourScroll(){
-  let frame=null, landing=0, touch=null, direction=0, lastWheel=-Infinity, distance=0, consumed=false
+  let frame=null, landing=0, touch=null
+  let lastWheel=-Infinity, lastStep=-Infinity, previous=0, distance=0, locked=0
 
-  function cancel(){
+  function stopGlide(){
     if(frame!==null)cancelAnimationFrame(frame)
     frame=null
+  }
+  function cancel(){
+    stopGlide()
     touch=null
-    direction=distance=0
-    consumed=false
+    locked=distance=previous=0
   }
   function destination(sign){
-    const y=scrollY, header=$('#top').offsetHeight, bars=header+$('.jump').offsetHeight
-    const exit=$('.release-zone').getBoundingClientRect().top+y-header
+    // A second gesture can arrive before the previous chapter has settled.
+    // Choose its neighbour from that chapter, but measure the DOM at the actual scroll position.
+    const y=frame===null?scrollY:landing
+    const header=$('#top').offsetHeight, bars=header+$('.jump').offsetHeight
+    const exit=$('.release-zone').getBoundingClientRect().top+scrollY-header
     if(y>exit+3||y< -3)return null
     const panels=$$('.intro,.tour>.chapter').map((panel,i)=>{
       const rect=panel.getBoundingClientRect()
-      const start=i===0?0:y+rect.top-bars
-      const bottom=y+rect.bottom-innerHeight
+      const start=i===0?0:scrollY+rect.top-bars
+      const bottom=scrollY+rect.bottom-innerHeight
       // At high zoom or on short screens, leave the inside of a tall chapter scrollable.
       return {start,end:bottom>start+24?bottom:start}
     })
@@ -5652,6 +5855,7 @@ function mountTourScroll(){
     return null
   }
   function glide(top){
+    stopGlide()
     landing=top
     const from=scrollY, delta=top-from, start=performance.now()
     const duration=Math.min(820,500+Math.abs(delta)*.42)
@@ -5668,7 +5872,8 @@ function mountTourScroll(){
   }
   function nativeScroll(target,sign){
     if(motionOff.matches||window.visualViewport?.scale>1||$('#top').classList.contains('open-menu'))return true
-    if(target.closest?.('textarea,select,input,[contenteditable="true"],.an-detail-scroll'))return true
+    if(target.closest?.('textarea:focus,select:focus,input:focus,[contenteditable="true"]:focus-within'))return true
+    // Keep the wheel in a list only while it can move in this direction.
     const stage=target.closest?.('.demo-stage')
     if(stage){
       for(let el=target;el&&el!==stage;el=el.parentElement){
@@ -5681,29 +5886,40 @@ function mountTourScroll(){
   function wheel(e){
     if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
        Math.abs(e.deltaY)<=Math.abs(e.deltaX))return
-    const sign=Math.sign(e.deltaY), now=performance.now()
-    const fresh=now-lastWheel>160||sign!==direction
+    const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
+    const sign=Math.sign(delta), amount=Math.abs(delta), now=performance.now()
+    const gap=now-lastWheel, age=now-lastStep
+    const prior=Math.abs(previous)
+    previous=delta
     lastWheel=now
-    // Discard the inertia of this gesture, including events arriving after the glide.
-    if(fresh){consumed=false;distance=0}
-    if(consumed){e.preventDefault();return}
-    if(nativeScroll(e.target,sign))return
-    if(frame!==null){
-      if(sign===direction&&Math.abs(scrollY-landing)>12){consumed=true;e.preventDefault();return}
-      // A new swipe during the final few pixels should advance from the landing point.
-      if(Math.abs(scrollY-landing)<=12)window.scrollTo({top:landing,behavior:'instant'})
-      cancel()
+    // A Mac trackpad may start its next stroke before the preceding inertia ends.
+    // Re-arm on a pause, a renewed push or sustained wheel input, not on a fading tail.
+    if(locked===sign){
+      const renewed=gap>95||amount>=Math.max(5,prior*1.65)
+      const steady=age>=560&&amount>=4&&amount>=prior
+      if(age<225||(!renewed&&!steady&&age<1200)){
+        e.preventDefault()
+        return
+      }
+      locked=0
+      distance=0
     }
-    direction=sign
+    if(nativeScroll(e.target,sign)){distance=0;return}
     const top=destination(sign)
     if(top===null)return
     e.preventDefault()
-    distance+=Math.abs(e.deltaY)*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
-    if(distance>=16){consumed=true;glide(top)}
+    if(gap>120||Math.sign(distance)!==sign)distance=0
+    distance+=delta
+    // Tiny direction changes at the end of a flick must not cancel the current frame.
+    if(Math.abs(distance)<16)return
+    distance=0
+    lastStep=now
+    locked=sign
+    glide(top)
   }
   function touchStart(e){
-    cancel()
-    if(e.touches.length!==1)return
+    if(e.touches.length!==1){cancel();return}
+    locked=distance=0
     const {clientX:x,clientY:y}=e.touches[0]
     touch={x,y}
   }
@@ -5720,7 +5936,7 @@ function mountTourScroll(){
   window.addEventListener('wheel',wheel,{passive:false})
   window.addEventListener('touchstart',touchStart,{passive:true})
   window.addEventListener('touchmove',touchMove,{passive:false})
-  window.addEventListener('pointerdown',cancel,{passive:true})
+  window.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')cancel()},{passive:true})
   window.addEventListener('resize',cancel)
   window.addEventListener('keydown',cancel)
   motionOff.addEventListener?.('change',cancel)
@@ -5762,11 +5978,11 @@ const products={
      points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全屋报价，复杂需求交给 SM 核价']],
      hint:'调整柜长和饰面，查看项目总价。复杂项目可由 SM 继续选填。'},
     {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制',line:'SM 结构化报价',tone:'#1965de',
-     points:[['cabinet','box','按柜体选材料，支持公式计价和一口价'],['hardware','check-circle','选配五金，核定数量和档次'],['countertop','layers','选填台面材质和用量，更新报价']],
-     hint:'分别选填柜体、五金和台面，观察核价明细与总额的变化。'},
-    {id:'documents',label:'PI 与下单表',glyph:'file-spreadsheet',title:'一份报价',line:'从 PI 到下单表',tone:'#068572',
-     points:[['invoice','file-check-2','选币种和定金比例，一键生成 PI'],['detail','git-fork','关联 CRM 商机，核对下单明细'],['sheet','file-spreadsheet','一键生成下单表，选色卡后导出']],
-     hint:'先生成 PI，再关联 CRM 商机，核对后生成下单表。两份样表均可导出。'}
+     points:[['cabinet','list-filter','点选式报价，支持全场景复杂公式配置'],['base','blocks','在 Base 基础上共创定制报价规则'],['detail','git-fork','关联 CRM 商机，一键生成 PI 和下单表']],
+     hint:'点选产品规格、配置计价公式，在 Base 上共创定制规则，关联 CRM 商机后生成 PI 和下单表。'},
+    {id:'catalog',label:'自定义产品库',glyph:'archive',title:'产品、色卡、供应商',line:'按需维护',tone:'#1965de',
+     points:[['products','box','按品类维护产品规格和尺寸'],['swatches','palette','管理色卡，为产品匹配色号'],['suppliers','building-2','关联供应商，维护供货信息']],
+     hint:'切换产品规格、选色卡并指定供应商。'}
   ],
   CRM:[
     {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与流程管理',tone:'#2768ef',
@@ -5898,7 +6114,7 @@ function mountStage(el){
   const screen=$('.demo-screen',el),fit=$('.demo-fit',el)
   const name=el.dataset.stage
   const feature=findScene(name)
-  const special={drawing:mountDrawing,'pims-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
+  const special={catalog:mountCatalog,drawing:mountDrawing,'pims-intro':mountJourney,'crm-intro':mountJourney,data:mountBoards,rep:mountRep}
   const mount=special[name]||{PIMS:mountPIMS,CRM:mountCRM,SCRM:mountChat}[product]
   const points=$$('[data-point]',el.closest('[data-chapter]'))
   const marker=points.length?$('.clip-highlight',el.closest('[data-chapter]')):null
@@ -6065,9 +6281,10 @@ function route(){
   const target=apps.includes(prod.toUpperCase())?prod.toUpperCase():'SCRM'
   if(target!==product){product=target;render()}
   const legacy={chat:'cloud',materials:'pm',sales:'dashboard'}
-  const dest=target==='PIMS'&&['pi','order'].includes(id)?'documents':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
+  const documentLink=target==='PIMS'&&['pi','order','documents'].includes(id)
+  const dest=documentLink?'smquote':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
   navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
-  if(target==='PIMS'&&id==='order')instances.find(c=>c.name==='documents')?.jump('detail')
+  if(documentLink)instances.find(c=>c.name==='smquote')?.jump('detail')
   scrollSpy()
 }
 document.addEventListener('click',e=>{
