@@ -52,7 +52,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <style>*{box-sizing:border-box}
-:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#111318;background:#fff;--ink:#111318;--steel:#5b616d;--divider:#e9ebef;--blue:#2864f5;--nav:74px;--bar:78px;--gutter:clamp(32px,6.4vw,112px);-webkit-font-smoothing:antialiased;scroll-padding-top:var(--nav);text-rendering:optimizeLegibility}
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#111318;background:#fff;--ink:#111318;--steel:#5b616d;--divider:#e9ebef;--blue:#2864f5;--nav:74px;--bar:66px;--gutter:clamp(32px,6.4vw,112px);-webkit-font-smoothing:antialiased;scroll-padding-top:var(--nav);text-rendering:optimizeLegibility}
 html,body{margin:0}
 h1,h2,h3,h4,p,figure,blockquote{margin:0}
 a,button,input{-webkit-tap-highlight-color:transparent}
@@ -75,6 +75,26 @@ svg{display:block;flex-shrink:0}
 .switch-app:after{content:"";position:absolute;bottom:-1px;left:8%;right:8%;height:3px;border-radius:3px;background:var(--blue);transform:scaleX(0);transition:transform .24s}
 .switch-app[aria-pressed=true]:after{transform:scaleX(1)}
 .switch-app[aria-pressed=true],.switch-app:hover,#top-menu a:hover,#top-menu .current{color:var(--blue)}
+/* Keep the product selector still while the two page snapshots cross over. */
+@media(prefers-reduced-motion:no-preference){
+  .switch-app.tab-arrival:after{animation:tab-travel .44s cubic-bezier(.22,.76,.22,1)}
+  html[data-product-slide]{--product-offset:clamp(40px,6vw,96px)}
+  html[data-product-slide=back]{--product-offset:clamp(-96px,-6vw,-40px)}
+  html[data-product-slide] #top{view-transition-name:product-header}
+  html[data-product-slide]::view-transition{pointer-events:none}
+  html[data-product-slide]::view-transition-group(product-header){animation:none;z-index:1}
+  html[data-product-slide]::view-transition-old(product-header){display:none}
+  html[data-product-slide]::view-transition-new(product-header){animation:none}
+  html[data-product-slide]::view-transition-old(root){
+    animation:product-out .195s ease-out both;mix-blend-mode:normal
+  }
+  html[data-product-slide]::view-transition-new(root){
+    animation:product-in .425s .09s cubic-bezier(.2,.74,.25,1) both;mix-blend-mode:normal
+  }
+}
+@keyframes tab-travel{from{transform:translateX(var(--tab-shift)) scaleX(var(--tab-scale))}}
+@keyframes product-out{to{opacity:0;transform:translateX(calc(var(--product-offset) * -.65))}}
+@keyframes product-in{from{opacity:0;transform:translateX(var(--product-offset))}}
 #top-menu{margin-left:auto}
 .button{font-size:16px;line-height:1.25;font-weight:540;justify-content:center;gap:9px;border-radius:12px;min-height:50px;padding:0 24px;white-space:nowrap;width:fit-content}
 .black{background:#141518;color:white;box-shadow:0 2px 4px #11141c0a,inset 0 0 0 1px #090b12}
@@ -142,7 +162,7 @@ svg{display:block;flex-shrink:0}
 .arrowbtn{border-radius:50%;height:34px;width:34px;flex-shrink:0;display:grid;place-items:center;color:#454e61;background:#f2f4f8}
 .arrowbtn:hover{background:#e5eaf5}
 @media(max-width:1100px){
-:root{--gutter:4vw;--nav:67px;--bar:68px}
+:root{--gutter:4vw;--nav:67px;--bar:58px}
 .headrow{gap:2vw}.app-nav{margin-left:1.5vw;gap:3.6vw}#top-menu{gap:2vw;font-size:14px}.nav-down{padding-inline:14px}
 .hero-actions .button{font-size:15px;padding-inline:18px;min-height:46px}
 .grid-section{min-height:500px}
@@ -168,7 +188,7 @@ svg{display:block;flex-shrink:0}
 .stage-tools,.intro .stage-tools{bottom:-29px;opacity:1}
 }
 @media(max-width:600px){
-:root{--nav:60px;--bar:63px;--gutter:5.2vw}
+:root{--nav:60px;--bar:54px;--gutter:5.2vw}
 .logo{font-size:18px;gap:6px;letter-spacing:-.6px}.logo svg{width:28px;height:28px}
 .headrow{gap:1.6vw}
 .app-nav{margin-left:1.4vw;gap:clamp(12px,3.7vw,21px)}
@@ -227,12 +247,12 @@ svg{display:block;flex-shrink:0}
 .intro .copy p{margin-inline:auto}
 .intro .copy h1{font-size:min(10.85vw,54px);margin:0 0 16px}
 .jump-wrap{width:97%}
-.jump a{flex-direction:column;gap:4px;font-size:13px}
+.jump a{flex-direction:column;gap:3px;font-size:13px}
 .jump a+a:before{display:none}
 }
 @media(max-width:650px){
 .jump-wrap{width:100%}
-.jump a{font-size:clamp(10.5px,2.9vw,12px);gap:5px}.jump a svg{width:17px;height:17px}
+.jump a{font-size:clamp(10.5px,2.9vw,12px);gap:3px}.jump a svg{width:17px;height:17px}
 .jump a:after{left:7%;right:7%}
 .scene-rep h2,.scene-smquote h2,.scene-catalog h2{font-size:clamp(28px,7.55vw,38px)}
 .scene-cloud .copy h2{font-size:min(7.87vw,35px)}
@@ -5816,7 +5836,8 @@ function wireSections(){
 // One swipe advances one feature. The release notes and shared sections scroll normally.
 function mountTourScroll(){
   let frame=null, landing=0, touch=null
-  let lastWheel=-Infinity, lastStep=-Infinity, previous=0, distance=0, locked=0
+  let lastWheel=-Infinity, lastStep=-Infinity, lastDecay=-Infinity
+  let previous=0, distance=0, locked=0
 
   function stopGlide(){
     if(frame!==null)cancelAnimationFrame(frame)
@@ -5889,15 +5910,18 @@ function mountTourScroll(){
     const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
     const sign=Math.sign(delta), amount=Math.abs(delta), now=performance.now()
     const gap=now-lastWheel, age=now-lastStep
-    const prior=Math.abs(previous)
-    previous=delta
+    const prior=previous
+    if(amount<prior)lastDecay=now
+    previous=amount
     lastWheel=now
     // A Mac trackpad may start its next stroke before the preceding inertia ends.
     // Re-arm on a pause, a renewed push or sustained wheel input, not on a fading tail.
     if(locked===sign){
       const renewed=gap>95||amount>=Math.max(5,prior*1.65)
-      const steady=age>=560&&amount>=4&&amount>=prior
-      if(age<225||(!renewed&&!steady&&age<1200)){
+      // Quantized trackpad tails repeat values (5, 5, 4, 4) while still slowing.
+      const steady=age>=560&&amount>=4&&now-lastDecay>165
+      const sustained=age>=1200&&amount>=2
+      if(age<225||!(renewed||steady||sustained)){
         e.preventDefault()
         return
       }
@@ -6273,30 +6297,75 @@ function render(){
   wireSections()
   scrollSpy()
 }
+let productTransition=null
+function endProductTransition(){
+  productTransition?.skipTransition()
+  productTransition=null
+  delete document.documentElement.dataset.productSlide
+}
+function switchProduct(next,visit){
+  endProductTransition()
+  tourScroll.cancel()
+  if(!product||product===next||motionOff.matches){
+    if(product!==next){product=next;render()}
+    visit()
+    return
+  }
+  const forward=apps.indexOf(next)>apps.indexOf(product)
+  const old=$('.switch-app[aria-pressed=true]').getBoundingClientRect()
+  const focused=document.activeElement?.matches('.switch-app:focus-visible')
+  const swap=()=>{
+    product=next
+    render()
+    visit()
+    const tab=$('.switch-app[aria-pressed=true]')
+    const box=tab.getBoundingClientRect()
+    tab.style.setProperty('--tab-shift',old.left-box.left+(old.width-box.width)/2+'px')
+    tab.style.setProperty('--tab-scale',old.width/box.width)
+    tab.classList.add('tab-arrival')
+    if(focused)tab.focus({preventScroll:true})
+  }
+  if(!document.startViewTransition){
+    swap()
+    $('.hero-body').animate?.([{opacity:0,transform:'translateX('+(forward?48:-48)+'px)'},{opacity:1,transform:'none'}],
+      {duration:470,easing:'cubic-bezier(.2,.74,.25,1)'})
+    $('.jump').animate?.([{opacity:0},{opacity:1}],400)
+    return
+  }
+  document.documentElement.dataset.productSlide=forward?'forward':'back'
+  // A skipped transition may still run its update callback after another tab was clicked.
+  const transition=document.startViewTransition(()=>{if(productTransition===transition)swap()})
+  productTransition=transition
+  transition.finished.finally(()=>{
+    if(productTransition!==transition)return
+    productTransition=null
+    delete document.documentElement.dataset.productSlide
+  })
+}
 function route(){
   // Keep shared quotation bookmarks on the same chapter without adding a history entry.
   const hash=location.hash.replace(/^#poms(?:\/poms-intro)?(?=\/|$)/i,'#pims')
   if(hash!==location.hash)history.replaceState(history.state,'',hash)
   const [prod,id]=hash.slice(1).split('/')
   const target=apps.includes(prod.toUpperCase())?prod.toUpperCase():'SCRM'
-  if(target!==product){product=target;render()}
   const legacy={chat:'cloud',materials:'pm',sales:'dashboard'}
   const documentLink=target==='PIMS'&&['pi','order','documents'].includes(id)
   const dest=documentLink?'smquote':target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
-  navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
-  if(documentLink)instances.find(c=>c.name==='smquote')?.jump('detail')
-  scrollSpy()
+  switchProduct(target,()=>{
+    navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
+    if(documentLink)instances.find(c=>c.name==='smquote')?.jump('detail')
+    scrollSpy()
+  })
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a')
   if(!e.target.closest('#top'))closeMenu()
   if(!b)return
   const {action,app,go,id}=b.dataset
-  if(go){if(b.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;e.preventDefault();navigate(go);return}
+  if(go){if(b.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;e.preventDefault();endProductTransition();navigate(go);return}
   if(app){
     closeMenu()
-    if(product!==app){product=app;render()}
-    navigate('home',true);scrollSpy()
+    switchProduct(app,()=>{navigate('home',true);scrollSpy()})
     return
   }
   if(!action)return
