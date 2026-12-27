@@ -4600,6 +4600,7 @@ function pimsWorkbook(kind, data) {
 
 // One illustrative project drives the quotation, the customer PI and the factory sheet.
 // Sample unit rates and currency conversion are for the demo only.
+const pimsSmLabel='SM 点选式报价'
 const pimsFinishes=[
   ['原木','Natural wood','#cfaa7d',980],['胡桃木','Walnut','#84614c',1250],['暖白','Warm white','#e9e4d6',860]
 ]
@@ -4714,16 +4715,16 @@ function mountPIMS(host,scene,options={}){
           <small>柜门材料</small>
           <div class="po-options${flag('finish')}">${pimsFinishes.map(([name,,color],i)=>button('finish'+i,swatch(color,name),'',press(r.material===i,name))).join('')}</div>
           <div class="po-row po-parts${flag('parts')}">${icon('workflow',15)} <span>${r.stone?(r.stoneQty===null?'关联台面':'核定台面')+' <b>'+r.stone.toFixed(1)+' m</b>':'不含台面'}</span><em></em>${r.hingeQty===null?'':'核定'}铰链 <b>${r.hinges} 个</b></div>
-          <div class="po-row po-calc"><div><small>当前空间</small><strong class="${flag('price')}">${money(r.amount)}</strong></div><em></em>${button('cabinet','SM 结构化报价','po-line')}${button('overview','汇总 '+icon('arrow-right',14),'po-main')}</div>
+          <div class="po-row po-calc"><div><small>当前空间</small><strong class="${flag('price')}">${money(r.amount)}</strong></div><em></em>${button('overview','汇总 '+icon('arrow-right',14),'po-main')}</div>
         </div>
       </div>`
   }
   function summary(data){
     return bar('报价汇总','layers',currency())+`<div class="po-summary">
       <div class="po-row po-terms"><span>定金比例</span>${deposit()}<em></em><small>演示汇率　1 USD = 7.20 RMB</small></div>
-      <div class="po-totals">${[['项目总价',data.total],['定金',data.down],['尾款',data.balance]].map(([label,n])=>`<div><small>${label}</small><strong>${money(n)}</strong></div>`).join('')}</div>
+      <div class="po-totals${flag('total')}">${[['项目总价',data.total],['定金',data.down],['尾款',data.balance]].map(([label,n])=>`<div><small>${label}</small><strong>${money(n)}</strong></div>`).join('')}</div>
       <div class="po-roomlist">${data.rooms.map((r,i)=>`<div class="po-row${i===1?flag('wardrobe'):''}"><i>0${i+1}</i><b>${r.name}</b>${swatch(pimsFinishes[r.material][2],r.finish)}<em></em><span>${size(r)} mm</span><strong>${money(r.amount)}</strong></div>`).join('')}</div>
-      <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('cabinet',icon('layers',15)+' SM 结构化报价','po-line'+flag('sm'))}${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
+      <div class="po-row po-foot">${back('room','修改报价')}<em></em>${button('generate',icon('file-text',15)+' 生成 PI','po-main')}</div>
     </div>`
   }
 
@@ -4758,7 +4759,7 @@ function mountPIMS(host,scene,options={}){
       hardware:r.fitting+' × '+r.hinges,
       countertop:r.slab+' · '+r.stone.toFixed(1)+' m'
     }
-    return bar('SM 结构化报价','layers',`<span class="po-tag">定制二部</span>`+currency())+spaces(data)+
+    return bar(pimsSmLabel,'layers',`<span class="po-tag">定制二部</span>`+currency())+spaces(data)+
       `<div class="po-sm">
         <div class="po-snapshot"><div class="po-row"><b>${r.name} · ${r.finish}</b><em></em>${button('room',icon('pencil',13)+' 尺寸','po-back')}</div>
           <div class="po-draw">${pimsDrawing(r.name,r.length,r.finish,'render')}</div>
@@ -4776,7 +4777,7 @@ function mountPIMS(host,scene,options={}){
       </div>
       <div class="po-row po-foot po-smfoot">${back('room','PM 快速报价')}<em></em>
         <span class="po-status">${r.name}小计</span><strong class="${flag('price')}">${money(r.amount)}</strong>
-        ${button('base','Base 共创定制','po-line')}
+        ${button('base','共创报价智能体','po-line')}
         ${button('detail','关联 CRM 商机 '+icon('arrow-right',14),'po-main')}
       </div>`
   }
@@ -4787,7 +4788,7 @@ function mountPIMS(host,scene,options={}){
       const text=['关联商机','PI','下单表'][i]
       return `${i?icon('chevron-right',13):''}<span class="${stage===i?'po-current':stage>i?'po-done':''}"><i>${stage>i?icon('check',11):i+1}</i>${text}</span>`
     }).join('')
-    return bar('SM 结构化报价','file-spreadsheet',`<div class="po-row po-flow">${tabs}</div>`)
+    return bar(pimsSmLabel,'file-spreadsheet',`<div class="po-row po-flow">${tabs}</div>`)
   }
   function invoice(data){
     const code=data.currency
@@ -4864,13 +4865,13 @@ function mountPIMS(host,scene,options={}){
       [1400,'reprice','price','核对当前空间和项目总价。'],
       [1450,'overview','wardrobe','在汇总里分开核对厨房与衣帽间的选材。'],
       [1500,'overview','deposit','汇总不同空间，计算定金和尾款。'],
-      [1450,'overview','sm','复杂项目可转给 SM 逐项核定。']
+      [1450,'overview','total','汇总全部报价，及时回复客户。']
     ],
     smquote:[
       [1200,'cabinet','spec','点选柜体材料。'],
       [1450,'cabinet','line','板材加价计入公式。',r=>{r.cabinet=1}],
       [1550,'cabinet','factor','设置计价系数，自动更新分项和总价。',r=>{r.factor=1.2}],
-      [1300,'base','base','从通用 Base 共创部门报价模板。'],
+      [1300,'base','base','在基础版本中共创定制报价智能体。'],
       [1450,'base','base-hardware','选配阻尼铰链。',r=>{r.hardware=1}],
       [1450,'base','base-countertop','将岩板台面纳入报价。',r=>{r.countertop=1}],
       [1100,'base','price','按定制规则汇总项目总价。'],
@@ -5122,14 +5123,14 @@ function pimsBaseConfig({data,index,flash,button,icon,money}){
     </div>`
   }
   return `<header class="po-bar">
-      <i>${icon('layers',18)}</i><b>SM 结构化报价</b>
+      <i>${icon('layers',18)}</i><b>${pimsSmLabel}</b>
       <span class="po-sub">共创定制</span><em></em><span class="po-tag">${room.name}</span>
     </header>
     <div class="po-base">
       <div class="po-base-flow">
-        <div class="po-row${lit('base')}">${icon('blocks',20)}通用 Base</div>
+        <div class="po-row${lit('base')}">${icon('blocks',20)}基础版本</div>
         ${icon('move-right',23)}
-        <div class="po-row">${icon('users-round',20)}定制二部 · 专属模板</div>
+        <div class="po-row">${icon('users-round',20)}定制二部 · 报价智能体</div>
       </div>
       <div class="po-base-rules">${rules.map(row).join('')}</div>
       <div class="po-row po-foot">
@@ -5339,8 +5340,7 @@ function mountDrawing(host,scene,options={}){
     const assigned=step>=3,key=timeline[step][0]
     root.dataset.step=step
     root.innerHTML=`<div class="po-window">
-      <header class="po-bar"><i>${icon('scan-line',18)}</i><b>AI 识图</b><span class="po-sub">Aurora Villa</span><em></em>
-        <small>示例图纸</small><button data-dr="again">${icon('refresh-cw',14)} 重新识别</button></header>
+      <header class="po-bar"><i>${icon('scan-line',18)}</i><b>AI 识图</b><span class="po-sub">Aurora Villa</span></header>
       <div class="dr-editor">
         <div class="dr-left">
           <div class="dr-file">${icon('file-text',14)}一层平面图.pdf <em></em>1 / 1</div>
@@ -5523,12 +5523,12 @@ function mountJourney(host,scene,options={}){
   }
   function estimate(i){
     const room=sample.rooms[i===2?1:0]
-    const labels=['图纸识别','材料与尺寸','SM 结构化报价','入墙式衣柜']
+    const labels=['图纸识别','材料与尺寸',features[2].label,'入墙式衣柜']
     const [code,finish,color]=pimsCards[1]
     const rows=[
       [['识别空间','5 个'],['定制范围','厨房、衣帽间'],['报价空间','2 个']],
       [...sample.rooms.map(r=>[r.name,price(r.amount)]),['项目总价',price(sample.total)]],
-      [['点选式报价','支持复杂公式配置'],['共创定制','基于 Base 模板'],['项目总价',price(sample.total)]],
+      [['点选式报价','支持复杂公式配置'],['共创定制','报价智能体'],['项目总价',price(sample.total)]],
       [['产品规格','3200 mm'],['门板色卡',`<i class="jr-chip" style="background:${color}"></i>${code} · ${finish}`],['供应商','栖木家居']]
     ]
     const art=i===0?drawingPlan(drawingSpaces(208),drawingColors,208,drawingRooms,3)
@@ -5602,7 +5602,7 @@ const releases={
   PIMS:[
     ['1.3','12 月 24 日','AI 识图与空间拆分','拖入图纸后自动识别并命名空间，支持手动调整分界线和空间名称。'],
     ['1.2','12 月 18 日','从 PI 到下单表','先生成 PI，再关联 CRM 商机、核对明细，生成下单表。'],
-    ['1.1','11 月 20 日','SM 结构化报价','按需核定柜体、五金和台面用量，更新项目总价。'],
+    ['1.1','11 月 20 日',pimsSmLabel,'按需核定柜体、五金和台面用量，更新项目总价。'],
     ['1.0','10 月 16 日','PM 按图快速报价','对照参考图调整柜长和材料，关联台面、五金和项目总价一起更新。']
   ],
   CRM:[
@@ -5999,11 +5999,11 @@ const products={
      points:[['import','scan-search','拖入客户图纸，AI 识别户型'],['split','layers','自动划分空间，逐一命名'],['adjust','pencil','手动调整分界线和空间名称']],
      hint:'拖入示例图纸，查看 AI 分区和命名。拖动分界线或修改名称，调整识别结果。'},
     {id:'pricing',label:'PM 快速报价',glyph:'layers',title:'PM 按图选材',line:'快速报价',tone:'#2768ef',
-     points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全屋报价，复杂需求交给 SM 核价']],
-     hint:'调整柜长和饰面，查看项目总价。复杂项目可由 SM 继续选填。'},
-    {id:'smquote',label:'SM 结构化报价',glyph:'list-filter',title:'复杂定制',line:'SM 结构化报价',tone:'#1965de',
-     points:[['cabinet','list-filter','点选式报价，支持全场景复杂公式配置'],['base','blocks','在 Base 基础上共创定制报价规则'],['detail','git-fork','关联 CRM 商机，一键生成 PI 和下单表']],
-     hint:'点选产品规格、配置计价公式，在 Base 上共创定制规则，关联 CRM 商机后生成 PI 和下单表。'},
+     points:[['room','panels-top-left','对照图纸，按空间选材料、填尺寸'],['reprice','refresh-cw','柜长一改，台面、五金和总价联动'],['overview','files','汇总全部报价，及时回复客户']],
+     hint:'调整柜长和饰面，汇总全部报价，及时回复客户。'},
+    {id:'smquote',label:pimsSmLabel,glyph:'list-filter',title:'定制附加报价规则',line:pimsSmLabel,tone:'#1965de',
+     points:[['cabinet','list-filter','点选式报价，支持全场景复杂公式配置'],['base','blocks','在基础版本中共创定制报价智能体'],['detail','git-fork','关联 CRM 商机，一键生成 PI 和下单表']],
+     hint:'点选产品规格、配置计价公式，在基础版本中共创定制报价智能体，关联 CRM 商机后生成 PI 和下单表。'},
     {id:'catalog',label:'自定义产品库',glyph:'archive',title:'产品、色卡、供应商',line:'按需维护',tone:'#1965de',
      points:[['products','box','按品类维护产品规格和尺寸'],['swatches','palette','管理色卡，为产品匹配色号'],['suppliers','building-2','关联供应商，维护供货信息']],
      hint:'切换产品规格、选色卡并指定供应商。'}
