@@ -1943,10 +1943,23 @@ svg{display:block;flex-shrink:0}
 }
 .review-grid{--speaker-width:32%;--quote-gap:6%;text-align:left}
 .reviews h2{margin-bottom:clamp(28px,3vw,44px)}
-#review-num{display:flex;gap:5px;width:112px;margin:20px 0 0 calc(var(--speaker-width) + var(--quote-gap))}
-#review-num i{height:3px;border-radius:6px;background:#ffffff30;flex:1;overflow:hidden}
-#review-num .read{background:#a5c2ff}
-#review-num .reading:after{content:'';display:block;height:100%;background:#a5c2ff;border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
+#review-num{display:flex;align-items:center;width:fit-content;margin:20px 0 0 calc(var(--speaker-width) + var(--quote-gap))}
+#review-num button{display:grid;place-items:center;border-radius:8px;width:36px;height:40px}
+#review-num [data-shift]{border-radius:50%;background:#ffffff09;border:1px solid #ffffff40;width:38px;height:38px}
+#review-num [data-shift]:first-child{margin-right:12px}
+#review-num [data-shift]:last-child{margin-left:12px}
+#review-num button:focus-visible{outline-color:#bed4ff;outline-offset:1px}
+#review-num button:active{transform:scale(.93)}
+#review-num i{height:4px;width:calc(100% - 6px);border-radius:6px;background:#ffffff40;overflow:hidden;transition:background .2s}
+#review-num [aria-current=true] i{background:#89afff99}
+#review-num .reading:after{content:'';display:block;height:100%;background:#d5e4ff;border-radius:inherit;transform-origin:left;animation:review-time var(--cycle) linear both}
+@media(hover:hover){
+  #review-num [data-shift]:hover{background:#ffffff20;border-color:#ffffff87}
+  #review-num button:hover i{background:#b5ceffad}
+}
+@media(pointer:coarse){
+  #review-num button,#review-num [data-shift]{width:clamp(39px,12vw,44px);height:clamp(39px,12vw,44px)}
+}
 @keyframes review-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reviews blockquote{font-size:clamp(20px,1.7vw,27px);line-height:1.75;font-weight:475;letter-spacing:.1px;text-wrap:pretty;text-indent:-.5em}
 #review-text{min-height:3.5em;display:grid;align-content:center;font-size:clamp(20px,1.7vw,27px)}
@@ -1954,8 +1967,11 @@ svg{display:block;flex-shrink:0}
 #review-text .review-exit,#review-text .review-enter{grid-area:1/1;align-self:center}
 .review-exit{animation:review-leave .66s cubic-bezier(.4,0,.6,1) both}
 .review-enter{animation:review-arrive .82s .4s cubic-bezier(.22,.65,.3,1) both}
-@keyframes review-leave{to{opacity:0;transform:translateX(-9%)}}
-@keyframes review-arrive{from{opacity:0;transform:translateX(10%)}}
+.review-back{--direction:-1}
+.review-manual .review-exit{animation-duration:.28s}
+.review-manual .review-enter{animation-duration:.43s;animation-delay:.13s}
+@keyframes review-leave{to{opacity:0;transform:translateX(calc(-9% * var(--direction,1)))}}
+@keyframes review-arrive{from{opacity:0;transform:translateX(calc(10% * var(--direction,1)))}}
 .byline{display:grid;align-items:center;grid-template-columns:auto auto 1fr;gap:5px 13px;color:#f2f6ff}
 .byline .person{grid-row:1/3;margin-right:4px}
 .byline strong{font-size:20px;font-weight:600}
@@ -1974,7 +1990,7 @@ svg{display:block;flex-shrink:0}
 @media(max-width:700px){
   .reviews{padding:42px 0}
   .reviews h2{font-size:26px;margin-bottom:26px}
-  #review-num{width:96px;margin:16px 0 0}
+  #review-num{margin:16px 0 0}
   .reviews blockquote{font-size:17px;text-indent:0}
   #review-text{font-size:17px;min-height:calc(5.25em + 66px);align-content:start}
   #review-text figure{grid-template-columns:1fr;gap:18px}
@@ -5672,8 +5688,12 @@ function extraSections(){
     <section id="reviews" class="reviews" data-chapter="reviews" aria-labelledby="reviews-heading">
       <div class="wrap review-grid">
         <h2 id="reviews-heading">用户评价</h2>
-        <div id="review-text" aria-live="off"></div>
-        <div id="review-num" aria-hidden="true"></div>
+        <div id="review-text" aria-live="off" aria-atomic="true"></div>
+        <div id="review-num" role="group" aria-label="切换用户评价">
+          <button type="button" data-shift="-1" aria-label="上一条评价" aria-controls="review-text">${icon('chevron-left',19)}</button>
+          ${reviews.map(([,name],i)=>`<button type="button" data-review="${i}" aria-label="第 ${i+1} 条评价，${name}" aria-controls="review-text"><i></i></button>`).join('')}
+          <button type="button" data-shift="1" aria-label="下一条评价" aria-controls="review-text">${icon('chevron-right',19)}</button>
+        </div>
       </div>
     </section>
   </div>`
@@ -5781,8 +5801,12 @@ function wireSections(){
   }
   makers.forEach((el,i)=>el.onclick=()=>role(i))
   role(sharedChoice.creator)
+  wireReviews()
+}
 
+function wireReviews(){
   const box=$('#review-text'),progress=$('#review-num')
+  const buttons=$$('[data-review]',progress)
   const cycle=9600
   let timer,observer,disposed=false,visible=typeof IntersectionObserver==='undefined'
   function quote([portrait,name,position,department,text]){
@@ -5791,29 +5815,60 @@ function wireSections(){
       <blockquote>“${text}”</blockquote>
     </figure>`
   }
-  function drawReviews(advance=false){
+  function drawReviews(shift=0,manual=false){
     if(disposed)return
     if(timer!==undefined){clearTimeout(timer);timer=undefined}
     progress.hidden=motionOff.matches
+    box.setAttribute('aria-live',manual?'polite':'off')
     if(motionOff.matches){
       box.innerHTML=reviews.map(quote).join('')
       return
     }
     const running=visible&&!document.hidden
-    if(advance===true&&running){
-      const outgoing=box.firstElementChild
+    if(shift){
+      sharedChoice.review=(sharedChoice.review+shift+reviews.length)%reviews.length
+      // Keep only the latest pair if another click interrupts a slide.
+      const outgoing=box.lastElementChild
+      if(box.firstElementChild!==outgoing)box.firstElementChild.remove()
+      box.classList.toggle('review-back',shift<0)
+      box.classList.toggle('review-manual',manual)
       outgoing.setAttribute('aria-hidden','true')
       outgoing.classList.remove('review-enter')
       outgoing.classList.add('review-exit')
       outgoing.addEventListener('animationend',()=>outgoing.remove(),{once:true})
-      sharedChoice.review=(sharedChoice.review+1)%reviews.length
       box.insertAdjacentHTML('beforeend',quote(reviews[sharedChoice.review]))
       box.lastElementChild.classList.add('review-enter')
     }else box.innerHTML=quote(reviews[sharedChoice.review])
-    const current=sharedChoice.review
-    progress.innerHTML=reviews.map((_,i)=>`<i class="${i<current?'read':i===current&&running?'reading':''}" style="--cycle:${cycle}ms"></i>`).join('')
-    if(running)timer=setTimeout(()=>drawReviews(true),cycle)
+    buttons.forEach((button,i)=>{
+      const current=i===sharedChoice.review
+      button.setAttribute('aria-current',String(current))
+      // Restart the clock without replacing the focused button.
+      button.innerHTML=current&&running?`<i class="reading" style="--cycle:${cycle}ms"></i>`:'<i></i>'
+    })
+    if(running)timer=setTimeout(()=>drawReviews(1),cycle)
   }
+  progress.onclick=e=>{
+    const button=e.target.closest('button')
+    if(!button)return
+    const {shift,review}=button.dataset
+    drawReviews(shift?Number(shift):Number(review)-sharedChoice.review,true)
+  }
+  progress.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return
+    e.preventDefault()
+    drawReviews(e.key==='ArrowLeft'?-1:1,true)
+    if(e.target.hasAttribute('data-review'))buttons[sharedChoice.review].focus({preventScroll:true})
+  }
+  let start
+  box.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+  box.ontouchcancel=()=>{start=null}
+  box.ontouchend=e=>{
+    if(!start)return
+    const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY
+    start=null
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)drawReviews(Math.sign(dx),true)
+  }
+  const refresh=()=>drawReviews()
   if(!visible){
     observer=new IntersectionObserver(([entry])=>{
       const next=entry.intersectionRatio>=.3
@@ -5821,14 +5876,14 @@ function wireSections(){
     },{threshold:.3})
     observer.observe($('#reviews'))
   }
-  document.addEventListener('visibilitychange',drawReviews)
-  motionOff.addEventListener?.('change',drawReviews)
+  document.addEventListener('visibilitychange',refresh)
+  motionOff.addEventListener?.('change',refresh)
   cleanups.push(()=>{
     disposed=true
     if(timer!==undefined)clearTimeout(timer)
     observer?.disconnect()
-    document.removeEventListener('visibilitychange',drawReviews)
-    motionOff.removeEventListener?.('change',drawReviews)
+    document.removeEventListener('visibilitychange',refresh)
+    motionOff.removeEventListener?.('change',refresh)
   })
   drawReviews()
 }
