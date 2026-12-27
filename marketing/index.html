@@ -316,6 +316,25 @@ svg{display:block;flex-shrink:0}
   .clip-highlight{left:-9px;right:-6px}
 }
 
+/* The feature bar sits below the intro, then docks under the main header. */
+.intro .hero-body,.tour .chapter>.grid-section{
+  --panel-height:calc(100svh - var(--nav) - var(--bar));
+  min-height:var(--panel-height);
+}
+@media(min-width:881px){
+  .intro .hero-body,.tour .chapter>.grid-section{padding-block:32px}
+  .intro .demo-stage,.tour .demo-stage{justify-self:center}
+  .intro .demo-stage{max-width:max(530px,calc((var(--panel-height) - 64px) * 680 / 506))}
+  .tour .demo-stage{max-width:max(490px,calc((var(--panel-height) - 65px) * 680 / 460))}
+}
+@media(max-width:880px){
+  .intro .hero-body,.tour .chapter>.grid-section{justify-content:center}
+  .tour .chapter>.grid-section{padding-block:30px 40px}
+}
+@media(max-width:600px){
+  .intro .hero-body{padding-block:25px 40px}
+}
+
 /* Sales communication report, inside the 1.4 client frame. */
 .sa-report{height:calc(100% - 40px);position:relative;padding:17px;background:#f5f8fd;display:flex;flex-direction:column;overflow:hidden}
 .sa-report strong,.sa-stats strong{font-variant-numeric:tabular-nums;font-weight:620;color:#213350}
@@ -5596,12 +5615,123 @@ function wireSections(){
   drawReviews()
 }
 
+// One swipe advances one feature. The release notes and shared sections scroll normally.
+function mountTourScroll(){
+  let frame=null, landing=0, touch=null, direction=0, lastWheel=-Infinity, distance=0, consumed=false
+
+  function cancel(){
+    if(frame!==null)cancelAnimationFrame(frame)
+    frame=null
+    touch=null
+    direction=distance=0
+    consumed=false
+  }
+  function destination(sign){
+    const y=scrollY, header=$('#top').offsetHeight, bars=header+$('.jump').offsetHeight
+    const exit=$('.release-zone').getBoundingClientRect().top+y-header
+    if(y>exit+3||y< -3)return null
+    const panels=$$('.intro,.tour>.chapter').map((panel,i)=>{
+      const rect=panel.getBoundingClientRect()
+      const start=i===0?0:y+rect.top-bars
+      const bottom=y+rect.bottom-innerHeight
+      // At high zoom or on short screens, leave the inside of a tall chapter scrollable.
+      return {start,end:bottom>start+24?bottom:start}
+    })
+    if(sign>0){
+      for(const panel of panels){
+        if(y<panel.start-3)return panel.start
+        if(y<panel.end-24)return null
+      }
+      return y<exit-3?exit:null
+    }
+    for(const panel of panels.reverse()){
+      if(y>panel.end+3)return panel.end
+      if(y>panel.start+24)return null
+    }
+    return null
+  }
+  function glide(top){
+    landing=top
+    const from=scrollY, delta=top-from, start=performance.now()
+    const duration=Math.min(820,500+Math.abs(delta)*.42)
+    const lift=top>0?Math.sign(delta)*Math.min(4,Math.abs(delta)*.008):0
+    function step(now){
+      const t=Math.min(1,Math.max(0,(now-start)/duration))
+      const u=Math.min(1,t/.8)
+      const travel=1-(1-u)**3*(1+3*u)
+      const settle=t<=.8?1:(1+Math.cos((t-.8)*5*Math.PI))/2
+      window.scrollTo({top:from+(delta+lift*settle)*travel,behavior:'instant'})
+      frame=t<1?requestAnimationFrame(step):null
+    }
+    frame=requestAnimationFrame(step)
+  }
+  function nativeScroll(target,sign){
+    if(motionOff.matches||window.visualViewport?.scale>1||$('#top').classList.contains('open-menu'))return true
+    if(target.closest?.('textarea,select,input,[contenteditable="true"],.an-detail-scroll'))return true
+    const stage=target.closest?.('.demo-stage')
+    if(stage){
+      for(let el=target;el&&el!==stage;el=el.parentElement){
+        if(el.scrollHeight<=el.clientHeight+1||!/(auto|scroll)/.test(getComputedStyle(el).overflowY))continue
+        if(sign>0?el.scrollHeight-el.clientHeight-el.scrollTop>1:el.scrollTop>1)return true
+      }
+    }
+    return false
+  }
+  function wheel(e){
+    if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
+       Math.abs(e.deltaY)<=Math.abs(e.deltaX))return
+    const sign=Math.sign(e.deltaY), now=performance.now()
+    const fresh=now-lastWheel>160||sign!==direction
+    lastWheel=now
+    // Discard the inertia of this gesture, including events arriving after the glide.
+    if(fresh){consumed=false;distance=0}
+    if(consumed){e.preventDefault();return}
+    if(nativeScroll(e.target,sign))return
+    if(frame!==null){
+      if(sign===direction&&Math.abs(scrollY-landing)>12){consumed=true;e.preventDefault();return}
+      // A new swipe during the final few pixels should advance from the landing point.
+      if(Math.abs(scrollY-landing)<=12)window.scrollTo({top:landing,behavior:'instant'})
+      cancel()
+    }
+    direction=sign
+    const top=destination(sign)
+    if(top===null)return
+    e.preventDefault()
+    distance+=Math.abs(e.deltaY)*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
+    if(distance>=16){consumed=true;glide(top)}
+  }
+  function touchStart(e){
+    cancel()
+    if(e.touches.length!==1)return
+    const {clientX:x,clientY:y}=e.touches[0]
+    touch={x,y}
+  }
+  function touchMove(e){
+    if(!touch||!e.cancelable||e.defaultPrevented||e.touches.length!==1)return
+    if(touch.moved){e.preventDefault();return}
+    const dx=touch.x-e.touches[0].clientX, dy=touch.y-e.touches[0].clientY
+    if(Math.abs(dx)>=Math.abs(dy)||nativeScroll(e.target,Math.sign(dy))){touch=null;return}
+    const top=destination(Math.sign(dy))
+    if(top===null){touch=null;return}
+    e.preventDefault()
+    if(Math.abs(dy)>=26){touch.moved=true;glide(top)}
+  }
+  window.addEventListener('wheel',wheel,{passive:false})
+  window.addEventListener('touchstart',touchStart,{passive:true})
+  window.addEventListener('touchmove',touchMove,{passive:false})
+  window.addEventListener('pointerdown',cancel,{passive:true})
+  window.addEventListener('resize',cancel)
+  window.addEventListener('keydown',cancel)
+  motionOff.addEventListener?.('change',cancel)
+  return {cancel}
+}
+
 // Adjust the common timeline, progress lines and CSS motion together.
 const demoSpeed=1.3 * 0.85
 const products={
   SCRM:[
     {id:'overview',label:'SCRM 简介',glyph:'panels-top-left',title:'George Group',line:'一站式营销工具',tone:'#2768ef',
-     desc:'在 SCRM 里管理 WhatsApp 会话。AI 接待海外客户、梳理需求，PM 接手跟进，团队成员随时掌握项目进展。',
+     desc:'在 SCRM 里管理多个 WhatsApp 账号<br>AI 自动接待海外客户、挖掘需求、分配线索<br>PM 接手客户后，团队成员随时掌握沟通进展',
      hint:'跟着客户的回复，查看 AI 如何收集项目阶段、图纸等六要素并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
      points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端同步查看，仅占用 WhatsApp 一个官方席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
@@ -5890,6 +6020,7 @@ function scrollSpy(){
   $('#top').classList.toggle('elevated',scrollY>12)
 }
 function navigate(id,instant=false,write=true){
+  tourScroll.cancel()
   closeMenu()
   if(id==='download'&&product!=='SCRM'){
     product='SCRM'
@@ -5907,7 +6038,7 @@ function navigate(id,instant=false,write=true){
     if(location.hash!==loc)history.pushState(null,'',loc)
   }
   const gap=$('#top').offsetHeight+(el.closest('.tour')?$('.jump').offsetHeight:0)+(name==='updates'&&innerWidth<=880?22:0)
-  const dest=name===current()[0].id?0:Math.max(0,scrollY+el.getBoundingClientRect().top-gap+1)
+  const dest=name===current()[0].id?0:Math.max(0,scrollY+el.getBoundingClientRect().top-gap)
   window.scrollTo({top:dest,behavior:instant||motionOff.matches?'instant':'smooth'})
 }
 function closeMenu(){
@@ -5980,6 +6111,7 @@ document.addEventListener('visibilitychange',()=>instances.forEach(p=>document.h
 window.addEventListener('scroll',()=>{if(!navigationLock){navigationLock=true;requestAnimationFrame(()=>{scrollSpy();navigationLock=false})}},{passive:true})
 window.addEventListener('popstate',route)
 if('scrollRestoration'in history)history.scrollRestoration='manual'
+const tourScroll=mountTourScroll()
 route()
 
 
