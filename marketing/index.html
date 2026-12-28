@@ -1049,12 +1049,7 @@ svg{display:block;flex-shrink:0}
 .cr-app .cf-return p{background:white;text-align:center;line-height:20px;padding:7px;font-size:13px;overflow-wrap:anywhere;max-height:48px;overflow:auto}
 .cf-tabs{display:flex;gap:9px;padding-top:17px}
 .cf-tabs button{flex:1}
-.cf-needs,.cf-board,.cf-draw,.cf-archive{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}
-.cf-needs>div{background:#f7faff;border:1px solid #e2eaf9;border-radius:12px;padding:12px 15px;height:97px}
-.cf-needs>div:last-child{background:#f9f6ff;border-color:#e9e0fb}
-.cf-needs b{margin-left:9px;vertical-align:12px;font-size:16px}
-.cr-app .cf-needs small{float:right;line-height:36px}
-.cr-app .cf-needs p{margin-top:7px;color:#526887}
+.cf-board,.cf-draw,.cf-archive{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}
 .cf-people>div{display:grid;grid-template-columns:1.1fr 1fr 1fr 110px;height:56px;align-items:center;border-bottom:1px solid #e6ecf5}
 .cf-people select{width:120px;color:inherit;border:1px solid #d4e1f1;border-radius:8px;font:inherit;padding:6px;background:white;cursor:pointer}
 .cr-app .cf-people button{font-size:13px;justify-content:center;padding:7px}
@@ -1154,14 +1149,9 @@ svg{display:block;flex-shrink:0}
   background:linear-gradient(#e7effc 1px,transparent 1px),linear-gradient(90deg,#e7effc 1px,transparent 1px),#f7faff;background-size:16px 16px}
 .cr-app .cf-preview .cf-plan{filter:drop-shadow(0 4px 5px #25396c19)}
 .cf-access>svg{width:30px;height:28px;color:#6f9af1}
-.cr-app .cf-needs>div{display:grid;align-items:center;gap:4px 11px;grid-template-columns:auto 1fr auto;background:#fff;
-  border-color:#e4e7f1;box-shadow:0 3px 8px #303e6608}
-.cr-app .cf-needs>div:last-child{background:linear-gradient(128deg,#faf8ff,#f3efff)}
-.cr-app .cf-needs b{margin:0}
-.cr-app .cf-needs p{grid-column:1/-1;margin:0;font-size:14px}
-.cf-needs>div:nth-child(1) .gx-pic,.cf-people>div:nth-child(1) .gx-pic{color:#2969e8;background:#ebf2ff}
-.cf-needs>div:nth-child(2) .gx-pic,.cf-people>div:nth-child(2) .gx-pic{color:#b27214;background:#fff3dd}
-.cf-needs>div:nth-child(3) .gx-pic,.cf-people>div:nth-child(3) .gx-pic{color:#118974;background:#e5f9f4}
+.cf-people>div:nth-child(1) .gx-pic{color:#2969e8;background:#ebf2ff}
+.cf-people>div:nth-child(2) .gx-pic{color:#b27214;background:#fff3dd}
+.cf-people>div:nth-child(3) .gx-pic{color:#118974;background:#e5f9f4}
 .cf-people>div:has([aria-pressed=true]){background:linear-gradient(90deg,transparent,#f7f5ff 40%,transparent)}
 .cf-assigned b{display:flex;align-items:center;gap:8px}
 .cr-app .cf-people:not(.cf-assigned)>div{height:67px}
@@ -1220,20 +1210,21 @@ svg{display:block;flex-shrink:0}
     filter:drop-shadow(0 2px 2px #29467250);animation:cf-point .93s var(--wait) cubic-bezier(.21,.7,.24,1) both}
   .cr-arrive .gh-body{animation:cf-surface .4s cubic-bezier(.21,.72,.28,1) both}
   .cr-arrive .cf-file img{animation:cf-photo 4.4s ease-out both}
-  .cr-arrive :is(.cf-needs,.cf-people,.cf-board,.cf-archive,.gx-receipt)>*,
+  .cr-arrive :is(.cf-people,.cf-board,.cf-archive,.gx-receipt)>*,
   .cf-people:not(.cf-assigned) select,.cf-frow,.gx-list>div:not(:first-child),.cf-track aside,.cf-track>div:first-of-type,
   .cf-access>div:last-child,.cf-preview .cf-plan,.cf-return section,.cf-judge input,.gh-sub strong,.cr-quote .gx-bottom b{
     animation:cf-surface .45s cubic-bezier(.15,.8,.26,1) both}
-  .cr-arrive :is(.cf-needs,.cf-people,.cf-board,.cf-archive,.gx-receipt)>:nth-child(2),.cf-frow:nth-child(3),.gx-list>div:nth-child(3){animation-delay:.12s}
-  .cr-arrive :is(.cf-needs,.cf-people,.cf-board,.cf-archive,.gx-receipt)>:nth-child(3),.cf-frow:nth-child(4),.cf-track aside{animation-delay:.23s}
-  .cr-arrive :is(.cf-needs,.cf-people)>:nth-child(4),.cf-access>div:last-child,.gh-sub strong{animation-delay:.34s}
+  .cr-arrive :is(.cf-people,.cf-board,.cf-archive,.gx-receipt)>:nth-child(2),.cf-frow:nth-child(3),.gx-list>div:nth-child(3){animation-delay:.12s}
+  .cr-arrive :is(.cf-people,.cf-board,.cf-archive,.gx-receipt)>:nth-child(3),.cf-frow:nth-child(4),.cf-track aside{animation-delay:.23s}
+  .cr-arrive .cf-people>:nth-child(4),.cf-access>div:last-child,.gh-sub strong{animation-delay:.34s}
   .cf-clock circle:last-child{animation:cf-meter 1.1s .15s cubic-bezier(.2,.64,.28,1) both}
   .cf-access>svg{animation:cf-share .72s ease-out both}
   .cf-draw button[aria-pressed=true],.gx-choose button:not(:disabled)[aria-pressed=true]{animation:cf-select .45s ease-out}
   .cr-timed .cf-judge.cf-feedback input:not(:focus){animation:cf-type 1.2s .12s steps(20) both}
   .cf-track>div:first-of-type i,.cr-arrive .cf-attn{animation:cf-alert 1.35s .35s ease-out 2}
+  /* Let incoming rows fade in even when the demo clock is paused at a frame boundary. */
   .demo-stage:not(.is-playing) .cr-target:before,.demo-stage:not(.is-playing) .cr-target:after,
-  .demo-stage:not(.is-playing) .cr-app .cr-timed *{animation-play-state:paused}
+  .demo-stage:not(.is-playing) .cr-app .cr-timed :is(.cf-file img,.cf-clock circle,.cf-attn,.cf-track i,.cf-judge input){animation-play-state:paused}
 }
 @keyframes cf-photo{from{transform:scale(1.08)}}
 @keyframes cf-share{from{opacity:0;transform:translateX(-16px)}}
@@ -1989,36 +1980,29 @@ svg{display:block;flex-shrink:0}
 .jr-note:hover{transform:translateY(-2px);border-color:#bcd2ff}
 @keyframes jr-up{from{opacity:.2;transform:translateY(6px)}}
 
-/* The CRM window keeps the same hotel project in view across five handoffs. */
+/* The CRM window keeps the same hotel project in view across four chapters. */
 .jr-crm .jr-steps button{font-size:14px;gap:5px;white-space:nowrap}
 .jr-crm .jr-content{grid-template-columns:1fr 1.04fr}
 .jr-crm .jr-visual{position:relative;display:grid;place-items:center;overflow:hidden;padding:0;background:linear-gradient(135deg,#edf4ff,#fafcff)}
 .jr-crm .jr-visual>img{width:100%;height:100%;object-fit:cover;position:absolute}
 .jr-crm .jr-caption{display:flex;align-items:center;gap:6px;position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:8px;background:#fffffff2;color:#284267;font-size:13px;box-shadow:0 2px 12px #24365420}
 .jr-crm .jr-metrics{display:flex;flex-direction:column;background:linear-gradient(140deg,#fff,#f9fbff);padding-bottom:9px}
-.jr-metrics>b,.jr-metrics .jr-line b,.jr-branches>b,.jr-legend,.jr-legend span{display:flex;align-items:center;gap:7px}
+.jr-metrics>b,.jr-metrics .jr-line b,.jr-legend,.jr-legend span{display:flex;align-items:center;gap:7px}
 .jr-metrics>b{font-size:16px;font-weight:600;color:#225bb4;padding-bottom:9px}
 .jr-metrics .jr-line{flex:1;color:#60718b;border-top:1px solid var(--jr-border);font-size:14px}
 .jr-metrics .ok b{color:#0a816c}
 .jr-metrics .warn b{color:#b65b13}
-.jr-branches{width:264px}
-.jr-branches>b,.jr-branches span{background:#fff;border-radius:11px;border:1px solid #dce7fa;box-shadow:0 4px 10px #30477f0a;color:#2e549b}
-.jr-branches>b{padding:8px 14px;width:fit-content;margin:auto;font-weight:580}
-.jr-branches>svg{width:100%;height:36px}
-.jr-branches>div{display:grid;grid-template-columns:repeat(4,1fr)}
-.jr-branches span{width:56px;justify-self:center;display:grid;justify-items:center;font-size:13px;padding:9px 0 6px;gap:4px}
-.jr-branches span:last-child{color:#7352c8;border-color:#e3defa}
 .jr-days{position:relative;text-align:center}
 .jr-days svg{width:220px;height:120px;stroke:#6395ef;stroke-width:10;stroke-linecap:round}
 .jr-days path:nth-last-child(-n+2){stroke:#ec933f}
 .jr-days b{position:absolute;inset:50px 0 auto;color:#183861;font-size:42px;font-weight:620;letter-spacing:-.03em}
 .jr-days em{font-size:19px;font-style:normal}
 .jr-crm :is(.jr-days,.jr-amount) small{font-size:14px;color:#476186}
-.jr-crm .jr-art-3{background:radial-gradient(#d9e5f9 1px,transparent 1px) 0 0/13px 13px,#f5f9ff}
+.jr-crm .jr-art-artwork{background:radial-gradient(#d9e5f9 1px,transparent 1px) 0 0/13px 13px,#f5f9ff}
 .jr-plan{position:relative;width:224px;margin-bottom:23px}
 .jr-plan .cf-plan{width:100%;height:auto}
 .jr-plan i{position:absolute;inset:30% 34% 23%;border:2px dashed #d57824;border-radius:8px;background:#ffab431c}
-.jr-crm .jr-art-4{background:linear-gradient(135deg,#edf9f7,#fafefd);border-color:#daeceb}
+.jr-crm .jr-art-quote{background:linear-gradient(135deg,#edf9f7,#fafefd);border-color:#daeceb}
 .jr-amount{width:80%}
 .jr-amount b{display:block;margin:3px 0 16px;letter-spacing:-.035em;color:#12665d;font-size:38px;font-weight:620}
 .jr-split{height:10px;background:#efaa51;border-radius:7px;overflow:hidden}
@@ -2029,15 +2013,12 @@ svg{display:block;flex-shrink:0}
 
 @media(prefers-reduced-motion:no-preference){
   .jr-crm .jr-content>div{animation:jr-up calc(.42s / var(--demo-speed,1)) ease-out both}
-  .jr-metrics .jr-line,.jr-branches span{animation:jr-up .42s calc((.18s + var(--order) * .25s) / var(--demo-speed,1)) ease-out both}
-  .jr-branches span{animation-delay:calc((.48s + var(--order) * .18s) / var(--demo-speed,1))}
-  .jr-branches path[pathLength]{stroke-dasharray:1;animation:jr-branch .55s .12s ease-out both}
+  .jr-metrics .jr-line{animation:jr-up .42s calc((.18s + var(--order) * .25s) / var(--demo-speed,1)) ease-out both}
   .jr-days path{animation:jr-tick .25s calc((.14s + var(--order) * .096s) / var(--demo-speed,1)) ease-in-out both}
   .jr-plan i{animation:jr-mark .54s .65s ease-out both}
   .jr-split{transform-origin:left;animation:jr-amount .96s .22s cubic-bezier(.2,.7,.3,1) both}
   .jr-crm.jr-hold :is(.jr-content,.jr-note) *{animation-play-state:paused}
 }
-@keyframes jr-branch{from{stroke-dashoffset:1}}
 @keyframes jr-tick{from{opacity:.14}}
 @keyframes jr-mark{from{opacity:0;transform:scale(1.34)}}
 @keyframes jr-amount{from{transform:scaleX(0)}}
@@ -4112,7 +4093,7 @@ function mountCRM(host, scene, options = {}) {
   host.replaceChildren(root)
 
   const paths = {
-    'crm-project':['项目管理','项目档案'],pipeline:['项目管理','分配商机'],progress:['项目管理','商机进度'],
+    'crm-project':['项目管理','项目档案'],progress:['项目管理','项目看板'],
     artwork:['设计定稿','图纸审核'],quote:['客户报价总览','报价清单']
   }
   const money = n => '$' + n.toLocaleString('en-US')
@@ -4150,6 +4131,7 @@ function mountCRM(host, scene, options = {}) {
   const brief='迪拜酒店项目'
   const files=names.map(name=>name+'平面图.png')
   function project(){
+    if(s.step===3)return assignment()
     const team=s.team
     if(!s.step)return frame(top(brief,'Alex M.　 /　 Dune Hospitality　 /　 阿联酋 · 迪拜',badge('项目经理 · 陈悦')),
       `<div class="cf-file"><figure><img src="${photos.hotel}" alt="酒店客房示例"><figcaption>${icon('map-pin',14)} 迪拜 · 酒店项目</figcaption></figure><div><h3>120 间客房及酒店大堂</h3><p>客户需要客房家具、卫浴和大堂灯饰，同时希望团队提供整体设计方案。</p>
@@ -4169,14 +4151,11 @@ function mountCRM(host, scene, options = {}) {
       `<div class="cf-tabs">${[0,1,2].map(k=>pick('team-'+k,demoTeams[k][0]+' · '+crmOwner(k),k===team)).join('')}</div>
       <div class="cf-access"><div><small>方案经理 · ${crmOwner(team)}</small><b>${tasks[team][0]}商机 · BU-0${team+1}</b><p>商机详情  /  项目档案</p></div>${icon('arrow-right',20)}
       <div><b>${icon('folder-open',18)}${brief}</b><p>客户　Alex M.　 ·　 预算 $220,000</p><small>3 个项目空间　 /　 3 份客户图纸</small></div></div>`,
-      crmOwner(team)+' 可通过商机详情或关联报价待办查阅同一份档案。',restart())
+      crmOwner(team)+' 可通过商机详情或关联报价待办查阅同一份档案。',go(3,'分配待办'))
   }
-  function pipeline(){
-    const assigned=s.step===2
-    if(!s.step)return frame(top('客户需要哪些支持？','迪拜酒店项目　 /　 陈悦发起',badge('3 个品类 · 1 项设计')),
-      `<div class="cf-needs">${tasks.map(([name,type,glyph],i)=>`<div>${tile(glyph,name)}<small>${type}商机</small><p>${['客房家具、大堂休闲椅','大堂吊灯与灯光搭配','120 间客房的卫浴套装','客房及大堂的布局与软装'][i]}</p></div>`).join('')}</div>`,
-      '产品商机按品类分配，设计服务另行分配。',go(1,'分配产品商机'))
-    const design=s.productDone
+  function assignment(){
+    const assigned=s.allocation==='done'
+    const design=s.allocation==='design'
     const rows=tasks.map(([name,type,glyph,options],i)=>{
       if(!assigned && design!==(i===3))return ''
       const role=i===3?'设计师主管':'方案经理'
@@ -4266,13 +4245,17 @@ function mountCRM(host, scene, options = {}) {
   }
   function render(target,duration){
     const control=main.contains(document.activeElement)?document.activeElement.dataset.cr:null
-    const crumbs=scene==='crm-project'&&s.step===2?['商机详情','项目档案']:scene==='progress'&&s.step===2?['待办中心','产品报价']:scene==='quote'&&s.step===2?['客户报价总览','确认结果']:scene==='artwork'&&s.synced?['项目管理','项目档案']:paths[scene]
+    const crumbs=scene==='crm-project'&&s.step===2?['商机详情','项目档案']:
+      scene==='crm-project'&&s.step===3?['项目管理',s.allocation==='done'?'待办提醒':'分配商机']:
+      scene==='progress'&&s.step===2?['待办中心','产品报价']:
+      scene==='quote'&&s.step===2?['客户报价总览','确认结果']:
+      scene==='artwork'&&s.synced?['项目管理','项目档案']:paths[scene]
     root.querySelector('.cr-divider + span').textContent=crumbs[0]
     root.querySelector('.cr-bar b').textContent=crumbs[1]
-    const page=[s.step,s.file,s.resubmitted,s.productDone,s.synced].join(':')
+    const page=[s.step,s.file,s.resubmitted,s.allocation,s.synced].join(':')
     const changing=page!==previousPage
     previousPage=page
-    main.innerHTML=({'crm-project':project,pipeline,progress,artwork,quote})[scene]()
+    main.innerHTML=({'crm-project':project,progress,artwork,quote})[scene]()
     if(changing)main.firstElementChild?.classList.add('cr-arrive')
     if(duration)main.firstElementChild?.classList.add('cr-timed')
     if(target){
@@ -4285,7 +4268,7 @@ function mountCRM(host, scene, options = {}) {
     if(control)find('[data-cr="'+control+'"]')?.focus({preventScroll:true})
   }
   const sequence={
-    'crm-project':['brief','spaces','share'],pipeline:['scope','owner','assign'],
+    'crm-project':['brief','spaces','share','assign'],
     progress:['board','stuck','urge'],artwork:['review','revise','archive'],quote:['space','choose','confirm']
   }[scene]
   // A point on the left can cover several actions in the same client window.
@@ -4297,14 +4280,11 @@ function mountCRM(host, scene, options = {}) {
       ['spaces',2600,{file:2},'closefile'],
       ['spaces',1450,{file:null},'goto-2'],
       ['share',2200,{team:0},'team-2'],
-      ['share',2600,{team:2}]
-    ],
-    pipeline:[
-      ['scope',3600,{},'goto-1'],
-      ['owner',3000,{productDone:false},'products'],
-      ['owner',3150,{productDone:true},'allocate'],
-      ['assign',2250,{person:0,productDone:true},'person-3'],
-      ['assign',2850,{person:3}]
+      ['share',2600,{team:2},'goto-3'],
+      ['assign',2400,{},'products'],
+      ['assign',2250,{allocation:'design'},'allocate'],
+      ['assign',2050,{allocation:'done',person:0},'person-3'],
+      ['assign',2550,{allocation:'done',person:3}]
     ],
     progress:[
       ['board',3750,{},'goto-1'],
@@ -4356,8 +4336,8 @@ function mountCRM(host, scene, options = {}) {
       s.synced=index===2
     }
     if(scene==='progress')s.reminded=index===2
-    if(scene==='pipeline'){
-      s.productDone=index===2
+    if(scene==='crm-project'){
+      s.allocation='products'
       s.owners=crmCast.slice()
       s.person=0
     }
@@ -4370,8 +4350,8 @@ function mountCRM(host, scene, options = {}) {
     for(let i=start;i<end;i++)crmCast[i]=s.owners[i]
     window.dispatchEvent(new Event('crm-demo-assigned'))
   }
-  const refreshNames=()=>{if(!destroyed&&['progress','crm-project'].includes(scene))render()}
-  window.addEventListener('crm-demo-assigned',refreshNames)
+  const refreshNames=()=>{if(!destroyed)render()}
+  if(scene==='progress')window.addEventListener('crm-demo-assigned',refreshNames)
 
   const startOf = key => steps.findIndex(([name]) => name === key)
   function select(key) {
@@ -4442,7 +4422,7 @@ function mountCRM(host, scene, options = {}) {
     if (destroyed) return
     pause()
     s={step:0,space:scene==='quote'?2:0,selected:[false,false],confirmed:[false,false],owners:crmCast.slice(),reminded:false,
-       team:0,person:0,due:new Date(Date.now()+14*86400000).toISOString().slice(0,10),productDone:false,pending:[true,true,true],decided:[true,true,true],versions:[1,1,1],oldReasons:[],synced:false,drawing:2,reject:[false,false,true],reasons:reasons.slice(),resubmitted:false}
+       team:0,person:0,due:new Date(Date.now()+14*86400000).toISOString().slice(0,10),allocation:'products',pending:[true,true,true],decided:[true,true,true],versions:[1,1,1],oldReasons:[],synced:false,drawing:2,reject:[false,false,true],reasons:reasons.slice(),resubmitted:false}
     cursor=-1
     finished=manualFrame=false
     render()
@@ -4466,8 +4446,8 @@ function mountCRM(host, scene, options = {}) {
     if(kind==='closefile')s.file=null
     if(kind==='space'&&scene==='quote')s.space=+value
     if(kind==='team')s.team=+value
-    if(kind==='products'){allocate(0,3);s.productDone=true}
-    if(kind==='allocate'&&s.productDone){allocate(3,4);s.step=2}
+    if(kind==='products'){allocate(0,3);s.allocation='design'}
+    if(kind==='allocate'&&s.allocation==='design'){allocate(3,4);s.allocation='done'}
     if(kind==='person')s.person=+value
     if(kind==='remind')s.reminded=true
     if(kind==='draw'||kind==='version')s.drawing=+value
@@ -5762,8 +5742,7 @@ function mountJourney(host,scene,options={}){
     ['已关联 CRM 商机','一键生成 PI 和下单表'],
     ['自定义产品库','按需维护产品规格、色卡和供应商']
   ]:[
-    ['同一份档案，团队共享','方案经理接手后，直接查看图纸和需求'],
-    ['产品和设计已分别分配','方案经理和设计师主管分别收到报价待办'],
+    ['同一份档案，团队共享','分配商机后，企微提醒负责人查看待办'],
     ['卫浴已洽谈 12 天','在对应待办里提醒负责人，保留催办记录'],
     ['本轮只需修改大堂图','另外两张图已通过，无需重复审核'],
     ['家具已确认，灯饰继续谈','一个链接看清各空间的商品和金额']
@@ -5781,27 +5760,19 @@ function mountJourney(host,scene,options={}){
   const buttons=root.querySelectorAll('[data-step]')
   const line=(label,value)=>`<div class="jr-line"><span>${label}</span><b>${value}</b></div>`
   function illustration(i){
-    switch(i){
-      case 0:
+    switch(features[i].id){
+      case 'crm-project':
         return `<img src="${photos.hotel}" alt="酒店标准间示例"><span class="jr-caption">${icon('bed-double',16)}酒店客房示意</span>`
-      case 1:
-        return `<div class="jr-branches">
-          <b>${avatar('女',26)}项目经理 · 陈悦</b>
-          <svg viewBox="0 0 264 36" aria-hidden="true" fill="none" stroke="#96b8fa" stroke-width="1.5">
-            <path d="M132 0v16"/>${[33,99,165,231].map(x=>`<path pathLength="1" d="M132 16H${x+(x<132?7:-7)}Q${x} 16 ${x} 23V36"/>`).join('')}
-          </svg>
-          <div>${demoTeams.map(([name,,glyph],j)=>`<span style="--order:${j}">${icon(glyph,21)}${j===3?'设计':name}</span>`).join('')}</div>
-        </div>`
-      case 2:
+      case 'progress':
         // One tick per day. The last two days exceed the 10-day threshold.
         return `<div class="jr-days">
           <svg viewBox="0 0 220 120" aria-hidden="true">${Array.from({length:12},(_,day)=>
             `<path d="M110 11v15" transform="rotate(${day*15-82.5} 110 110)" style="--order:${day}"/>`).join('')}</svg>
           <b>12 <em>天</em></b><small>卫浴停留在「洽谈中」</small>
         </div>`
-      case 3:
+      case 'artwork':
         return `<div class="jr-plan">${crmPlan(2)}<i aria-hidden="true"></i></div><span class="jr-caption">大堂平面图 · V1</span>`
-      case 4:
+      case 'quote':
         return `<div class="jr-amount">
           <small>家具与灯饰报价合计 · 3 个空间</small>
           <b>$156,000</b>
@@ -5812,16 +5783,15 @@ function mountJourney(host,scene,options={}){
   }
   function sales(i){
     const [title,...rows]=[
-      ['项目档案',['客户','Alex M.'],['采购预算','$220,000'],['团队共享','需求、图纸、预算']],
-      ['待办已分配',...demoTeams.map(([name],j)=>[name,crmOwner(j)+' · 已分配','ok'])],
+      ['项目档案',['客户','Alex M.'],['采购预算','$220,000'],['团队共享','需求、图纸、预算'],['报价待办','已分配 4 项','ok']],
       ['各品类进展',['家具','报价中 · 5 天'],['灯饰','报价中 · 3 天'],['卫浴','洽谈中 · 12 天','warn'],['设计服务','交付中']],
       ['逐图审核',['标准间','已通过','ok'],['套房','已通过','ok'],['大堂','退回修改','warn']],
       ['客户确认进度',['家具 · 已确认','$150,000','ok'],['灯饰 · 待确认','$6,000','warn'],['两份报价合计','$156,000']]
     ][i]
-    return `<div class="jr-visual jr-art-${i}">${illustration(i)}</div>
+    return `<div class="jr-visual jr-art-${features[i].id}">${illustration(i)}</div>
       <div class="jr-metrics"><b>${icon(features[i].glyph,18)}${title}</b>
         ${rows.map(([key,value,tone],n)=>`<div style="--order:${n}" class="jr-line ${tone||''}"><span>${key}</span>
-          <b>${value}${tone?icon(tone==='ok'?'check-circle':i===3?'pencil':'clock',15):''}</b></div>`).join('')}
+          <b>${value}${tone?icon(tone==='ok'?'check-circle':features[i].id==='artwork'?'pencil':'clock',15):''}</b></div>`).join('')}
       </div>`
   }
   function estimate(i){
@@ -5868,7 +5838,7 @@ function mountJourney(host,scene,options={}){
     until=performance.now()+left
     timer=setTimeout(()=>{
       if(!playing||dead)return
-      if(index===steps.length-1){playing=false;finished=true;options.onFinish?.();return}
+      if(index===features.length-1){playing=false;finished=true;options.onFinish?.();return}
       show(index+1);schedule()
     },left)
   }
@@ -5893,14 +5863,10 @@ function mountJourney(host,scene,options={}){
     pause();finished=false;show(i)
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>{options.onManual?.();jump(features[i].id)})
-  const updateCast=()=>{if(index===1)content.innerHTML=sales(index)}
-  const events=quote?null:globalThis.window
-  events?.addEventListener('crm-demo-assigned',updateCast)
   note.onclick=()=>options.onNav?.(features[index].id)
   reset()
   return {jump,pause,play,reset,destroy(){
     dead=true;pause();progress?.cancel()
-    events?.removeEventListener('crm-demo-assigned',updateCast)
     root.remove()
   }}
 }
@@ -6366,13 +6332,11 @@ const products={
     {id:'crm-intro',label:'CRM 简介',glyph:'users-round',title:'George Group',line:'客户与项目管理',tone:'#2768ef',
      desc:'客户需求和图纸，团队在项目档案里就能查。<br>各品类谁负责、进展如何，一张看板看清。<br>项目经理逐张审图，客户按品类确认报价。',
      hint:'走进迪拜酒店项目，看看四个团队如何协作。'},
-    {id:'crm-project',label:'项目档案',glyph:'folder-open',title:'客户需求',line:'一次整理，团队共享',
-     points:[['brief','contact-round','客户需求和预算，接手时有据可查'],['spaces','panels-top-left','项目空间、图纸和采购品类集中查阅'],['share','users-round','方案经理从商机就能查看项目档案']],
-     tone:'#2866ea',hint:'查看项目空间和采购品类，在项目附件中按文件名预览图纸。'},
-    {id:'pipeline',label:'多团队协作',glyph:'git-fork',title:'一个项目',line:'四个团队同时推进',
-     points:[['scope','layers','一个项目，产品和设计可以并行'],['owner','users-round','按品类选方案经理，设计服务另行分配'],['assign','bell','分配后生成报价待办，企微提醒负责人']],
-     tone:'#7548db',hint:'先分配产品商机，再单独分配设计服务，查看每位负责人的待办与提醒。'},
-    {id:'progress',label:'进度看板',glyph:'columns-3',title:'项目进展',line:'不用挨个问',
+    {id:'crm-project',label:'团队协作',glyph:'users-round',title:'客户需求',line:'一次整理，团队共享',
+     points:[['brief','contact-round','客户需求和预算，接手时有据可查'],['spaces','panels-top-left','项目空间、图纸和采购品类集中查阅'],
+             ['share','folder-open','方案经理从商机就能查看项目档案'],['assign','bell','分配后生成待办，企微提醒负责人']],
+     tone:'#2866ea',hint:'查看项目需求和图纸，分配产品与设计商机，查看每位负责人的待办和企微提醒。'},
+    {id:'progress',label:'项目看板',glyph:'columns-3',title:'项目进展',line:'不用挨个问',
      points:[['board','columns-3','各品类走到哪一步，一张看板看清'],['stuck','clock','找出在同一阶段停留超过 10 天的商机'],['urge','bell','在待办中心催办，提醒记录可查']],
      tone:'#136da9',hint:'查看卫浴商机的阶段停留时间，在对应待办里催办。'},
     {id:'artwork',label:'设计协同',glyph:'palette',title:'哪张图要改',line:'逐张说清楚',
@@ -6707,12 +6671,13 @@ function route(){
   const target=apps.includes(prod.toUpperCase())?prod.toUpperCase():'SCRM'
   const legacy={chat:'cloud',materials:'pm',sales:'dashboard'}
   const documentLink=target==='PIMS'&&['pi','order','documents'].includes(id)
-  const crmLinks={leads:'pipeline',client:'crm-project',reprice:'quote'}
+  const crmLinks={leads:'crm-project',pipeline:'crm-project',client:'crm-project',reprice:'quote'}
   const dest=documentLink?'smquote':target==='CRM'&&Object.hasOwn(crmLinks,id)?crmLinks[id]:
     target==='SCRM'&&Object.hasOwn(legacy,id)?legacy[id]:id
   switchProduct(target,()=>{
     navigate(dest||(['updates','team','reviews','contact','download'].includes(prod)?prod:'home'),true,false)
     if(documentLink)instances.find(c=>c.name==='smquote')?.jump('detail')
+    if(target==='CRM'&&['pipeline','leads'].includes(id))instances.find(c=>c.name===dest)?.cue('assign')
     scrollSpy()
   })
 }
