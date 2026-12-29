@@ -1,0 +1,1 @@
+var e=`/GOS/v1.4/assets/pdf.worker.min-wgc6bjNh.mjs`;export{e as default};
