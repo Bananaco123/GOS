@@ -426,9 +426,8 @@ svg{display:block;flex-shrink:0}
 .sc-appbar b{color:#29384d}
 .sc-appbar>span{color:#c6ced9}
 .sc-push{flex:1}
-.sc-online,.sc-audit,.sc-x{font-size:12px;color:#586a80}
+.sc-online,.sc-x{font-size:12px;color:#586a80}
 .sc-online i{border-radius:50%;background:#16b68b;height:7px;width:7px;box-shadow:0 0 0 3px #1fd09e17}
-.sc-appbar .sc-audit{margin-left:8px;padding-left:13px;border-left:1px solid var(--br)}
 .sc-x{border-radius:6px;width:24px;height:24px}
 .sc-x:hover{background:#eaf0fc}
 .sc-x svg{width:14px;height:14px}
@@ -456,8 +455,8 @@ svg{display:block;flex-shrink:0}
 .sc-tools{width:39px;border-left:1px solid var(--br);padding:12px 0;gap:9px;background:white}
 .sc-tools button{border-radius:8px;width:29px;height:29px;color:#5f6e86}
 .sc-tools button:is(.selected,:hover){background:#e9f1ff;color:var(--sc)}
-.sc-thread-tabs button,.sc-sources button{font-size:12px;border-radius:6px;color:#606e84;padding:4px 8px;background:#f5f7fa}
-.sc-thread-tabs .selected,.sc-sources .selected{color:#285cd7;background:#e7f0ff}
+.sc-sources button{font-size:12px;border-radius:6px;color:#606e84;padding:4px 8px;background:#f5f7fa}
+.sc-sources .selected{color:#285cd7;background:#e7f0ff}
 .sc-room,.sc-read{flex:1;min-width:0;background:#f2f6fc;display:flex;flex-direction:column;position:relative}
 .sc-room-title{height:55px;padding:0 13px;background:white;flex:none;border-bottom:1px solid var(--br);gap:7px}
 .sc-room-title b{font-size:14px}
@@ -528,7 +527,6 @@ svg{display:block;flex-shrink:0}
 .sc-report b svg{color:#3167dd}
 .sc-report p{margin:3px 0 8px;color:#485b72}
 .sc-report small{border-top:1px solid var(--br);padding-top:6px;font-size:11px}
-.sc-king .sc-prompt{justify-content:space-between;border:1px solid #dce6f6;background:#eff5ff;border-radius:7px;color:#29589d;margin:8px 11px;font-size:12px;padding:7px 9px}
 .sc-askbox{margin-top:auto;justify-content:space-between;gap:5px;color:#697890;font-size:11px;padding:6px 8px;margin-bottom:9px}
 .sc-askbox button{font-size:11.5px}
 .sc-read{background:#faf5eb}
@@ -554,7 +552,7 @@ svg{display:block;flex-shrink:0}
 /* The cloud chapter is a static picture, switched only by the page outside it. */
 .sc-still{pointer-events:none;user-select:none}
 .sc-still *{animation:none!important;transition:none!important}
-.sc-still .sc-online,.sc-devices,.sc-device-note{display:flex;align-items:center;gap:8px}
+div.sc-online,.sc-devices{display:flex;align-items:center;gap:8px}
 .sc-still .sc-online{color:#367365}
 .sc-still .sc-appbar .sc-devices{padding-left:12px;margin:0 4px;border-left:1px solid var(--br);gap:6px}
 .sc-still .sc-thread-tabs{font-size:11.5px;color:#586980}
@@ -577,11 +575,9 @@ svg{display:block;flex-shrink:0}
 .sc-cloud-card strong{display:block;margin-top:7px;font-weight:650;font-size:28px}
 .sc-cloud-card p{margin:9px 0 16px;font-size:13.5px;line-height:1.7;color:#385374}
 .sc-cloud-card span{display:flex;align-items:center;gap:6px;font-size:12px;color:#275e98;margin-top:7px}
-.sc-code{display:grid;justify-items:center;gap:15px;padding:20px 20px 14px;background:#fff;border-radius:14px;box-shadow:0 4px 16px #1946750c}
-.sc-code small{color:#61728c}
+.sc-code{padding:20px;background:#fff;border-radius:14px;box-shadow:0 4px 16px #1946750c}
 .sc-matrix{display:grid;place-items:center;color:#16355c}
 .sc-matrix>svg{grid-area:1/1}
-.sc-feedback{position:absolute;bottom:57px;left:50%;transform:translateX(-50%);padding:8px 14px;color:white;background:#1d2d47ed;border-radius:22px;z-index:6;font-size:12px}
 .sc-hand{pointer-events:none;position:absolute;z-index:8;opacity:0;transform:translate(-3px,-4px);filter:drop-shadow(1px 2px 2px #192a4126)}
 .sc-hand.sc-show{opacity:1;animation:sc-pre calc(.52s / var(--demo-speed,1)) ease-out}
 .sc-lit{outline:2px solid #5688ffe6;outline-offset:2px}
@@ -2434,7 +2430,7 @@ function mountChat(host,scene,options={}){
   const glyph=(key,name,ic,cl='')=>button(key,icon(ic,17),name,cl)
   const cover=(item)=>`<img src="${photos[item.img]}" alt="${item.name}">`
   const close=(key='back')=>glyph(key,'返回会话','x','sc-x')
-  let view,who,hasNew,showCn,sent,feedback,group,draft,customer,project,reply,provider,phase
+  let view,who,hasNew,sent,draft,customer,project,reply,provider
   let overviewStep,lang,receiveOn,translateOn,confirming,trayClosed,followed,translated,aiState,typed,answers,drawer,linked,finished,backup
   let timer,playing=false,cursor,remaining,until,again=false
   if(scene==='cloud')return cloudImages()
@@ -2445,8 +2441,8 @@ function mountChat(host,scene,options={}){
     const c=contacts[0]
     const labels={
       sync:'SCRM，WhatsApp 云端在线，Alex 的酒店家具询盘和图册已同步至多端。',
-      login:'WhatsApp 云端登录示意，多端同步查看，仅占用 WhatsApp 一个官方席位，展示码不可扫码。',
-      review:'PM 会话及 AI 总结，客户为迪拜酒店采购 120 间客房家具，已收到图册，待确认房型和交付时间。'
+      login:'WhatsApp 云端登录示意，多端同步查看，仅占用 WhatsApp 一个官方席位。',
+      review:'PM 与客户会话及 AI 分析，客户为迪拜酒店采购 120 间客房家具，已收到图册，待确认房型和交付时间。'
     }
     const desk=`${conversationRail(0,'still')}
       <div class="sc-room">
@@ -2468,8 +2464,8 @@ function mountChat(host,scene,options={}){
       </div></div>
       <div class="sc-side sc-king">
         <div class="sc-side-head"><i class="sc-chip">${star(14)}</i>AI 销冠<span class="sc-push"></span><small>已关联 2 个会话</small></div>
-        <div class="sc-ask">总结客户的跟进进展</div>
-        <div class="sc-report"><b>${icon('messages-square',15)} AI 会话总结</b>
+        <div class="sc-ask">分析客户需求和跟进进展</div>
+        <div class="sc-report"><b>${icon('messages-square',15)} AI 会话分析</b>
           <b>客户需求</b><p>迪拜酒店需要 120 间客房家具，偏好浅色木饰面。</p>
           <b>PM 跟进</b><p>陈•• 已发送客房图册，客户在选材沟通群里补充了平面图。</p>
           <b>下一步</b><p>核对房型和尺寸，确认交付时间。</p>
@@ -2495,7 +2491,7 @@ function mountChat(host,scene,options={}){
         <span>${icon('check-circle',15)} 多端同步查看，仅占用 WhatsApp 一个官方席位</span>
         <span>${icon('check-circle',15)} 云端持续接收消息</span>
       </div>
-      <div class="sc-code">${codeArt()}<small>示意二维码 · 不可扫码</small></div>
+      <div class="sc-code">${codeArt()}</div>
     </div></div>`
     let destroyed=false
     function show(key){
@@ -2516,7 +2512,7 @@ function mountChat(host,scene,options={}){
 
   function tools(){
     if(scene==='pm'||['translate','materials','follow','customer','project','archive'].includes(view))return ''
-    return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['review','会话管理','messages-square'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','advice'].includes(view)))?'selected':'')).join('')}</div>`
+    return `<div class="sc-tools">${[['customer','客户档案','user-round-plus'],['project','新建项目','folder-plus'],['translate','翻译确认','languages'],['follow','公海预警','bell'],['summary','AI 销冠','bot'],['materials','营销资料','folder-open']].map(([key,name,ic])=>glyph(key,name,ic,(view===key||(key==='summary'&&['research','advice'].includes(view)))?'selected':'')).join('')}</div>`
   }
   function message(copy,out=false,stamp='',cls=''){
     return `<div class="sc-message ${out?'mine':''} ${cls}">${out?'':person(contacts[who],23)}<div>${stamp?`<small>${stamp}</small>`:''}<div class="sc-bubble">${copy}</div></div>${out?avatar('女',23):''}</div>`
@@ -2525,14 +2521,14 @@ function mountChat(host,scene,options={}){
     const c=contacts[who],king=['summary','advice','research'].includes(view)
     const file=view==='materials'&&sent>=0&&brochures[sent]
     const follow=view==='follow'
-    const text=follow?(who?c[6]:'We have the final floor plan ready.'):group?'Please share the floor plan in this group.':c[3]
+    const text=follow?(who?c[6]:'We have the final floor plan ready.'):c[3]
     return `<div class="sc-room ${compact?'sc-tight':''}">
-     <div class="sc-room-title">${person(c,30)}<div><b>${group?c[9].plan+'项目群':c[0]+' · '+c[2]}</b>${customerClock(c)}</div><span class="sc-push"></span>
+     <div class="sc-room-title">${person(c,30)}<div><b>${c[0]+' · '+c[2]}</b>${customerClock(c)}</div><span class="sc-push"></span>
      ${compact?'':button('transfer',icon('user-check',13)+' 转派','查看线索分配','sc-fadebtn')}</div>
      <div class="sc-threads">
-       ${message(text+(showCn&&!group?`<div class="sc-translation">${c[4]}</div>`:''),false,compact?'':'今天 09:12')}
+       ${message(text,false,compact?'':'今天 09:12')}
        ${follow?message('Thanks. What time works for a call to go over the details?',true):file?message(`<div class="sc-attachment">${cover(file)}<span>${file.name}<small>PDF · ${file.size} ${icon('check-check',12)}</small></span></div>`,true):message(reply?safeText(reply):c[5],true,'',reply?'sc-fresh':'')}
-       ${!follow&&(hasNew||king)&&!file&&!showCn?message(king?planThumbnail():c[6],false,'','sc-fresh'):''}
+       ${!follow&&(hasNew||king)&&!file?message(king?planThumbnail():c[6],false,'','sc-fresh'):''}
      </div>
      <div class="sc-input">${scene==='pm'||follow?`${icon('smile',16)}<small>输入消息</small>`:`${glyph('materials','打开营销资料','plus')}${button('summary',star(15),'会话总结','sc-magic')}<input maxlength="100" aria-label="输入模拟消息" placeholder="输入消息" value="${safeText(draft)}">${glyph('reply','模拟发送','send-horizontal')}`}</div>
     </div>`
@@ -2712,15 +2708,6 @@ function mountChat(host,scene,options={}){
       <p>上次　收到项目平面图</p></div>${followed?'':button('contact','跟进','','sc-solid')}
     </aside>`
   }
-  function reviewChat(){
-    const c=contacts[who]
-    return `<div class="sc-read"><div class="sc-side-head">${icon('messages-square',17)} 关联会话<span class="sc-push"></span><small>只读</small></div>
-     <div class="sc-thread-tabs">${button('single','单聊 · '+c[0],'',group?'':'selected')}${button('group','群聊 · 选材沟通','',group?'selected':'')}</div>
-     <div class="sc-room-title">${person(c,26)}<div><b>${group?'选材沟通群':c[0]}</b>${customerClock(c)}</div><span class="sc-push"></span>${button('cn',icon('languages',13)+' 译文','','sc-fadebtn')}</div>
-     <div class="sc-threads">${message(group?(showCn?'已在群里发送平面图。':'I shared the floor plans here.'):(showCn?c[4]:c[3]),false,'09:12')}
-     ${message(group?'收到，我会核对尺寸。':'已发图册，我会跟进选型。',true,'PM 陈•• · 09:36')}
-     </div></div>`
-  }
 
   const requirements=[
     ['迪拜酒店需要 120 间客房的定制家具。','先确认样板间的材质与配色。'],
@@ -2791,16 +2778,6 @@ function mountChat(host,scene,options={}){
       ${main}
       <div class="ak-input">${button('associate',icon('plus',16),'添加关联')}<span>${aiState==='input'?typed+'<i></i>':research?'继续问项目背调':'关联会话或发起项目背调'}</span>${button('research',icon('send-horizontal',15),'发起项目背调','sc-solid')}</div></aside>`
   }
-  function assistant(){
-    return `<aside class="sc-side sc-king"><div class="sc-side-head"><i class="sc-chip">${star(14)}</i> AI 销冠<span class="sc-push"></span>${close()}</div>
-      <div class="sc-tabs">${button('review',icon('message-circle',14)+' 会话总结')}${button('summary',icon('plus',14)+' 关联会话')}</div>
-      <div class="sc-ask">总结客户的跟进进展</div>
-      <div class="sc-report"><b>客户需求</b><p>${requirements[who][0]}</p><b>PM 跟进</b><p>已发产品图册，群里收到平面图。下一步确认选材与交付时间。</p><small>引用 2 个会话 · 单聊与项目群</small></div>
-      ${button('research','查看项目背调'+icon('arrow-right',14),'','sc-prompt')}</aside>`
-  }
-  function synced(){
-    return `<div class="sc-synced sc-device-note"><i>${icon('cloud-check',24)}</i><span><b>${hasNew?'新消息已同步':'WhatsApp 云端在线'}</b><small>${hasNew?'工作台、手机和网页同步接收':'1 个登录席位 · 多端同步'}</small></span>${icon('monitor',19)}${icon('smartphone',17)}${icon('globe',17)}</div>`
-  }
   let engine
   function render(){
     if(view==='engine'){
@@ -2810,15 +2787,14 @@ function mountChat(host,scene,options={}){
     }
     const openOverlay=q(".tx-glass, .ak-link")
     const active=view
-    const compact=!['sync','review'].includes(active)
-    const nav=`<div class="sc-appbar">${brand(23)}<b>SCRM</b><span class="sc-push"></span>${button('sync','<i></i> 云端在线','返回云端托管','sc-online')}${button('review',icon('messages-square',14)+' 查看会话','运营查看会话','sc-audit')}</div>`
     let main=''
     if(active==='overview'){
       root.innerHTML=`<div class="sc-window sc-main">${overview()}</div>${button('go-rep',leadNotice(leadState()),'','sc-synced sc-briefnote')}<div class="sc-hand">${pointer}</div>`
       options.onView?.('overview');return
     }
-    if(active==='translate')main=translator()+tools()
-    else if(active==='review')main=reviewChat()+assistant()
+    const compact=active!=='chat'
+    const nav=`<div class="sc-appbar">${brand(23)}<b>SCRM</b><span class="sc-push"></span><div class="sc-online"><i></i> 云端在线</div></div>`
+    if(active==='translate')main=translator()
     else{
       const side=['archive','customer','project'].includes(active)?archive():active==='materials'?library():active==='follow'?followup():compact?kingPanel():''
       const rail=conversationRail(who,compact?'mini':'full')
@@ -2826,26 +2802,23 @@ function mountChat(host,scene,options={}){
     }
     if(view==='customer'||view==='project')main+=`<div class="sc-dim"></div>${intake()}`
     if(drawer)main+=association()
-    root.innerHTML=`<div class="sc-window ${active==='sync'?'sc-main':''}">${nav}<div class="sc-workspace">${main}</div></div>
-      ${view==='sync'?synced():''}<div class="sc-hand">${pointer}</div>`
+    root.innerHTML=`<div class="sc-window">${nav}<div class="sc-workspace">${main}</div></div><div class="sc-hand">${pointer}</div>`
     // Selecting a translation or another thread keeps the same overlay in place.
     if(openOverlay){
       const next=q('.tx-glass, .ak-link')
       if(next&&next.className===openOverlay.className)next.style.animation='none'
     }
-    if(feedback){let toast=document.createElement('div');toast.className='sc-feedback';toast.role='status';toast.textContent=feedback;root.appendChild(toast)}
     options.onView?.(['archive','project'].includes(view)?'customer':view)
   }
   function reset(draw=true){
-    pause();clearTimeout(phase);again=false;view=initial;who=provider=0;sent=-1
-    hasNew=showCn=group=false;feedback=customer=project=reply=draft=''
+    pause();again=false;view=initial;who=provider=0;sent=-1
+    hasNew=false;customer=project=reply=draft=''
     overviewStep=lang=0;confirming=receiveOn=translateOn=true;trayClosed=!!options.startDraft;followed=drawer=finished=false
     translated=typed='';aiState='summary';answers=['','',''];linked=[true,true,true,false]
     if(scene==='overview')selectLead()
     cursor=0;remaining=0;if(draw)render()
   }
   function handle(key){
-    clearTimeout(phase);feedback=''
     const [command,number]=key.split('-')
     const n=Number(number)
     if(view==='engine'){
@@ -2877,13 +2850,11 @@ function mountChat(host,scene,options={}){
       if(view==='summary'||view==='research'){
         view='summary';aiState='summary'
       }
-      sent=-1;draft=reply=customer=project='';group=false;hasNew=true;showCn=followed=false
+      sent=-1;draft=reply=customer=project='';hasNew=true;followed=false
     }else if(command==='reply'){
       if(!draft.trim()){q('.sc-input input')?.focus({preventScroll:true});return}
       reply=draft.trim();draft='';hasNew=false;sent=-1
-    }else if(command==='doc'){sent=n;hasNew=false;feedback='图册已发送 · 模拟会话'}
-    else if(command==='cn')showCn=!showCn
-    else if(command==='single'||command==='group')group=command==='group'
+    }else if(command==='doc'){sent=n;hasNew=false}
     else if(command==='provider')provider=n
     else if(command==='translate'){
       translated='';trayClosed=false;confirming=translateOn=true;view='translate'
@@ -2906,15 +2877,13 @@ function mountChat(host,scene,options={}){
       if(!val){q('.sc-intake input').focus();return}
       if(command==='create'){project=val;customer=customer||contacts[who][0]}else customer=val
       view=command==='next'?'project':'archive'
-      feedback=command==='create'?'项目已创建':''
     }else{
-      group=showCn=drawer=false
-      view=command==='back'?'sync':key
+      drawer=false
+      view=command==='back'?'chat':key
       if(view==='follow'){sent=-1;followed=false}
       if(view==='summary')aiState='summary'
     }
     render()
-    if(feedback&&!(playing&&scene==='pm'))phase=setTimeout(()=>{feedback='';q('.sc-feedback')?.remove()},1700)
   }
   function highlight(sel){
     const target=q(sel), hand=q('.sc-hand')
@@ -3082,8 +3051,8 @@ function mountChat(host,scene,options={}){
       // Avoid flashing the translation overlay when restarting at a later clip.
       reset(false)
     }else if(from){
-      pause();clearTimeout(phase);again=false;cursor=remaining=0
-      sent=-1;hasNew=false;feedback=''
+      pause();again=false;cursor=remaining=0
+      sent=-1;hasNew=false
     }else if(again)reset()
     if(!cursor)steps=makeSteps(from)
     playing=true;schedule()
@@ -3112,7 +3081,7 @@ function mountChat(host,scene,options={}){
   root.addEventListener('focusin',e=>{if(e.target.matches('input,select'))manual()})
   root.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.sc-input input')){e.preventDefault();jump('reply')}})
   reset()
-  return {reset,pause,jump,play,destroy(){pause();clearTimeout(phase);stopClock();root.remove()}}
+  return {reset,pause,jump,play,destroy(){pause();stopClock();root.remove()}}
 }
 
 function mountRep(host, scene, options = {}) {
@@ -6295,9 +6264,9 @@ const products={
      desc:'在 SCRM 里管理多个 WhatsApp 账号<br>AI 自动接待海外客户、挖掘需求、分配线索<br>PM 接手客户后，团队成员随时掌握沟通进展',
      hint:'跟着客户的回复，查看 AI 如何收集项目阶段、图纸等六要素并分配线索。'},
     {id:'cloud',label:'云端托管',glyph:'cloud',title:'WhatsApp 一次登录',line:'长效托管',tone:'#2768ef',still:true,
-     points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端同步查看，仅占用 WhatsApp 一个官方席位'],['review','messages-square','管理者和运营可以实时查看 PM 客户对话生成 AI 总结']]},
+     points:[['sync','cloud-check','WhatsApp 账号云端常驻，不错漏任何信息'],['login','monitor-smartphone','多端同步查看，仅占用 WhatsApp 一个官方席位'],['review','messages-square','管理者和运营可查看 PM 与客户会话并生成 AI 分析']]},
     {id:'pm',label:'PM 工具箱',glyph:'panels-top-left',title:'从询盘到成交',line:'全链路营销工具',tone:'#266ae4',
-     points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','海量营销资料，一键发送给客户'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
+     points:[['translate','languages','大模型翻译，对照多路译文和回译'],['materials','folder-open','精选海量营销资料，一键发送'],['customer','user-round-plus','新建客户项目，锁定客资快人一步'],['follow','bell','公海预警提醒跟进，客户资源不流失']],
      hint:'在输入框上方对照译文与回译，确认后再发送。'},
     {id:'rep',label:'AI 业务员',glyph:'bot',title:'7×24 小时接待',line:'挖掘项目要素',tone:'#2568e2',
      points:[['intake','bot','从对话中收集项目阶段、图纸等信息'],['wake','clock','客户未回复，按计划自动激活会话'],['assign','git-fork','运营分配线索，PM 接收后联系客户'],['track','activity','运营查看 PM 联系客户后的跟进进展']],
