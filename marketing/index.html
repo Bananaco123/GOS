@@ -5840,7 +5840,7 @@ function mountJourney(host,scene,options={}){
   }}
 }
 
-// All dates and quotes below are fixtures for the marketing prototype only.
+// PIMS uses the supplied release notes. The other histories and reviews are examples.
 const releases={
   SCRM:[
     ['1.4','12 月 18 日','AI 销冠支持项目背调','汇总单聊和群聊，结合图纸、位置和周边成交单价分析项目。'],
@@ -5850,10 +5850,12 @@ const releases={
     ['1.0','8 月 15 日','WhatsApp 云端托管','支持一次登录、多端同步，运营可以查看关联会话。']
   ],
   PIMS:[
-    ['1.3','12 月 24 日','AI 识图与空间拆分','拖入图纸后自动识别并命名空间，支持手动调整分界线和空间名称。'],
-    ['1.2','12 月 18 日','从 PI 到下单表','先生成 PI，再关联 CRM 商机、核对明细，生成下单表。'],
-    ['1.1','11 月 20 日',pimsSmLabel,'按需核定柜体、五金和台面用量，更新项目总价。'],
-    ['1.0','10 月 16 日','PM 按图快速报价','对照参考图调整柜长和材料，关联台面、五金和项目总价一起更新。']
+    ['1.5','12 月 27 日','看图对照报价与自定义公式引擎','上线图纸分栏对照录单与逐柜一口价，支持可视化配置柜体计价与五金公式，非标柜也能灵活算价。'],
+    ['1.4','12 月 11 日','打通 CRM 商机与在线编辑 PI','支持在线编改 PI 并关联 CRM 销售单一键回写与快速调价，同步适配欧美澳多区域 PI 模板。'],
+    ['1.3','11 月 21 日','快速报价、在线明细与工厂下单表','上线卡片式极速初报、在线表格编改 Detail 及历史快照，支持报价一键生成工厂下单表。'],
+    ['1.2','10 月 27 日','多版型 PI 与自定义配置中心','接入企微一键登录，支持多套 PI 模板切换，开放个人与团队级五金规则及素材自定义复用。'],
+    ['1.1','8 月 16 日','功能五金选品与团队协作看板','上线拉篮、水槽、衣柜等功能五金图库选配，支持项目分组共享、PI 带图导出及报价使用数据总览。'],
+    ['1.0','7 月 19 日','全屋定制 AI 报价上线','搭建橱柜衣柜算价引擎与材料库，支持 AI 对话录入、多币种换算并一键导出双语 PI。']
   ],
   CRM:[
     ['1.4','12 月 18 日','项目报价总览','客户按空间浏览多份报价，谈妥的品类可以先确认。'],
@@ -5901,7 +5903,7 @@ function releaseSection(){
         <p>版本号 ${history[0][0]}</p>
       </div>`:''}
       <section id="updates" aria-labelledby="version-title">
-        <div class="version-head"><h2 id="version-title">${product} 迭代历史</h2>${desktop?'':'<span>模拟记录</span>'}</div>
+        <div class="version-head"><h2 id="version-title">${product} 迭代历史</h2>${product==='CRM'?'<span>模拟记录</span>':''}</div>
         <ol class="version-list">${history.map(([v,date,title,body])=>`<li class="log">
           <span class="vtag">v${v}</span><h3>${title}</h3><span class="log-date">${date}</span>
           <p>${body}</p>
