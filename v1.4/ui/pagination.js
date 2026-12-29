@@ -2,6 +2,13 @@
 (() => {
   const sizes = [10, 15, 20, 50, 100]
 
+  function parseJump(value, last) {
+    const page = Number(value)
+    return /^\d+$/.test(value) && page >= 1 && page <= last
+      ? { page }
+      : { error: `请输入 1-${last} 之间的页码` }
+  }
+
   function pageItems(current, last) {
     if (last <= 7) return Array.from({ length: last }, (_, i) => i + 1)
     const start = Math.max(2, Math.min(current - 1, last - 3))
@@ -57,10 +64,11 @@
       container.onsubmit = event => {
         event.preventDefault()
         const input = event.target.querySelector('input')
-        const page = Number(input.value)
-        if (!Number.isInteger(page) || page < 1 || page > last) {
-          notify(`请输入 1-${last} 之间的页码`)
+        const { page, error } = parseJump(input.value, last)
+        if (error) {
+          notify(error)
           input.focus()
+          input.select?.()
           return
         }
         go(page)

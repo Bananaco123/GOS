@@ -39,6 +39,7 @@
       secondary.textContent = secondaryText;
       children.push(secondary);
     }
+    container.title = [primaryText, secondaryText].filter(Boolean).join(' · ');
     container.replaceChildren(...children);
     container.classList.toggle('has-secondary', Boolean(secondaryText));
     return { primaryText, secondaryText };
@@ -215,6 +216,7 @@
     select.classList.add('gos-dashboard-select__native');
     select.dataset.gosSelectReady = 'true';
     select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
     registry.set(select, { wrapper, trigger, value, clear, compact });
     sync(select);
 

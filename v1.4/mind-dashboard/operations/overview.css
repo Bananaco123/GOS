@@ -1,0 +1,14 @@
+#legacyTrendToggle { display:flex; gap:9px; align-items:center; white-space:nowrap; margin-top:8px; height:28px; padding:0 9px; color:white; background:#ffffff21; font-size:12px; border-radius:8px; }
+#legacyTrendToggle:hover { background:#ffffff38; }
+#legacyTrendToggle .gos-chevron { color:inherit; }
+#legacyTrend[hidden] { display:none; }
+
+#legacyTrend .legacy-peaks { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:0 24px 14px; }
+.legacy-peaks header { display:flex; gap:8px; font-size:12px; }
+.legacy-peaks button { flex:1; min-width:200px; display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; text-align:left; padding:10px; color:inherit; font-size:12px; background:transparent; border-radius:9px; }
+.legacy-peaks button:is(:hover,[aria-pressed=true]) { background:#e9f3ff; }
+.legacy-peaks b { color:#1b4885; font-size:14px; }
+.legacy-peaks button>i { grid-column:1/-1; height:6px; background:#e5edf7; border-radius:4px; }
+.legacy-peaks i i { display:block; height:100%; background:#518ff1; border-radius:inherit; }
+.legacy-peaks button:nth-child(3) i i { background:#9ab4d9; }
+#legacyTrend .legacy-peaks:empty { display:none; }

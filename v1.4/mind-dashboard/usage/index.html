@@ -1444,6 +1444,7 @@
   <link rel="stylesheet" href="../dashboard-select.css">
   <script src="../dashboard-select.js" defer></script>
   <link rel="stylesheet" href="../../ui/gos-ui.css">
+  <link rel="stylesheet" href="./usage-navigation.css">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
@@ -1514,7 +1515,8 @@
             <div class="gos-page-update"><span id="updateText">数据已更新 · 10:30</span></div>
           </div>
 
-          <section class="panel filter-panel gos-filter-bar is-sticky" aria-label="全局筛选">
+          <div class="usage-toolbar">
+          <section class="panel filter-panel gos-filter-bar" aria-label="全局筛选">
             <div class="filter-block period-block">
               <span class="filter-label">统计周期</span>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1526,9 +1528,9 @@
                   <button type="button" data-period="custom">自定义</button>
                 </div>
                 <div class="custom-range" id="customRange">
-                  <input class="date-control" id="startDate" type="date" />
+                  <input class="date-control" aria-label="开始日期" id="startDate" type="date" />
                   <span class="range-separator">—</span>
-                  <input class="date-control" id="endDate" type="date" />
+                  <input class="date-control" aria-label="结束日期" id="endDate" type="date" />
                 </div>
               </div>
             </div>
@@ -1559,9 +1561,12 @@
             </div>
           </section>
 
+          <nav class="usage-nav" aria-label="系统数据分区"></nav>
+          </div>
+
           <section class="module-section" id="systemOverview">
             <div class="section-heading">
-              <h2 class="section-title">SCRM数据总览</h2>
+              <h2 class="section-title">SCRM 数据总览</h2>
             </div>
             <div class="metric-grid">
               <article class="module-card metric-card">
@@ -2240,10 +2245,12 @@
       function pad(n) { return String(n).padStart(2, "0"); }
       function dateText(date) { return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`; }
 
-      function setupDates() {
+      function setupDates(period = "last7") {
         const end = new Date();
+        if (period === "yesterday") end.setDate(end.getDate() - 1);
         const start = new Date(end);
-        start.setDate(start.getDate() - 6);
+        if (period === "last7") start.setDate(start.getDate() - 6);
+        if (period === "last30") start.setDate(start.getDate() - 29);
         document.getElementById("startDate").value = dateText(start);
         document.getElementById("endDate").value = dateText(end);
       }
@@ -2276,8 +2283,8 @@
         }
 
         if (state.period === "custom") {
-          const startVal = document.getElementById("startDate").value;
-          const endVal = document.getElementById("endDate").value;
+          const startVal = state.appliedStart;
+          const endVal = state.appliedEnd;
           const fallbackStart = new Date(now);
           fallbackStart.setDate(fallbackStart.getDate() - 6);
           const start = startVal ? new Date(startVal + "T00:00:00") : fallbackStart;
@@ -3178,23 +3185,31 @@
         renderPeopleRanking();
       });
 
-      document.getElementById("periodSegment").addEventListener("click", event => {
+      // Global conditions form one draft. Charts read the applied range only.
+      let draftPeriod = "last7";
+      const periodSegment = document.getElementById("periodSegment");
+      periodSegment.addEventListener("click", event => {
         const button = event.target.closest("button[data-period]");
         if (!button) return;
-        document.querySelectorAll("#periodSegment button").forEach(item => item.classList.toggle("active", item === button));
-        state.period = button.dataset.period;
-        document.getElementById("customRange").classList.toggle("show", state.period === "custom");
-        state.factor = calculateFactor();
-        updateMetrics();
-        renderAllCharts();
-        renderRanking();
+        draftPeriod = button.dataset.period;
+        periodSegment.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
+        document.getElementById("customRange").classList.toggle("show", draftPeriod === "custom");
+        if (draftPeriod !== "custom") setupDates(draftPeriod);
       });
 
-      document.getElementById("customRange").addEventListener("change", event => {
-        if (!event.target.matches('input[type="date"]') || state.period !== "custom") return;
-        renderAllCharts();
+      const accountSelect = document.getElementById("accountSelect");
+      function closeAccounts() {
+        document.getElementById("accountMenu").classList.remove("open");
+        document.getElementById("accountTrigger").setAttribute("aria-expanded", "false");
+      }
+      accountSelect.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        closeAccounts();
+        document.getElementById("accountTrigger").focus();
       });
-
+      accountSelect.addEventListener("focusout", event => {
+        if (!accountSelect.contains(event.relatedTarget)) closeAccounts();
+      });
       document.getElementById("accountTrigger").addEventListener("click", event => {
         event.stopPropagation();
         const open = document.getElementById("accountMenu").classList.toggle("open");
@@ -3256,21 +3271,27 @@
           showToast("请至少选择一个 WhatsApp 账号");
           return;
         }
-        const button = document.getElementById("queryBtn");
-        button.classList.add("loading");
-        setTimeout(() => {
-          state.factor = calculateFactor();
-          updateMetrics();
-          renderAllCharts();
-          renderRanking();
-          const now = new Date();
-          document.getElementById("updateText").textContent = `数据已更新 · ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-          button.classList.remove("loading");
-          showToast("已按筛选条件更新看板");
-        }, 420);
+        const start = document.getElementById("startDate").value;
+        const end = document.getElementById("endDate").value;
+        if (!start || !end || start > end) {
+          showToast(!start || !end ? "请选择完整的起止日期" : "开始日期不能晚于结束日期");
+          return;
+        }
+        state.period = draftPeriod;
+        state.appliedStart = start;
+        state.appliedEnd = end;
+        state.factor = calculateFactor();
+        updateMetrics();
+        renderAllCharts();
+        renderRanking();
+        const now = new Date();
+        document.getElementById("updateText").textContent = `数据已更新 · ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        showToast("已按筛选条件更新看板");
       });
 
       document.getElementById("resetBtn").addEventListener("click", () => {
+        closeAccounts();
+        draftPeriod = "last7";
         state.period = "last7";
         state.factor = 1;
         state.countryMode = "inbound";
@@ -3295,7 +3316,7 @@
         document.getElementById("feedbackTypeFilter").value = "all";
         document.getElementById("feedbackSubmitterFilter").value = "all";
         document.getElementById("salesKingKnowledgeFilter").value = "all";
-        window.GOSDashboardSelect?.sync(document.getElementById("salesKingKnowledgeFilter"));
+        window.GOSDashboardSelect?.syncAll();
         document.getElementById("peopleUsageScroll").scrollTop = 0;
         document.querySelectorAll("#accountMenu input").forEach(input => { input.checked = true; });
         updateAccountLabel();
@@ -3304,6 +3325,7 @@
         renderAllCharts();
         renderRanking();
         renderSalesKingFeedbackList();
+        renderSalesKingKnowledgeUsage();
         showToast("筛选条件已重置");
       });
 
@@ -3330,5 +3352,6 @@
       renderSalesKingFeedbackList();
     })();
   </script>
+  <script src="./usage-navigation.js"></script>
 </body>
 </html>

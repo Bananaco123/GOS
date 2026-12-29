@@ -337,6 +337,7 @@
   <link rel="stylesheet" href="../operations-organization.css">
   <link rel="stylesheet" href="../../ui/gos-ui.css">
   <script src="../../ui/pagination.js"></script>
+  <link rel="stylesheet" href="./overview.css">
 </head>
 <body class="embedded">
   <aside class="sidebar">
@@ -412,16 +413,20 @@
         <div class="summary-main">
           <div class="operator">
             <span class="operator-photo is-global" id="operatorPhoto" aria-label="全局投放总览头像"><svg viewBox="0 0 80 80" role="img" aria-hidden="true"><defs><linearGradient id="portraitBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ebff"/><stop offset="1" stop-color="#8ec5f8"/></linearGradient></defs><rect width="80" height="80" fill="url(#portraitBg)"/><circle cx="40" cy="30" r="15" fill="#f0c9ad"/><path d="M25 29c1-13 8-19 16-19 10 0 16 8 15 20-5-2-10-7-13-12-4 7-9 10-18 11z" fill="#173d70"/><path d="M15 80c2-18 12-28 25-28s23 10 25 28z" fill="#1a4d8f"/><path d="M33 49h14l-2 10H35z" fill="#e8bea3"/><path d="M31 55l9 9 9-9 6 5-6 20H31l-6-20z" fill="#fff"/></svg></span>
-            <div><strong id="operatorName">全局投放总览</strong></div>
+            <div>
+              <strong id="operatorName">全局投放总览</strong>
+              <button type="button" id="legacyTrendToggle" aria-expanded="true" aria-controls="legacyTrend"><span>收起趋势</span><i class="gos-chevron" aria-hidden="true"></i></button>
+            </div>
           </div>
           <div class="metrics-strip" id="metricsStrip" aria-label="趋势指标选择"></div>
         </div>
       </section>
-      <div class="analysis-trend">
+      <div class="analysis-trend" id="legacyTrend">
         <section class="trend-panel">
           <div class="chart-heading" id="chartHeading" hidden><h2 id="chartTitle"></h2><div class="chart-legend" id="chartLegend" role="list" aria-label="趋势图图例"></div></div>
           <div class="chart-wrap"><svg class="chart" id="trendChart" role="img" viewBox="0 0 1280 320" preserveAspectRatio="xMidYMid meet"></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
         </section>
+        <aside class="legacy-peaks" aria-label="图中关键时点"></aside>
       </div>
     </section>
 
@@ -684,8 +689,14 @@
         {key:'performance',label:'业绩金额',items:[{key:'performance',label:'业绩金额',value:cardMoney(amount*f),delta:13}]}
       ];
       growthOverview={metrics:{spend:scaled(spend),exposure:scaled(exposure),total:scaled(inquiries),valid:scaled(transferredLeads),projects:scaled(sum(adRows,'projects')),arrivals:scaled(sum(adRows,'visits')),deals:scaled(sum(adRows,'deals')),amount:scaled(sum(adRows,'amount')),cpm:cpm,cpa:cpa},primary:Object.fromEntries(data.map(item=>{const primary=item.items.find(value=>value.key===state.metricPrimary[item.key])||item.items[0];return [item.key,{key:primary.key,label:primary.label,display:primary.value}]}))};
-      document.querySelector('#metricsStrip').innerHTML=data.map(x=>{const primaryKey=state.metricPrimary[x.key]||x.items[0].key,primary=x.items.find(item=>item.key===primaryKey)||x.items[0],rankLabel=operatorRankLabel(primary);const value=x.items.length===1?`<strong class="metric-value" title="${primary.value}">${primary.value}</strong>`:`<span class="metric-value dual" title="点击数值切换主信息">${x.items.map((item,index)=>{const isPrimary=item.key===primary.key,swapClass=state.metricSwap?.key===x.key?(item.key===state.metricSwap.to?'swap-grow':item.key===state.metricSwap.from?'swap-shrink':''):'';return `${index?'<em>/</em>':''}<button class="metric-value-part ${isPrimary?'primary':'secondary'} ${swapClass}" type="button" data-metric-series="${item.key}" aria-label="将${item.label}设为主信息" aria-pressed="${isPrimary}" title="点击将${item.label}设为主信息">${item.value}</button>`}).join('')}</span>`;const negative=primary.goodWhenDown?primary.delta>0:primary.delta<0;return `<div class="metric metric-selector ${state.trend===x.key?'active':''}" data-trend-key="${x.key}" role="button" tabindex="0" aria-pressed="${state.trend===x.key}" aria-label="${x.label}趋势指标"><span class="metric-heading"><span class="metric-label">${x.label}</span>${['spend','delivery','inquiries'].includes(x.key)?growthButton(x.key,primary.label,`data-growth-metric="${x.key}"`,"growth-metric-trigger"):''}</span>${value}<div class="metric-meta">${rankLabel?`<span class="metric-field rank">${rankLabel}</span>`:''}<span class="metric-field period ${negative?'negative':''}">较上周期 ${primary.delta>=0?'+':''}${primary.delta}%</span></div></div>`}).join('');
+      const strip = document.querySelector('#metricsStrip')
+      const focused = strip.contains(document.activeElement) ? document.activeElement.dataset : null
+      strip.innerHTML=data.map(x=>{const primaryKey=state.metricPrimary[x.key]||x.items[0].key,primary=x.items.find(item=>item.key===primaryKey)||x.items[0],rankLabel=operatorRankLabel(primary);const value=x.items.length===1?`<strong class="metric-value" title="${primary.value}">${primary.value}</strong>`:`<span class="metric-value dual" title="点击数值切换主信息">${x.items.map((item,index)=>{const isPrimary=item.key===primary.key,swapClass=state.metricSwap?.key===x.key?(item.key===state.metricSwap.to?'swap-grow':item.key===state.metricSwap.from?'swap-shrink':''):'';return `${index?'<em>/</em>':''}<button class="metric-value-part ${isPrimary?'primary':'secondary'} ${swapClass}" type="button" data-metric-series="${item.key}" aria-label="将${item.label}设为主信息" aria-pressed="${isPrimary}" title="点击将${item.label}设为主信息">${item.value}</button>`}).join('')}</span>`;const negative=primary.goodWhenDown?primary.delta>0:primary.delta<0;return `<div class="metric metric-selector ${state.trend===x.key?'active':''}" data-trend-key="${x.key}" role="button" tabindex="0" aria-pressed="${state.trend===x.key}" aria-label="${x.label}趋势指标"><span class="metric-heading"><span class="metric-label">${x.label}</span>${['spend','delivery','inquiries'].includes(x.key)?growthButton(x.key,primary.label,`data-growth-metric="${x.key}"`,"growth-metric-trigger"):''}</span>${value}<div class="metric-meta">${rankLabel?`<span class="metric-field rank">${rankLabel}</span>`:''}<span class="metric-field period ${negative?'negative':''}">较上周期 ${primary.delta>=0?'+':''}${primary.delta}%</span></div></div>`}).join('');
       if(state.conversionSource==='nonAdvertising')document.querySelectorAll('#metricsStrip [data-trend-key]').forEach(card=>{if(isCrmTrend(card.dataset.trendKey))return;card.classList.add('is-unavailable');card.setAttribute('aria-disabled','true');card.setAttribute('tabindex','-1');card.innerHTML=`<span class="metric-heading"><span class="metric-label">${data.find(item=>item.key===card.dataset.trendKey).label}</span></span><strong class="metric-value">—</strong><div class="metric-meta"><span class="metric-unavailable-note">非广告来源不适用</span></div>`});
+      if (focused?.metricSeries || focused?.trendKey) {
+        const selector = focused.metricSeries ? '[data-metric-series="' + focused.metricSeries + '"]' : '[data-trend-key="' + focused.trendKey + '"]'
+        strip.querySelector(selector)?.focus({preventScroll:true})
+      }
       notifyGrowthScope();
     }
 
@@ -713,7 +724,47 @@
     const formatSeriesValue=(series,value)=>series.unit==='money'?money(value):series.unit==='decimalMoney'?`¥${Number(value).toFixed(2)}`:series.unit==='percent'?`${Number(value).toFixed(1)}%`:fmt.format(Math.round(value));
     const formatAxisValue=(series,value)=>series.fullMoney?money(value):(series.unit==='money'||series.unit==='decimalMoney')?shortMoney(value):series.unit==='percent'?`${Math.round(value)}%`:compact(value);
     function distributeMoney(total,weights){const weightTotal=weights.reduce((sum,value)=>sum+value,0),values=weights.map(value=>Math.floor(total*value/weightTotal));values[values.length-1]+=total-values.reduce((sum,value)=>sum+value,0);return values}
+    const pointPanel = document.querySelector('.legacy-peaks')
+    const trendToggle = document.querySelector('#legacyTrendToggle')
+    const trendBlock = document.querySelector('#legacyTrend')
+    trendToggle.addEventListener('click', () => {
+      trendBlock.hidden = !trendBlock.hidden
+      trendToggle.setAttribute('aria-expanded', String(!trendBlock.hidden))
+      trendToggle.querySelector('span').textContent = trendBlock.hidden ? '展开趋势' : '收起趋势'
+      state.lockedPoint = null
+      document.querySelector('#chartTooltip').style.display = 'none'
+      const cross = document.querySelector('#chartCrosshair')
+      if (cross) cross.style.display = 'none'
+      document.querySelectorAll('.chart-point.located').forEach(point => point.classList.remove('located'))
+      pointPanel.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', 'false'))
+    })
+    // Only compare the chart samples. Their sum may differ from the KPI totals.
+    function renderKeyPoints(series, labels) {
+      const values = series.values
+      const max = Math.max(...values)
+      const point = (label, index) => {
+        const value = values[index]
+        return `<button type="button" aria-pressed="false" data-point="${index}" title="定位 ${labels[index]}">
+          <span>${label} · ${labels[index]}</span><b>${formatSeriesValue(series, value)}</b>
+          <i aria-hidden="true"><i style="width:${max > 0 ? value / max * 100 : 0}%"></i></i>
+        </button>`
+      }
+      const highest = values.indexOf(max)
+      const lowest = values.indexOf(Math.min(...values))
+      const edge = [values.length - 1, 0].find(index => index !== highest && index !== lowest)
+      pointPanel.innerHTML = `<header><strong>${series.name}</strong><span>图中时点</span></header>
+        ${point('最高', highest)}
+        ${highest === lowest ? '' : point('最低', lowest)}
+        ${edge == null ? '' : point(edge === 0 ? '期初' : '期末', edge)}`
+    }
+    pointPanel.addEventListener('click', event => {
+      const target = event.target.closest('button')
+      if (!target) return
+      const hit = document.querySelector('.chart-hit[data-index="' + target.dataset.point + '"]')
+      hit?.dispatchEvent(new MouseEvent('click'))
+    })
     function renderTrend(){
+      pointPanel.replaceChildren()
       const baseDef=trendDefinitions[state.trend],primarySeriesId=state.metricPrimary[state.trend],orderedSeries=primarySeriesId?[...baseDef.series].sort((a,b)=>a.id===primarySeriesId?-1:b.id===primarySeriesId?1:0):baseDef.series,primaryMeta=dualMetricMeta[state.trend]?.[primarySeriesId],primarySeries=orderedSeries[0],def={...baseDef,series:orderedSeries,delta:primaryMeta?.delta??baseDef.delta,title:primaryMeta?`${primarySeries.name}趋势`:baseDef.title,subtitle:primaryMeta?`${primarySeries.name}为当前主信息；${orderedSeries.slice(1).map(item=>item.name).join('、')}作为对比，悬停查看实际值`:baseDef.subtitle},activeRows=isCrmTrend(state.trend)?rows():advertisingRows(),count=chartPointCount(),labels=chartLabels(count),selectionScale=activeRows.length/(isCrmTrend(state.trend)?plans.length:plans.filter(plan=>plan.conversionSource==='advertising').length),timeScale=(state.range==='today'||state.range==='yesterday') ? .72 : 1;
       document.querySelector('#chartTooltip').style.display='none';
       const multiSeries=def.series.length>1,trendPanel=document.querySelector('.trend-panel'),chartHeading=document.querySelector('#chartHeading');
@@ -736,13 +787,15 @@
       labels.forEach((label,i)=>{const x=p.l+iw*i/(count-1);svg+=`<text class="chart-axis" x="${x}" y="${H-10}" text-anchor="middle">${label}</text>`});
       svg+=`<line class="chart-crosshair" id="chartCrosshair" y1="${p.t}" y2="${p.t+ih}"/>`;
       const hitWidth=iw/(count-1);labels.forEach((_,i)=>{const x=p.l+iw*i/(count-1);svg+=`<rect class="chart-hit" data-index="${i}" x="${Math.max(p.l,x-hitWidth/2)}" y="${p.t}" width="${i===0||i===count-1?hitWidth/2:hitWidth}" height="${ih}"/>`});
-      document.querySelector('#trendChart').innerHTML=svg;state.lockedPoint=null;chartRuntime={def,labels,seriesData,points,W,p,iw};bindPoints();
+      document.querySelector('#trendChart').innerHTML=svg;state.lockedPoint=null;chartRuntime={def,labels,seriesData,points,W,p,iw};renderKeyPoints(seriesData[0],labels);bindPoints();
     }
     function bindPoints(){
       const tip=document.querySelector('#chartTooltip'),wrap=document.querySelector('.chart-wrap'),cross=document.querySelector('#chartCrosshair');
       const hide=()=>{cross.style.display='none';tip.style.display='none';document.querySelectorAll('.chart-point').forEach(x=>x.classList.remove('located'))};
       const show=index=>{const x=chartRuntime.points[0][index].x;cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.style.display='block';document.querySelectorAll('.chart-point').forEach(point=>point.classList.toggle('located',Number(point.dataset.index)===index));tip.innerHTML=`<div class="tooltip-date">${chartRuntime.labels[index]}</div>`+chartRuntime.seriesData.map(s=>`<div class="tooltip-value"><span>${s.name}</span><b>${formatSeriesValue(s,s.values[index])}</b></div>`).join('');tip.style.display='block';const px=x/chartRuntime.W*wrap.clientWidth;tip.style.left=`${Math.min(wrap.clientWidth-180,Math.max(8,px+10))}px`;tip.style.top='18px'};
-      document.querySelectorAll('.chart-hit').forEach(hit=>{const index=Number(hit.dataset.index);hit.addEventListener('mouseenter',()=>{if(state.lockedPoint===null)show(index)});hit.addEventListener('mouseleave',()=>{if(state.lockedPoint===null)hide()});hit.addEventListener('click',()=>{state.lockedPoint=state.lockedPoint===index?null:index;if(state.lockedPoint===null)hide();else show(index)})});
+      document.querySelectorAll('.chart-hit').forEach(hit=>{const index=Number(hit.dataset.index);hit.addEventListener('mouseenter',()=>{if(state.lockedPoint===null)show(index)});hit.addEventListener('mouseleave',()=>{if(state.lockedPoint===null)hide()});hit.addEventListener('click',()=>{state.lockedPoint=state.lockedPoint===index?null:index;
+        pointPanel.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(state.lockedPoint === Number(button.dataset.point))))
+        if(state.lockedPoint===null)hide();else show(index)})});
     }
     const dimensionDefinitions={ad:'广告',platform:'投放平台',country:'国家与地区',language:'受众语言',age:'受众年龄',gender:'受众性别',device:'设备特征'};
     const sortDefinitions={spend:'消耗',exposure:'曝光',inquiries:'总询盘',transfers:'有效询盘',projects:'立项',visits:'到店',deals:'成交',amount:'业绩金额'};

@@ -304,6 +304,7 @@
   <link rel="stylesheet" href="../operations-1106/workspace.css">
   <link rel="stylesheet" href="../operations-responsive.css">
   <link rel="stylesheet" href="../../ui/gos-ui.css">
+  <link rel="stylesheet" href="../operations-demo/overview.css">
   <script src="../../ui/pagination.js"></script>
 </head>
 <body class="embedded ops-phase-two">
@@ -339,13 +340,31 @@
     </section>
 
     <section class="performance-workspace ops-section" id="opsOverviewSection" aria-label="数据概览">
-      <div class="ops-section-header"><h2>数据概览</h2></div>
+      <div class="ops-section-header">
+        <h2>数据概览</h2>
+        <button type="button" id="comparisonToggle" aria-expanded="false" aria-controls="periodComparison">周期对比</button>
+        <button type="button" id="trendToggle" aria-expanded="true" aria-controls="overviewTrend"><span>收起趋势</span><i class="gos-chevron" aria-hidden="true"></i></button>
+      </div>
       <section class="summary"><div class="summary-main"><div class="metrics-strip" id="metricsStrip" aria-label="趋势指标选择"></div></div></section>
-      <div class="analysis-trend"><section class="trend-panel"></section></div>
+      <div class="analysis-trend" id="overviewTrend">
+        <section class="trend-panel"></section>
+        <aside hidden id="periodComparison" aria-label="所选指标周期对比"></aside>
+      </div>
     </section>
 
     <section class="ops-section" id="opsTeamSection" aria-label="团队总览">
-      <div class="ops-section-header"><h2>团队总览</h2></div>
+      <div class="ops-section-header">
+        <h2>团队总览</h2>
+        <div class="ops-member-search">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
+          <input type="search" id="opsMemberSearch" autocomplete="off" aria-label="搜索团队成员或小组" placeholder="搜索成员或小组" aria-controls="opsTeamGrid">
+          <button type="button" id="opsMemberClear" aria-label="清空团队搜索" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+        </div>
+        <div id="teamLayout" role="group" aria-label="团队展示方式">
+          <button type="button" aria-pressed="true" data-layout="cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>卡片</button>
+          <button type="button" aria-pressed="false" data-layout="compare"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12"/></svg>对比</button>
+        </div>
+      </div>
       <div id="opsTeamGrid" class="ops-team-grid"></div>
     </section>
     <section class="ops-section" id="opsAnalysisSection" aria-label="运营分析">
@@ -430,6 +449,7 @@
     import { compareOperations } from "../operations-1106/comparison-data.js";
     import { renderOperationsOverviewMetrics } from "../operations-1106/overview-metrics.js";
     import { renderOperationsTrend } from "../operations-1106/trend-chart.js";
+    import { updateComparison } from "../operations-demo/overview.js";
     import { createMemberAnalysisContext } from "../operations-1106/analysis-context.js";
 
     if (new URLSearchParams(window.location.search).get('view') === 'sm') {
@@ -500,10 +520,19 @@
     function renderOverview(){
       const source=window.opsDemoOverviewRows?.() || globalRows().map(plan=>({...plan,exposure:plan.exposure/10}));
       const comparison=compareOperations(source,rangeFactor(),state.start+'|'+state.end);
-      renderOperationsOverviewMetrics(document.querySelector('#metricsStrip'),state,comparison);
-      renderOperationsTrend(document.querySelector('#opsOverviewSection .trend-panel'),{
+      const strip = document.querySelector('#metricsStrip');
+      const focused = strip.contains(document.activeElement) ? document.activeElement : null;
+      const metrics = renderOperationsOverviewMetrics(strip,state,comparison);
+      if (focused) {
+        const {metricSeries,trendKey} = focused.dataset;
+        const target = metricSeries ? '[data-metric-series="'+metricSeries+'"]' : '[data-trend-key="'+trendKey+'"]';
+        strip.querySelector(target)?.focus({preventScroll:true});
+      }
+      const trend = {
         summary:comparison.current,metric:state.trend,primary:state.metricPrimary[state.trend],leadLabel:state.leadLabel,start:state.start,end:state.end,
-      });
+      };
+      renderOperationsTrend(document.querySelector('#opsOverviewSection .trend-panel'),trend);
+      updateComparison(metrics[state.trend], comparison, trend, source.length);
     }
     const dimensionDefinitions={platform:'投放平台',country:'国家地区'};
     const sortDefinitions={spend:'消耗',exposure:'曝光',inquiries:'广告进线',transfers:'有效线索',projects:'立项数',visits:'到店',deals:'成交',amount:'业绩金额'};

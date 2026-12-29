@@ -1,0 +1,44 @@
+.usage-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--page);
+  margin-bottom: 16px;
+}
+.usage-toolbar .filter-panel { margin-bottom: 0; }
+.usage-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+.usage-nav button {
+  white-space: nowrap;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #526987;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.usage-nav button[aria-current], .usage-nav button:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.usage-nav button[aria-current] { font-weight: 600; }
+.usage-nav button:focus-visible, .usage-trend:focus-visible {
+  outline: 2px solid var(--primary-2);
+  outline-offset: -2px;
+}
+.metric-card.is-selected { border-color: var(--primary-2); }
+.usage-trend {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}

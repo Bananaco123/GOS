@@ -75,10 +75,23 @@ export function mountOperationsTeam(api, { keepGlobalOrganization = false, roste
 
   const refreshOrganization = keepGlobalOrganization ? () => {} : mountOrganizationControls(api, people, $)
 
+  const memberSearch = $('#opsMemberSearch')
+  const memberClear = $('#opsMemberClear')
+  memberSearch?.addEventListener('input', renderTeam)
+  memberClear?.addEventListener('click', () => {
+    memberSearch.value = ''
+    renderTeam()
+    memberSearch.focus({ preventScroll: true })
+  })
   function renderTeam() {
     const ranks = rankMap()
     const rankOf = person => ranks.get(person.name).amount[state.department || state.departments?.length ? 'departmentRank' : 'companyRank']
-    const members = scopedPeople().sort((a,b) => rankOf(a) - rankOf(b))
+    // Scope and ranks stay global to the selected department while finding a member.
+    const keyword = memberSearch?.value.trim().toLowerCase()
+    if (memberClear) memberClear.hidden = !memberSearch.value
+    const members = scopedPeople().filter(person => !keyword ||
+      [person.name, displayOperatorName(person.name), person.team].some(text => text?.toLowerCase().includes(keyword))
+    ).sort((a,b) => rankOf(a) - rankOf(b))
     $('#opsDetailPerson').title = '第一行为本部门排名，第二行为公司排名；CPA由低到高，其他指标由高到低'
     $('#opsTeamGrid').innerHTML = members.length ? members.map(person => {
       const source = memberPlans(person.name), { current:m, changes } = comparison(source), rank = rankOf(person)
@@ -87,7 +100,7 @@ export function mountOperationsTeam(api, { keepGlobalOrganization = false, roste
         '<span class="ops-member-top"><span class="ops-member-avatar">'+initials(person)+'</span><span class="ops-member-identity"><strong class="ops-member-name" title="'+esc(displayOperatorName(person.name))+'">'+esc(displayOperatorName(person.name))+'</strong><span class="ops-member-org" title="'+esc(person.department+' · '+person.team)+'">'+esc(person.department)+' · '+esc(person.team)+'</span></span><span class="ops-rank-badge">'+(rank >= 1 && rank <= 3 ? icons.rank : '')+'第 '+rank+' 名</span></span>'+
         '<span class="ops-member-metrics">'+[['spend','投放消耗',money(m.spend)],['inquiries','询盘进线',number(m.inquiries)],['amount','业绩金额',money(m.amount)]].map(([key,label,value])=>'<span class="ops-core-metric is-'+key+'"><span class="ops-metric-label">'+icons[key]+label+'</span><strong>'+value+'</strong>'+delta(changes[key])+'</span>').join('')+'<span class="ops-card-arrow" title="展开运营详情" aria-hidden="true">'+icon('<path d="m9 5 7 7-7 7"/>')+'</span></span>'+
         '<span class="ops-member-footer"><span>CPA <b>'+cost(m.cpa)+'</b> <i class="ops-change '+cpaChange.className+'">'+cpaChange.compact+'</i></span><span>'+m.channels+' 个广告渠道</span></span></button>'
-    }).join('') : '<div class="ops-detail-empty">当前筛选条件下暂无团队数据</div>'
+    }).join('') : '<div class="ops-detail-empty" role="status">' + (keyword ? '没有匹配的成员或小组，请调整搜索内容' : '当前筛选条件下暂无团队数据') + '</div>'
   }
 
   function renderMemberTrend() {
@@ -146,7 +159,9 @@ export function mountOperationsTeam(api, { keepGlobalOrganization = false, roste
     analysisHome.replaceWith(analysisSection)
     local.member = null; document.documentElement.style.overflow = previousOverflow
     api.closeMemberAnalysis()
-    if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true})
+    const target = returnFocus?.isConnected ? returnFocus :
+      Array.from($('#opsTeamGrid').querySelectorAll('[data-ops-member]')).find(card => card.dataset.opsMember === returnFocus?.dataset.opsMember)
+    target?.focus({preventScroll:true})
     window.scrollTo(0, previousScroll)
   })
   api.onRender = render
